@@ -1,99 +1,141 @@
 <title>SG Miles Card Tiers</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday money hobby, calm and quick to scan
-   IDEA a transit-style board: one green line from S down to D, cards as plain tiles on it
-   PICTURE the tier board itself, five rows in a single green ramp, flat card tiles with an issuer dot and score
-   COLOUR deep green band #00463c, white ground, green ramp for tiers, coral only for the one warning
-   TYPE Inter Tight 700 + Inter
-   LAYOUT laptop: green title band, then board left and sticky detail right; phone: title, board, detail opens under the tapped row */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1210);--ink:light-dark(#0f1a17,#e8efec);--mut:light-dark(#56645f,#97a7a1);--line:light-dark(#e1e8e4,#22302b);--row:light-dark(#f4f7f5,#111a17);--tile:light-dark(#ffffff,#18221f);--band:light-dark(#00463c,#0a2e28);--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00463c,#7fd3b2);
---S:light-dark(#00463c,#6cc9a4);--S2:light-dark(#ffffff,#06231d);--A:light-dark(#2e7d64,#3f8f74);--A2:#ffffff;--B:light-dark(#9ccbb2,#2f5446);--B2:light-dark(#0f1a17,#e8efec);--C:light-dark(#d6e9de,#24372f);--C2:light-dark(#0f1a17,#e8efec);--D:light-dark(#eef2f0,#1b2522);--D2:light-dark(#56645f,#b7c5bf);--U:light-dark(#e9ecea,#1b2120);--U2:light-dark(#56645f,#97a7a1)}
+   IDEA a transit line map: one green line runs from S down to D, each tier is a station on it, cards are the stops listed there.
+        D is the terminus; unrated cards sit off the line.
+   COLOUR station-sign green band #00463c, white ground, the line fades down a single green ramp, grey at the terminus, coral only for the service alert
+   TYPE Barlow in three widths (signage roots): Condensed for the title, station codes and scores, Semi Condensed for card names, regular for reading
+   LAYOUT laptop: sign band, then line map left and sticky detail right; phone: one column, lower tiers folded, detail opens inside the tapped tier */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1210);--ink:light-dark(#0f1a17,#e8efec);--mut:light-dark(#56645f,#97a7a1);--line:light-dark(#dbe3df,#26352f);--row:light-dark(#f2f6f4,#131c19);--tile:light-dark(#ffffff,#18221f);--band:light-dark(#00463c,#0a2e28);--lime:#e6f5c8;--coral:light-dark(#d9432b,#ff7a66);--acc:light-dark(#00463c,#7fd3b2);
+--S:light-dark(#00463c,#6cc9a4);--S2:light-dark(#ffffff,#06231d);--A:light-dark(#2e7d64,#429a7c);--A2:light-dark(#ffffff,#06231d);--B:light-dark(#7dbb9f,#2f6b56);--B2:light-dark(#0f1a17,#e8efec);--C:light-dark(#bcdccb,#294a3d);--C2:light-dark(#0f1a17,#e8efec);--D:light-dark(#aab5b0,#46534e);--D2:var(--mut);--U:light-dark(#aab5b0,#46534e);--U2:var(--mut)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px);padding-bottom:26px}
-h1{font-size:clamp(30px,4vw,44px);font-weight:700}
-.sub{margin:8px 0 0;color:var(--lime);font-size:16px;max-width:60ch}
-.note{margin:14px 0 0;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:baseline}
-.note::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--coral);transform:translateY(-1px)}
-.bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;margin:14px 0 12px}
-.tabs{display:flex;flex-wrap:wrap;gap:4px}
-.tab{border:0;background:none;color:var(--mut);font:500 15px Inter,sans-serif;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
-.tab:hover{color:var(--ink)}
-.tab[aria-pressed=true]{background:var(--row);color:var(--ink);font-weight:600}
-.tog{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;color:var(--ink)}
-.tog input{width:18px;height:18px;accent-color:var(--acc)}
-.tog span{color:var(--mut);font-size:14px}
-.main{display:grid;gap:20px;padding-bottom:36px}
-@media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}#side{position:sticky;top:16px}}
-.board{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.tier{display:grid;grid-template-columns:56px minmax(0,1fr);border-top:1px solid var(--line)}
-.tier:first-child{border-top:0}
-.tl{display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 26px "Inter Tight",sans-serif;padding:8px 2px;text-align:center}
-.tl small{font:500 12px Inter,sans-serif;margin-top:2px;opacity:.85}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;padding:8px;background:var(--row)}
-.empty{color:var(--mut);font-size:14px;padding:12px 6px}
-.cc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:6px;min-height:58px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--tile);color:var(--ink);font:600 14px/1.25 Inter,sans-serif;text-align:left;cursor:pointer}
+h1,h2,h3{margin:0}
+.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 30px);padding-bottom:24px}
+.top :focus-visible{outline-color:#fff}
+h1{font:700 clamp(36px,5.2vw,56px)/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.005em}
+.sub{margin:10px 0 0;color:var(--lime);font-size:17px;line-height:1.4;max-width:58ch}
+.note{margin:16px 0 0;font-size:15px;line-height:1.45;display:flex;gap:10px;align-items:baseline;max-width:86ch}
+.note::before,.flag{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--coral)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:15px;padding:0 15px;border-radius:22px;cursor:pointer;min-height:44px}
+.tab:hover{border-color:var(--mut)}
+.tab[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.tog{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px;padding-right:4px}
+.tog input{width:22px;height:22px;margin:0;accent-color:var(--acc)}
+.tog span{color:var(--mut);font-weight:400}
+details>summary{cursor:pointer}
+#tune{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:0 0 22px}
+summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:8px;height:8px;margin:0 2px 0 3px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+#tune>summary{font-weight:600;font-size:15px}
+#tune>summary span{color:var(--mut);font-weight:400}
+.tunebody{padding:2px 0 14px}
+#weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+.wt{display:grid;grid-template-columns:132px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14.5px;min-height:44px}
+.wt input{width:100%;accent-color:var(--acc);height:32px;margin:0}
+.wt span{text-align:right;font:600 16px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.tunefoot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px}
+#topnow{margin:0;font-size:14.5px;color:var(--mut);flex:1 1 240px}
+#topnow b{color:var(--ink);font-weight:600}
+.main{display:grid;gap:24px;padding-bottom:36px}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 348px;align-items:start}#side{position:sticky;top:16px}}
+/* The line map */
+.tier{position:relative;padding:0 0 20px 50px}
+.tier::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--t)}
+.tier:first-child::before{top:14px}
+.tier[data-t=D]::before{bottom:16px}
+.tier[data-t=D]::after{content:"";position:absolute;left:6px;bottom:16px;width:24px;height:6px;border-radius:3px;background:var(--t)}
+.tier[data-t=U]::before{display:none}
+.th{display:flex;align-items:center;gap:6px 10px;min-height:32px;margin-bottom:8px;flex-wrap:wrap}
+.th h2{display:flex;align-items:baseline;gap:8px;font:600 19px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}
+.code{position:absolute;left:0;top:0;width:36px;height:32px;border-radius:16px;background:var(--t);color:var(--t2);font:700 21px/32px "Barlow Condensed",sans-serif;text-align:center;box-shadow:0 0 0 3px var(--bg)}
+.tier[data-t=D] .code,.tier[data-t=U] .code{background:var(--bg);border:3px solid var(--t);line-height:26px}
+.tier[data-t=U] .code{border-style:dashed;border-width:2px;line-height:28px}
+.ct{color:var(--mut);font-size:14.5px}
+.fold{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:14.5px;border-radius:22px;padding:0 14px;min-height:40px;cursor:pointer}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:6px}
+.cards[hidden]{display:none}
+.empty{color:var(--mut);font-size:14.5px;padding:6px 0}
+.cc{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:52px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--tile);color:var(--ink);text-align:left;cursor:pointer}
 .cc:hover{border-color:var(--mut)}
-.cc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.cc[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:4px}
-.sc{font:600 13px "Inter Tight",sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
-.cc .yes{display:none;color:var(--acc);font-size:13px}
+.cc[aria-current=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--row)}
+.sc{font:700 25px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.tier[data-t=D] .sc,.tier[data-t=U] .sc{color:var(--mut)}
+.nm{font:600 16px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}
+.marks{display:flex;align-items:center;gap:6px}
+.cc .yes{display:none;color:var(--acc);font-size:15px;font-weight:600}
 .cc.own .yes{display:inline}
-.showmine .cc:not(.own){opacity:.32}
+.showmine .cc:not(.own){opacity:.34}
+/* Card detail */
 #panel{border:1px solid var(--line);border-radius:12px;background:var(--tile);padding:18px}
-.cards #panel,.board>#panel{border-radius:0;border-width:1px 0 0}
+.tier #panel{margin-top:8px;border-color:var(--acc)}
 .ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.k{color:var(--mut);font-size:14px}
-.ph h2{font-size:24px;margin-top:2px}
-.big{font:700 34px/1 "Inter Tight",sans-serif;color:var(--acc)}
-.x{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
+.k{color:var(--mut);font-size:14.5px}
+.ph h3{font:600 26px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin-top:2px}
+.big{font:700 44px/.9 "Barlow Condensed",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.x{flex:none;border:0;background:none;color:var(--mut);font-size:26px;line-height:1;cursor:pointer;width:44px;height:44px;margin:-10px -12px 0 -6px;border-radius:8px}
+.x:hover{color:var(--ink)}
+.alertc{display:flex;gap:10px;align-items:baseline;margin:12px 0 0;font-size:14.5px;line-height:1.4}
 .scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
-.scores div{background:var(--row);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mut)}
-.scores b{display:block;font:600 16px "Inter Tight",sans-serif;color:var(--ink)}
-.quote{margin:0 0 12px;font-size:15px}
-.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px;margin:0 0 14px}
+.scores div{background:var(--row);border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.3;color:var(--mut)}
+.scores b{display:block;font:600 18px/1.2 "Barlow Semi Condensed",sans-serif;color:var(--ink)}
+.quote{margin:0 0 12px;font-size:16px}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;margin:0 0 14px}
 .specs dt{color:var(--mut)}.specs dd{margin:0}
-.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;padding:9px 14px;border-radius:8px;cursor:pointer;min-height:40px}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:15px;padding:0 16px;border-radius:22px;cursor:pointer;min-height:44px}
 .btn:hover{border-color:var(--mut)}
 .btn.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-details{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
-summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}
-.srow{display:grid;grid-template-columns:118px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+#panel details{border-top:1px solid var(--line);margin-top:14px}
+#panel summary{font-weight:600;font-size:15px}
+.srow{display:grid;grid-template-columns:124px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.srow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .track{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--acc)}
-.ex{font-size:14px;margin:10px 0}
+.ex{font-size:15px;margin:12px 0}
 .ex span{color:var(--mut)}
-a{color:var(--acc)}
+.ex q{display:block;quotes:none;margin-top:2px}
+a{color:var(--acc);text-underline-offset:2px}
 .more{padding-bottom:40px}
-.more>.wrap>details{border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin:0 0 10px}
-.more summary{font:600 18px "Inter Tight",sans-serif;padding:8px 0}
-.wt{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
-.wt input{width:100%;accent-color:var(--acc);height:28px}
-.defs{display:grid;gap:4px 16px;font-size:14px;color:var(--mut);margin:14px 0 0}
+.more>.wrap>details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 10px}
+.more>.wrap>details[open]{padding-bottom:14px}
+.more summary{font:600 19px "Barlow Semi Condensed",sans-serif;min-height:52px}
+.defs{display:grid;gap:8px 32px;font-size:15px;color:var(--mut);margin:2px 0 0;max-width:none}
+.defs p{margin:0;max-width:70ch}
 .defs b{color:var(--ink);font-weight:600}
-@media(min-width:800px){.howgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-weight:600;color:var(--mut);cursor:pointer}
+@media(min-width:800px){.defs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* Table: first column stays put, and a shadow shows when more sits off the right edge */
+.scroll{overflow-x:auto;background:linear-gradient(to left,var(--tb),var(--tb)) right/24px 100% no-repeat local,linear-gradient(to left,light-dark(rgba(15,26,23,.16),rgba(0,0,0,.6)),transparent) right/14px 100% no-repeat scroll;--tb:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:0 8px;height:40px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--bg);padding-left:0}
+th button{border:0;background:none;color:var(--mut);font-weight:600;font-size:14.5px;cursor:pointer;padding:0;min-height:44px}
+th[aria-sort] button{color:var(--ink)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;width:24px;text-align:center;font:700 13px "Inter Tight",sans-serif;border-radius:5px}
-footer{font-size:13.5px;color:var(--mut);margin-top:18px}
-footer ul{margin:6px 0 0;padding-left:18px}
-footer li{margin:3px 0}
-@media(max-width:600px){.tier{grid-template-columns:40px minmax(0,1fr)}.tl{font-size:22px}.tl small{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wt{grid-template-columns:112px minmax(0,1fr) 30px}table{font-size:13px}th,td{padding:6px 5px}.ph h2{font-size:22px}}
+td a{display:inline-block;padding:9px 0;font-weight:500}
+.pill{display:inline-block;min-width:26px;text-align:center;font:700 15px/22px "Barlow Condensed",sans-serif;border-radius:11px;background:var(--t);color:var(--t2)}
+.pill.o{background:none;box-shadow:inset 0 0 0 2px var(--t)}
+footer{font-size:14.5px;color:var(--mut);margin-top:18px}
+footer ul{margin:4px 0 0;padding-left:18px}
+footer li{padding:7px 0}
+@media(max-width:600px){.tabs{gap:5px}.tab{padding:0 12px}#tune>summary span{display:none}.tier{padding-left:46px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cc{grid-template-columns:26px minmax(0,1fr) auto;gap:6px;padding:7px 8px}.sc{font-size:23px}.nm{font-size:15.5px}.wt{grid-template-columns:118px minmax(0,1fr) 26px}.ph h3{font-size:24px}#panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <!--body-->
 <header class="top band"><div class="wrap">
   <h1>Singapore miles cards, ranked</h1>
-  <p class="sub">43 cards scored from The MileLion, Suitesmile, Mainly Miles and Seedly. Tap a card to see why.</p>
+  <p class="sub" id="sub"></p>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -107,28 +149,29 @@ footer li{margin:3px 0}
     </div>
     <label class="tog"><input type="checkbox" id="mine"> My wallet <span id="mycount"></span></label>
   </div>
+  <details id="tune">
+    <summary>Change what counts <span>and watch the cards move</span></summary>
+    <div class="tunebody">
+      <div id="weights"></div>
+      <div class="tunefoot"><p id="topnow" aria-live="polite"></p><button class="btn" id="reset">Reset weights</button></div>
+    </div>
+  </details>
   <div class="main">
-    <div class="board" id="board"></div>
-    <aside id="side"><div id="panel" aria-live="polite" hidden></div></aside>
+    <div id="board"></div>
+    <aside id="side"><section id="panel" aria-label="Card detail" hidden></section></aside>
   </div>
 </div></main>
 
 <section class="band more"><div class="wrap">
   <details>
     <summary>How the score works</summary>
-    <div class="howgrid">
-      <div>
-        <p style="margin:6px 0 4px;font-size:15px">Up to seven signals, each 0 to 1, weighted into a score out of 100. A site that hasn't reviewed a card drops out for it. Drag to re-rank. S 90+, A 78+, B 50+, C 35+.</p>
-        <div id="weights"></div>
-        <button class="btn" id="reset">Reset weights</button>
-      </div>
-      <div class="defs">
-        <div><b>MileLion</b>: Take It 1, Take It Or Leave It 0.5, Leave It 0. Plus a bonus if the card is in his own 2026 wallet.</div>
-        <div><b>Suitesmile, Mainly Miles</b>: their /5 scores, each stretched to that site's own range so a harsh grader counts the same as a generous one. A card on Suitesmile's avoid list has a 0 averaged in.</div>
-        <div><b>SingSaver / Seedly</b>: their best-card lists. Same owner, paid per application, so one small weight.</div>
-        <div><b>Seedly stars</b>: user ratings, pulled toward average when reviews are few or old.</div>
-        <div><b>Access</b>: income bar and annual fee.</div>
-      </div>
+    <div class="defs">
+      <p>Up to seven signals, each 0 to 1, weighted into a score out of 100. A site that hasn't reviewed a card drops out for it. S is 90 and up, A 78, B 50, C 35, D anything lower.</p>
+      <p><b>MileLion</b>: Take It 1, Take It Or Leave It 0.5, Leave It 0. Plus a bonus if the card is in his own 2026 wallet.</p>
+      <p><b>Suitesmile, Mainly Miles</b>: their /5 scores, each stretched to that site's own range so a harsh grader counts the same as a generous one. A card on Suitesmile's avoid list has a 0 averaged in.</p>
+      <p><b>SingSaver / Seedly</b>: their best-card lists. Same owner, paid per application, so one small weight.</p>
+      <p><b>Seedly stars</b>: user ratings, pulled toward average when reviews are few or old.</p>
+      <p><b>Access</b>: income bar and annual fee.</p>
     </div>
   </details>
   <details>
@@ -136,7 +179,7 @@ footer li{margin:3px 0}
     <div class="scroll"><table id="tbl"></table></div>
   </details>
   <footer>
-    <b style="color:var(--ink)">Sources.</b> Snapshot taken 5 Dec 2026. Caps and fees change: check the bank's terms before applying. Not financial advice.
+    <b style="color:var(--ink)">Sources.</b> Snapshot taken <span id="snap"></span>. Caps and fees change: check the bank's terms before applying. Not financial advice.
     <ul id="src"></ul>
   </footer>
 </div></section>
@@ -145,12 +188,12 @@ footer li{margin:3px 0}
 {
 const DATA = __DATA__;
 const CARDS = DATA.cards, META = DATA.meta;
-const ISS = {Citi:'#0b6fd6',DBS:'#d7262f',UOB:'#1f3f8f',HSBC:'#5b6169',OCBC:'#a0173f',Maybank:'#e8b400',StanChart:'#12905e',AMEX:'#5f7a96',Trust:'#6a4fe0',BOC:'#8a2a2a',Chocolate:'#6b4329',DCS:'#2b2b30'};
 const SHORT = {'maybank-world':'Maybank World MC','uob-ladys':"UOB Lady's",'amex-kf-ascend':'AMEX KF Ascend','amex-sol-pps':'AMEX Solitaire PPS','sc-vi':'StanChart VI','uob-vi-metal':'UOB VI Metal','maybank-vi':'Maybank VI','amex-plat-charge':'AMEX Plat Charge','amex-plat-credit':'AMEX Plat Credit','maybank-xl':'Maybank XL'};
 const DEF = {ml:25,wallet:10,ss:20,mm:20,mh:5,crowd:10,access:10};
 const LAB = {ml:'MileLion verdict',wallet:"MileLion's wallet",ss:'Suitesmile',mm:'Mainly Miles',mh:'SingSaver / Seedly',crowd:'Seedly stars',access:'Access'};
 const TIERS = [['S',90,'Must-have'],['A',78,'Great'],['B',50,'Niche'],['C',35,'Meh'],['D',-1,'Skip']];
 const narrow = matchMedia('(max-width: 999px)');
+const ALERTED = new Set(META.alert_cards || []), FOLD = 'CDU', openT = new Set();
 let W = {...DEF}, seg = 'all', sel = null, sortK = 'score', sortD = -1;
 try { const s = JSON.parse(localStorage.getItem('tierW2') || 'null'); if (s) W = {...DEF, ...s}; } catch(e) {}
 let MY = null;
@@ -177,70 +220,105 @@ function recompute() {
 }
 const r5 = (c, site) => { const e = (c.experts || []).find(x => x.site === site); return e && e.score5 ? e.score5 : null; };
 
+const tierVars = t => `--t:var(--${t});--t2:var(--${t}2)`;
+const byScore = (a, b) => b.score - a.score || a.name.localeCompare(b.name);
+const cardEl = id => id && document.querySelector(`#board .cc[data-id="${CSS.escape(id)}"]`);
+const folded = t => narrow.matches && FOLD.includes(t) && !openT.has(t);
+
 function chip(c) {
-  return `<button class="cc${c.mine ? ' own' : ''}" style="--c:${ISS[c.issuer] || '#777'}" data-id="${esc(c.id)}" aria-current="${sel === c.id}" aria-label="${esc(c.name)}${c.segment === 'ultra' ? '' : ', score ' + c.score}"><span class="dot"></span><span>${esc(nm(c))} <span class="yes">✓</span></span><span class="sc">${c.segment === 'ultra' ? '' : c.score}</span></button>`;
+  const ultra = c.segment === 'ultra';
+  return `<li><button class="cc${c.mine ? ' own' : ''}" data-id="${esc(c.id)}" aria-current="${sel === c.id}" aria-label="${esc(c.name)}${ultra ? ', unrated' : ', score ' + c.score}${c.mine ? ', in my wallet' : ''}${ALERTED.has(c.id) ? ', has an alert' : ''}"><span class="sc">${ultra ? '–' : c.score}</span><span class="nm">${esc(nm(c))}</span><span class="marks">${ALERTED.has(c.id) ? '<i class="flag"></i>' : ''}<span class="yes">✓</span></span></button></li>`;
+}
+function placePanel() {
+  const panel = document.getElementById('panel'), card = cardEl(sel);
+  if (narrow.matches && card) { card.closest('.tier').appendChild(panel); panel.hidden = false; }
+  else { document.getElementById('side').appendChild(panel); panel.hidden = narrow.matches || !sel; }
 }
 function drawBoard() {
+  const board = document.getElementById('board'), act = document.activeElement;
+  const back = board.contains(act) ? (act.dataset.id ? `.cc[data-id="${CSS.escape(act.dataset.id)}"]` : act.dataset.fold ? `.fold[data-fold="${act.dataset.fold}"]` : act.id ? '#' + act.id : null) : null;
+  document.getElementById('side').appendChild(document.getElementById('panel'));
   const vis = CARDS.filter(c => seg === 'all' || (seg === 'premium' ? (c.segment === 'premium' || c.segment === 'ultra') : c.segment === seg));
   const rows = TIERS.map(t => [t[0], t[2]]).concat([['U', 'Unrated']]);
-  const board = document.getElementById('board'), panel = document.getElementById('panel');
   board.innerHTML = rows.map(([t, lab]) => {
-    const cs = vis.filter(c => c.tier === t).sort((a, b) => b.score - a.score);
+    const cs = vis.filter(c => c.tier === t).sort(byScore);
     if (t === 'U' && !cs.length) return '';
-    return `<div class="tier" data-t="${t}"><div class="tl" style="background:var(--${t});color:var(--${t}2)">${t === 'U' ? '?' : t}<small>${lab}</small></div><div class="cards">${cs.length ? cs.map(chip).join('') : '<span class="empty">None in this view</span>'}</div></div>`;
+    const shut = folded(t) && cs.length > 0, n = cs.length === 1 ? '1 card' : cs.length + ' cards';
+    return `<section class="tier" data-t="${t}" style="${tierVars(t)}" aria-labelledby="t-${t}"><div class="th"><h2 id="t-${t}"><span class="code">${t === 'U' ? '?' : t}</span>${lab}</h2><span class="ct">${n}</span>${narrow.matches && FOLD.includes(t) && cs.length ? `<button class="fold" data-fold="${t}" aria-expanded="${!shut}" aria-controls="c-${t}">${shut ? 'Show' : 'Hide'}</button>` : ''}</div>${cs.length ? `<ul class="cards" id="c-${t}"${shut ? ' hidden' : ''}>${cs.map(chip).join('')}</ul>` : '<p class="empty">None in this view</p>'}</section>`;
   }).join('');
-  if (narrow.matches) {
-    const card = sel && board.querySelector(`.cc[data-id="${CSS.escape(sel)}"]`);
-    if (card) { card.closest('.tier').after(panel); panel.hidden = false; } else { document.getElementById('side').appendChild(panel); panel.hidden = true; }
-  } else { document.getElementById('side').appendChild(panel); panel.hidden = false; }
+  placePanel();
+  if (back) board.querySelector(back)?.focus({preventScroll: true});
 }
 function drawPanel() {
-  if (!sel && !narrow.matches) sel = CARDS.slice().sort((a, b) => b.score - a.score)[0].id;
+  if (!sel && !narrow.matches) sel = CARDS.slice().sort(byScore)[0].id;
   const c = CARDS.find(x => x.id === sel); const panel = document.getElementById('panel');
   if (!c) { panel.innerHTML = ''; return; }
   const s = c.sig, vshort = {'Take It':'Take it','Take It Or Leave It':'Either way','Leave It':'Leave it'};
   const bars = Object.keys(DEF).map(k => `<div class="srow"><span>${LAB[k]}</span><span class="track"><i style="width:${s[k] == null ? 0 : Math.round(s[k] * 100)}%"></i></span><span>${s[k] == null ? '–' : Math.round(s[k] * 100)}</span></div>`).join('');
-  const ex = (c.experts || []).map(e => `<div class="ex"><b>${esc(e.site)}</b> <span>${esc(e.stance)}${e.score5 ? ', ' + esc(e.score5) + '/5' : ''}</span>${e.quote ? `<br>${e.url ? `<a href="${esc(e.url)}">“${esc(e.quote)}”</a>` : `“${esc(e.quote)}”`}` : ''}</div>`).join('');
+  const ex = (c.experts || []).map(e => `<div class="ex"><b>${esc(e.site)}</b> <span>${esc(e.stance)}${e.score5 ? ', ' + esc(e.score5) + '/5' : ''}</span>${e.quote ? `<q>“${esc(e.quote)}”</q>` : ''}${e.url ? `<a href="${esc(e.url)}">Read it on ${esc(e.site.split(' / ')[0])}</a>` : ''}</div>`).join('');
   const seed = c.seedly && c.seedly.rating ? `<div class="ex"><b>Seedly</b> <span>${c.seedly.rating.toFixed(1)} stars from ${c.seedly.review_count} reviews${c.seedly.latest_review_date ? ', latest ' + esc(c.seedly.latest_review_date) : ''}</span></div>` : '';
   panel.innerHTML = `
-    <div class="ph"><div><div class="k">${esc(c.issuer)} · ${c.tier === 'U' ? 'unrated' : 'tier ' + c.tier}</div><h2>${esc(c.name)}</h2></div>
-    ${c.segment === 'ultra' ? '' : `<div class="big">${c.score}</div>`}${narrow.matches ? '<button class="x" id="close" aria-label="Close">×</button>' : ''}</div>
+    <div class="ph"><div><div class="k">${esc(c.issuer)}, ${c.tier === 'U' ? 'unrated' : 'tier ' + c.tier}</div><h3>${esc(c.name)}</h3></div>
+    ${c.segment === 'ultra' ? '' : `<div class="big" aria-label="Score ${c.score}">${c.score}</div>`}${narrow.matches ? '<button class="x" id="close" aria-label="Close card detail">×</button>' : ''}</div>
+    ${ALERTED.has(c.id) && META.alert ? `<p class="alertc"><i class="flag"></i><span>${esc(META.alert)}</span></p>` : ''}
     <div class="scores"><div>MileLion<b>${esc(vshort[c.ml_verdict] || '–')}</b></div><div>Suitesmile<b>${r5(c, 'Suitesmile') ? esc(r5(c, 'Suitesmile')) + '/5' : '–'}</b></div><div>Mainly Miles<b>${r5(c, 'Mainly Miles') ? esc(r5(c, 'Mainly Miles')) + '/5' : '–'}</b></div></div>
     ${c.ml_blurb ? `<p class="quote">“${esc(c.ml_blurb)}” <a href="${esc(c.ml_url)}">MileLion</a></p>` : ''}
     <dl class="specs"><dt>Bonus</dt><dd>${esc(c.bonus)}</dd><dt>Cap</dt><dd>${esc(c.cap)}</dd>${c.min_spend && c.min_spend !== 'None' ? `<dt>Min spend</dt><dd>${esc(c.min_spend)}</dd>` : ''}<dt>Annual fee</dt><dd>${esc(c.annual_fee)}</dd><dt>Income</dt><dd>${esc(c.income)}</dd></dl>
-    <button class="btn${c.mine ? ' on' : ''}" id="own" data-id="${esc(c.id)}">${c.mine ? '✓ In my wallet' : 'I have this card'}</button>
-    <details><summary>Why this score</summary>${bars}${ex}${seed}${(c.ml_category_picks || []).length ? `<div class="ex"><b>MileLion's pick for</b> <span>${esc(c.ml_category_picks.join(', '))}</span></div>` : ''}</details>`;
+    <button class="btn${c.mine ? ' on' : ''}" id="own" data-id="${esc(c.id)}" aria-pressed="${!!c.mine}">${c.mine ? '✓ In my wallet' : 'Add to my wallet'}</button>
+    <details${panel.querySelector('details')?.open ? ' open' : ''}><summary>Why this score</summary>${bars}${ex}${seed}${(c.ml_category_picks || []).length ? `<div class="ex"><b>MileLion's pick for</b> <span>${esc(c.ml_category_picks.join(', '))}</span></div>` : ''}</details>`;
 }
 function drawTable() {
   const vt = {'Take It':'Take it','Take It Or Leave It':'Either','Leave It':'Leave it'};
   const cols = [['name','Card'],['tier','Tier'],['score','Score','n'],['ml','MileLion'],['ss','Suitesmile','n'],['mm','Mainly Miles','n']];
   const val = (c, k) => k === 'ml' ? (c.ml_verdict || '') : k === 'ss' ? +(r5(c, 'Suitesmile') || -1) : k === 'mm' ? +(r5(c, 'Mainly Miles') || -1) : k === 'tier' ? 'SABCDU'.indexOf(c.tier) : k === 'name' ? c.name : c.score;
   const rows = CARDS.slice().sort((a, b) => { const x = val(a, sortK), y = val(b, sortK); return (x > y ? 1 : x < y ? -1 : 0) * sortD; });
-  document.getElementById('tbl').innerHTML = `<thead><tr>${cols.map(([k, l, n]) => `<th class="${n || ''}" data-k="${k}">${l}${sortK === k ? (sortD > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr><td><a href="#" data-id="${esc(c.id)}">${esc(nm(c))}</a></td><td><span class="pill" style="background:var(--${c.tier});color:var(--${c.tier}2)">${c.tier === 'U' ? '?' : c.tier}</span></td><td class="n">${c.segment === 'ultra' ? '–' : c.score}</td><td>${esc(vt[c.ml_verdict] || '–')}</td><td class="n">${esc(r5(c, 'Suitesmile') || '–')}</td><td class="n">${esc(r5(c, 'Mainly Miles') || '–')}</td></tr>`).join('')}</tbody>`;
+  const tbl = document.getElementById('tbl'), was = tbl.contains(document.activeElement) && document.activeElement.dataset.k;
+  tbl.innerHTML = `<thead><tr>${cols.map(([k, l, n]) => `<th class="${n || ''}" scope="col"${sortK === k ? ` aria-sort="${sortD > 0 ? 'ascending' : 'descending'}"` : ''}><button data-k="${k}">${l}${sortK === k ? (sortD > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr><td><a href="#board" data-id="${esc(c.id)}">${esc(nm(c))}</a></td><td><span class="pill${'DU'.includes(c.tier) ? ' o' : ''}" style="${tierVars(c.tier)}">${c.tier === 'U' ? '?' : c.tier}</span></td><td class="n">${c.segment === 'ultra' ? '–' : c.score}</td><td>${esc(vt[c.ml_verdict] || '–')}</td><td class="n">${esc(r5(c, 'Suitesmile') || '–')}</td><td class="n">${esc(r5(c, 'Mainly Miles') || '–')}</td></tr>`).join('')}</tbody>`;
+  if (was) tbl.querySelector(`button[data-k="${was}"]`)?.focus({preventScroll: true});
 }
 function drawWeights() {
   document.getElementById('weights').innerHTML = Object.keys(DEF).map(k => `<div class="wt"><label for="w-${k}">${LAB[k]}</label><input type="range" id="w-${k}" min="0" max="50" step="5" value="${W[k]}" data-k="${k}"><span id="v-${k}">${W[k]}</span></div>`).join('');
 }
-function all() { recompute(); drawPanel(); drawBoard(); drawTable(); }
-function pick(id) { sel = id; drawPanel(); drawBoard(); if (narrow.matches) document.getElementById('panel').scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+function drawTop() {
+  const top = CARDS.filter(c => c.tier === 'S').sort(byScore), changed = Object.keys(DEF).some(k => W[k] !== DEF[k]);
+  document.getElementById('topnow').innerHTML = top.length ? `S tier ${changed ? 'with your weights' : 'now'}: <b>${top.map(c => esc(nm(c))).join(', ')}</b>` : 'No card reaches S tier with these weights.';
+}
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+function all() { recompute(); drawPanel(); drawBoard(); drawTable(); drawTop(); }
+// Picking a card leaves the board in place, so the tapped card keeps keyboard focus.
+function pick(id, opts = {}) {
+  sel = id;
+  const c = CARDS.find(x => x.id === id);
+  if (c && folded(c.tier)) { openT.add(c.tier); drawBoard(); }
+  document.querySelectorAll('#board .cc').forEach(b => b.setAttribute('aria-current', b.dataset.id === sel));
+  drawPanel(); placePanel();
+  if (opts.focus) cardEl(id)?.focus({preventScroll: true});
+  if (id && narrow.matches) document.getElementById('panel').scrollIntoView({behavior: smooth(), block: 'nearest'});
+  else if (opts.focus) cardEl(id)?.scrollIntoView({behavior: smooth(), block: 'center'});
+}
+function closePanel() { const id = sel; pick(null); cardEl(id)?.focus({preventScroll: true}); }
 
 document.getElementById('board').addEventListener('click', e => {
   const b = e.target.closest('.cc'); if (b) { pick(sel === b.dataset.id && narrow.matches ? null : b.dataset.id); return; }
-  if (e.target.closest('#close')) { sel = null; drawPanel(); drawBoard(); }
+  const f = e.target.closest('.fold'); if (f) { const t = f.dataset.fold; if (openT.has(t)) { openT.delete(t); const c = CARDS.find(x => x.id === sel); if (c && c.tier === t) sel = null; } else openT.add(t); drawPanel(); drawBoard(); return; }
+  if (e.target.closest('#close')) closePanel();
 });
-document.getElementById('side').addEventListener('click', e => { if (e.target.closest('#close')) { sel = null; drawPanel(); drawBoard(); } });
-document.addEventListener('click', e => { const b = e.target.closest('#own'); if (!b) return; const id = b.dataset.id; MY.has(id) ? MY.delete(id) : MY.add(id); saveMy(); all(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && narrow.matches && sel && document.getElementById('panel').contains(document.activeElement)) closePanel(); });
+document.addEventListener('click', e => { const b = e.target.closest('#own'); if (!b) return; const id = b.dataset.id; MY.has(id) ? MY.delete(id) : MY.add(id); saveMy(); all(); document.getElementById('own')?.focus({preventScroll: true}); });
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { seg = b.dataset.seg; document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === b)); drawBoard(); }));
 document.getElementById('mine').addEventListener('change', e => document.getElementById('board').classList.toggle('showmine', e.target.checked));
 document.getElementById('weights').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; W[k] = +e.target.value; document.getElementById('v-' + k).textContent = W[k]; try { localStorage.setItem('tierW2', JSON.stringify(W)); } catch(err) {} all(); });
 document.getElementById('reset').addEventListener('click', () => { W = {...DEF}; try { localStorage.removeItem('tierW2'); } catch(err) {} drawWeights(); all(); });
 document.getElementById('tbl').addEventListener('click', e => {
-  const th = e.target.closest('th'); if (th) { const k = th.dataset.k; sortD = sortK === k ? -sortD : (k === 'name' || k === 'tier' ? 1 : -1); sortK = k; drawTable(); return; }
-  const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); pick(a.dataset.id); document.getElementById('board').scrollIntoView({behavior: 'smooth'}); }
+  const th = e.target.closest('th button'); if (th) { const k = th.dataset.k; sortD = sortK === k ? -sortD : (k === 'name' || k === 'tier' ? 1 : -1); sortK = k; drawTable(); return; }
+  const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); if (seg !== 'all') document.querySelector('.tab[data-seg="all"]').click(); pick(a.dataset.id, {focus: true}); }
 });
 narrow.addEventListener('change', () => { drawPanel(); drawBoard(); });
+document.getElementById('sub').textContent = `${CARDS.length} cards scored from The MileLion, Suitesmile, Mainly Miles and Seedly, as of ${META.scraped.replace(/ /g, '\u00a0')}. Tap a card to see why.`;
+document.getElementById('snap').textContent = META.scraped;
 document.getElementById('src').innerHTML = META.sources.filter(s => s.url).map(s => `<li><a href="${esc(s.url)}">${esc(s.name)}</a></li>`).join('');
 if (META.alert) { const al = document.getElementById('alert'); al.textContent = META.alert; al.hidden = false; }
+if (Object.keys(DEF).some(k => W[k] !== DEF[k])) document.getElementById('tune').open = true;
 drawWeights(); all();
 }
 </script>

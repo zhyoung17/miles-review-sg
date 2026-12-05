@@ -101,7 +101,7 @@ for c in cards:
     waiv = bool(re.search(r'FYF|free|waiv', af, re.I))
     fsc = 1 if (fv == 0 or (fv is not None and fv <= 262 and waiv)) else .8 if (fv or 0) <= 262 else .5 if (fv or 0) <= 700 else .15
     c['access'] = round(.7*isc + .3*fsc, 3)
-meta = {'scraped': '5 Dec 2026', 'expert_sites': sites, 'alert': 'Amaze and Instarem have been suspended since 3 Dec 2026 after what Instarem calls irregular activity (Suitesmile, updated 5 Dec). Until it is back, Citi Rewards + Amaze earns nothing extra on foreign currency.', 'sources': [
+meta = {'scraped': '5 Dec 2026', 'expert_sites': sites, 'alert_cards': ['citi-rewards'], 'alert': 'Amaze and Instarem have been suspended since 3 Dec 2026 after what Instarem calls irregular activity (Suitesmile, updated 5 Dec). Until it is back, Citi Rewards + Amaze earns nothing extra on foreign currency.', 'sources': [
   {'name': 'The MileLion: credit card review index (43 reviews, Aug 2025 to Dec 2026)', 'url': 'https://milelion.com/credit-card-reviews/', 'note': 'verdicts, specs, pros and cons pulled through the site\'s public WordPress API'},
   {'name': "The MileLion's 2026 Credit Card Strategy (29 Oct 2026)", 'url': 'https://milelion.com/2026/10/29/the-milelions-2026-credit-card-strategy/', 'note': 'his own lineup, minipack and best card per category'},
 ]}
