@@ -87,6 +87,22 @@ for i, rows in rows_by.items():
     out.sort(key=lambda x: sites.index(x['site']))
     byid[i]['experts'] = out
     byid[i]['site_scores'] = {x['site']: x['score'] for x in out}
+# Tim Talks Money (TikTok): his S-D tiers and 1-10 ratings, averaged per card. Blind-ranking positions are evidence only.
+TIER = {'S': 1.0, 'A': .8, 'B': .55, 'C': .3, 'D': 0.0}
+TIM = 'Tim Talks Money'
+if (DATA / 'tim_tiers.json').exists():
+    by = {}
+    for r in json.loads((DATA / 'tim_tiers.json').read_text()): by.setdefault(r['card'], []).append(r)
+    for i, rs in by.items():
+        vals = [TIER[r['value']] if r['kind'] == 'tier' else (r['value'] - 1) / 9 for r in rs if r['kind'] in ('tier', 'rating')]
+        if not vals: continue
+        sc = sum(vals) / len(vals)
+        rs.sort(key=lambda r: r['date'], reverse=True)
+        said = [(r['value'] + ' tier' if r['kind'] == 'tier' else '%d/10' % r['value'] if r['kind'] == 'rating' else 'no. %d of 10 in a blind ranking' % r['value']) + ' (' + r['date'][:7] + ')' for r in rs]
+        top = next(r for r in rs if r['quote'])
+        byid[i].setdefault('experts', []).append({'site': TIM, 'score': round(sc, 3), 'score5': None, 'label': ', '.join(said),
+            'stance': 'recommend' if sc >= .67 else 'avoid' if sc <= .33 else 'mixed', 'uses': [], 'quote': top['quote'], 'url': top['url']})
+        byid[i].setdefault('site_scores', {})[TIM] = round(sc, 3)
 # Access signal
 def money(s):
     m = re.search(r'S\$([\d,]+(?:\.\d+)?)', s or ''); return float(m.group(1).replace(',','')) if m else None
@@ -110,6 +126,7 @@ meta['sources'] += [
   {'name': 'Suitesmile: Best Miles Credit Cards in Singapore (updated 14 Nov 2026) and My Miles & Credit Card Strategy in 2026 (26 Oct)', 'url': 'https://suitesmile.com/best-miles-credit-cards-singapore/', 'note': 'scores out of 5, ranked picks and an explicit avoid list; has affiliate links'},
   {'name': 'Mainly Miles: 2026 card reviews and credit card hub (updated 1 Dec 2026)', 'url': 'https://mainlymiles.com/credit-cards/', 'note': 'scores out of 5; the site blocks scripts, so scores and quotes came from a single read through a text reader and could not be re-checked'},
   {'name': 'SingSaver: Best Air Miles Credit Cards of December 2026, plus Seedly blog: Best Miles Credit Cards By Category (1 Jul 2026)', 'url': 'https://www.singsaver.com.sg/credit-card/comparison/best-air-miles-credit-cards', 'note': 'both owned by MoneyHero and paid per application, so counted as one voice at half weight'}]
+meta['sources'].append({'name': 'Tim Talks Money on TikTok: card tier and 1-10 ranking videos (Nov 2025 to Nov 2026)', 'url': 'https://www.tiktok.com/@timtalksmoneysg', 'note': 'tiers read off TikTok auto-captions for 14 cards; he sells a miles ebook and consulting'})
 meta['sources'] += [
   {'name': 'Caps, fees and earn rates change often', 'url': None, 'note': 'check the bank\'s own terms before applying; this page reflects the reviews as published'},
   {'name': 'MileLion links some cards through referral or SingSaver offers; SingSaver is an affiliate comparison site', 'url': None, 'note': 'expert picks are opinion, not neutral data'}]

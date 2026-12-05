@@ -166,9 +166,10 @@ footer li{padding:7px 0}
   <details>
     <summary>How the score works</summary>
     <div class="defs">
-      <p>Up to seven signals, each 0 to 1, weighted into a score out of 100. A site that hasn't reviewed a card drops out for it. S is 90 and up, A 78, B 50, C 35, D anything lower.</p>
+      <p>Up to eight signals, each 0 to 1, weighted into a score out of 100. A site that hasn't reviewed a card drops out for it. S is 90 and up, A 78, B 50, C 35, D anything lower.</p>
       <p><b>MileLion</b>: Take It 1, Take It Or Leave It 0.5, Leave It 0. Plus a bonus if the card is in his own 2026 wallet.</p>
       <p><b>Suitesmile, Mainly Miles</b>: their /5 scores, each stretched to that site's own range so a harsh grader counts the same as a generous one. A card on Suitesmile's avoid list has a 0 averaged in.</p>
+      <p><b>Tim Talks Money</b>: the S to D tiers and 1 to 10 ratings from his TikTok ranking videos, averaged. He covers 14 cards, and sells a miles ebook and consulting.</p>
       <p><b>SingSaver / Seedly</b>: their best-card lists. Same owner, paid per application, so one small weight.</p>
       <p><b>Seedly stars</b>: user ratings, pulled toward average when reviews are few or old.</p>
       <p><b>Access</b>: income bar and annual fee.</p>
@@ -189,8 +190,8 @@ footer li{padding:7px 0}
 const DATA = __DATA__;
 const CARDS = DATA.cards, META = DATA.meta;
 const SHORT = {'maybank-world':'Maybank World MC','uob-ladys':"UOB Lady's",'amex-kf-ascend':'AMEX KF Ascend','amex-sol-pps':'AMEX Solitaire PPS','sc-vi':'StanChart VI','uob-vi-metal':'UOB VI Metal','maybank-vi':'Maybank VI','amex-plat-charge':'AMEX Plat Charge','amex-plat-credit':'AMEX Plat Credit','maybank-xl':'Maybank XL'};
-const DEF = {ml:25,wallet:10,ss:20,mm:20,mh:5,crowd:10,access:10};
-const LAB = {ml:'MileLion verdict',wallet:"MileLion's wallet",ss:'Suitesmile',mm:'Mainly Miles',mh:'SingSaver / Seedly',crowd:'Seedly stars',access:'Access'};
+const DEF = {ml:25,wallet:10,ss:20,mm:20,tt:10,mh:5,crowd:10,access:10};
+const LAB = {ml:'MileLion verdict',wallet:"MileLion's wallet",ss:'Suitesmile',mm:'Mainly Miles',tt:'Tim Talks Money',mh:'SingSaver / Seedly',crowd:'Seedly stars',access:'Access'};
 const TIERS = [['S',90,'Must-have'],['A',78,'Great'],['B',50,'Niche'],['C',35,'Meh'],['D',-1,'Skip']];
 const narrow = matchMedia('(max-width: 999px)');
 const ALERTED = new Set(META.alert_cards || []), FOLD = 'CDU', openT = new Set();
@@ -211,7 +212,7 @@ function signals(c) {
   const s0 = c.site_scores || {};
   let crowd = null;
   if (c.seedly && c.seedly.rating) { const n = (c.seedly.review_count || 0) * (c.seedly.reviews_last_24m ? 1 : .5), raw = (c.seedly.rating - 1) / 4; crowd = (n * raw + 8 * .6) / (n + 8); }
-  return {ml, wallet, ss: s0['Suitesmile'] ?? null, mm: s0['Mainly Miles'] ?? null, mh: s0['SingSaver / Seedly'] ?? null, crowd, access: c.access};
+  return {ml, wallet, ss: s0['Suitesmile'] ?? null, mm: s0['Mainly Miles'] ?? null, tt: s0['Tim Talks Money'] ?? null, mh: s0['SingSaver / Seedly'] ?? null, crowd, access: c.access};
 }
 function score(s) { let tw = 0, tot = 0; for (const k in W) { if (s[k] == null) continue; tw += W[k]; tot += W[k] * s[k]; } return tw ? Math.round(100 * tot / tw) : 0; }
 function recompute() {
@@ -255,7 +256,7 @@ function drawPanel() {
   if (!c) { panel.innerHTML = ''; return; }
   const s = c.sig, vshort = {'Take It':'Take it','Take It Or Leave It':'Either way','Leave It':'Leave it'};
   const bars = Object.keys(DEF).map(k => `<div class="srow"><span>${LAB[k]}</span><span class="track"><i style="width:${s[k] == null ? 0 : Math.round(s[k] * 100)}%"></i></span><span>${s[k] == null ? '–' : Math.round(s[k] * 100)}</span></div>`).join('');
-  const ex = (c.experts || []).map(e => `<div class="ex"><b>${esc(e.site)}</b> <span>${esc(e.stance)}${e.score5 ? ', ' + esc(e.score5) + '/5' : ''}</span>${e.quote ? `<q>“${esc(e.quote)}”</q>` : ''}${e.url ? `<a href="${esc(e.url)}">Read it on ${esc(e.site.split(' / ')[0])}</a>` : ''}</div>`).join('');
+  const ex = (c.experts || []).map(e => `<div class="ex"><b>${esc(e.site)}</b> <span>${esc(e.label || e.stance)}${e.score5 ? ', ' + esc(e.score5) + '/5' : ''}</span>${e.quote ? `<q>“${esc(e.quote)}”</q>` : ''}${e.url ? `<a href="${esc(e.url)}">${e.site === 'Tim Talks Money' ? 'Watch it on TikTok' : 'Read it on ' + esc(e.site.split(' / ')[0])}</a>` : ''}</div>`).join('');
   const seed = c.seedly && c.seedly.rating ? `<div class="ex"><b>Seedly</b> <span>${c.seedly.rating.toFixed(1)} stars from ${c.seedly.review_count} reviews${c.seedly.latest_review_date ? ', latest ' + esc(c.seedly.latest_review_date) : ''}</span></div>` : '';
   panel.innerHTML = `
     <div class="ph"><div><div class="k">${esc(c.issuer)}, ${c.tier === 'U' ? 'unrated' : 'tier ' + c.tier}</div><h3>${esc(c.name)}</h3></div>
@@ -314,7 +315,7 @@ document.getElementById('tbl').addEventListener('click', e => {
   const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); if (seg !== 'all') document.querySelector('.tab[data-seg="all"]').click(); pick(a.dataset.id, {focus: true}); }
 });
 narrow.addEventListener('change', () => { drawPanel(); drawBoard(); });
-document.getElementById('sub').textContent = `${CARDS.length} cards scored from The MileLion, Suitesmile, Mainly Miles and Seedly, as of ${META.scraped.replace(/ /g, '\u00a0')}. Tap a card to see why.`;
+document.getElementById('sub').textContent = `${CARDS.length} cards scored from The MileLion, Suitesmile, Mainly Miles, Tim Talks Money and Seedly, as of ${META.scraped.replace(/ /g, '\u00a0')}. Tap a card to see why.`;
 document.getElementById('snap').textContent = META.scraped;
 document.getElementById('src').innerHTML = META.sources.filter(s => s.url).map(s => `<li><a href="${esc(s.url)}">${esc(s.name)}</a></li>`).join('');
 if (META.alert) { const al = document.getElementById('alert'); al.textContent = META.alert; al.hidden = false; }
