@@ -116,11 +116,11 @@ meta['sources'] += [
 data = {'cards': cards, 'meta': meta}
 html = (ROOT / 'scripts' / 'template.html').read_text().replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 # GitHub Pages serves the file as is, so give it a full document: doctype, charset, mobile viewport
-cut = html.index('<div class="band">')
+head, body = html.split('<!--body-->', 1)
 page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<meta name="description" content="Consensus S-to-D tier list of 43 Singapore miles credit cards from The MileLion, Suitesmile, Mainly Miles, SingSaver/Seedly and Seedly ratings.">\n'
-        + html[:cut].strip() + '\n</head>\n<body>\n' + html[cut:].strip() + '\n</body>\n</html>\n')
+        + head.strip() + '\n</head>\n<body>\n' + body.strip() + '\n</body>\n</html>\n')
 DOCS.mkdir(exist_ok=True); (DOCS / 'index.html').write_text(page)
 (DATA / 'cards.json').write_text(json.dumps(data, indent=1, ensure_ascii=False))
 print('sites:', sites); print('unmatched:', unmatched)

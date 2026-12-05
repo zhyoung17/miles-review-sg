@@ -1,242 +1,246 @@
 <title>SG Miles Card Tiers</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday hobby, a ranking you argue about with friends
-   IDEA a real tier board with the cards themselves laid on it, card-shaped and coloured like their issuers
-   PICTURE the tier board: S to D rows, each card a little plastic card with its score
-   COLOUR board ground (white / near-black), ink, classic tier ramp coral-orange-yellow-green-blue, issuer colours on the cards
-   TYPE Space Grotesk 600 + Inter
-   LAYOUT laptop: title strip, controls, board left with sticky detail panel right; phone: title, board, detail under it */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#111318,#eef0f4);--mut:light-dark(#5b616e,#9aa1ad);--line:light-dark(#e3e6eb,#262a33);--row:light-dark(#f4f6f9,#171a20);--pan:light-dark(#f7f8fa,#151820);--acc:#1240e0;--S:#ff5a5f;--A:#ff9f43;--B:#ffd23f;--C:#7bd389;--D:#6cb4ee;--U:#a3a9b4}
+/* VOICE everyday money hobby, calm and quick to scan
+   IDEA a transit-style board: one green line from S down to D, cards as plain tiles on it
+   PICTURE the tier board itself, five rows in a single green ramp, flat card tiles with an issuer dot and score
+   COLOUR deep green band #00463c, white ground, green ramp for tiers, coral only for the one warning
+   TYPE Inter Tight 700 + Inter
+   LAYOUT laptop: green title band, then board left and sticky detail right; phone: title, board, detail opens under the tapped row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1210);--ink:light-dark(#0f1a17,#e8efec);--mut:light-dark(#56645f,#97a7a1);--line:light-dark(#e1e8e4,#22302b);--row:light-dark(#f4f7f5,#111a17);--tile:light-dark(#ffffff,#18221f);--band:light-dark(#00463c,#0a2e28);--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00463c,#7fd3b2);
+--S:light-dark(#00463c,#6cc9a4);--S2:light-dark(#ffffff,#06231d);--A:light-dark(#2e7d64,#3f8f74);--A2:#ffffff;--B:light-dark(#9ccbb2,#2f5446);--B2:light-dark(#0f1a17,#e8efec);--C:light-dark(#d6e9de,#24372f);--C2:light-dark(#0f1a17,#e8efec);--D:light-dark(#eef2f0,#1b2522);--D2:light-dark(#56645f,#b7c5bf);--U:light-dark(#e9ecea,#1b2120);--U2:light-dark(#56645f,#97a7a1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
-h2{font-size:26px;font-weight:600;margin-bottom:12px}
-h3{font-size:20px;font-weight:600}
-.lede{max-width:68ch;margin:10px 0 0;color:var(--mut)}
-.lede b{color:var(--ink)}
-.alert{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:light-dark(#fff4d6,#33280a);border:1px solid light-dark(#f0d48a,#6b5418);font-size:14.5px;max-width:80ch}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 14px}
-.seg{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
-.seg:hover{border-color:var(--mut)}
-.seg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tog{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px);padding-bottom:26px}
+h1{font-size:clamp(30px,4vw,44px);font-weight:700}
+.sub{margin:8px 0 0;color:var(--lime);font-size:16px;max-width:60ch}
+.note{margin:14px 0 0;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:baseline}
+.note::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--coral);transform:translateY(-1px)}
+.bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;margin:14px 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tab{border:0;background:none;color:var(--mut);font:500 15px Inter,sans-serif;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed=true]{background:var(--row);color:var(--ink);font-weight:600}
+.tog{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;color:var(--ink)}
 .tog input{width:18px;height:18px;accent-color:var(--acc)}
-.main{display:grid;gap:20px}
-@media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.panel{position:sticky;top:16px}}
-.board{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tier{display:grid;grid-template-columns:64px minmax(0,1fr);border-top:1px solid var(--line)}
+.tog span{color:var(--mut);font-size:14px}
+.main{display:grid;gap:20px;padding-bottom:36px}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}#side{position:sticky;top:16px}}
+.board{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tier{display:grid;grid-template-columns:56px minmax(0,1fr);border-top:1px solid var(--line)}
 .tier:first-child{border-top:0}
-.tl{display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 30px "Space Grotesk",sans-serif;color:#111318;padding:8px 4px;text-align:center}
-.tl small{font:500 11px Inter,sans-serif;margin-top:2px;opacity:.75}
-.cards{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--row);min-height:104px;align-content:flex-start}
-.empty{color:var(--mut);font-size:14px;align-self:center;padding-left:6px}
-.cc{position:relative;width:136px;aspect-ratio:1.586;border-radius:9px;border:0;padding:9px 10px;text-align:left;cursor:pointer;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 100%,#fff 0%),color-mix(in srgb,var(--c) 78%,#000));font:600 13px/1.15 Inter,sans-serif;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .12s}
-.cc::before{content:"";position:absolute;left:10px;top:24px;width:20px;height:15px;border-radius:3px;background:linear-gradient(135deg,#f3d27a,#b8913a);opacity:.9}
-.cc.lt{color:#1a1500}
-.cc:hover,.cc:focus-visible{transform:translateY(-2px)}
-.cc:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.cc[aria-current=true]{outline:3px solid var(--ink);outline-offset:2px}
-.cc .is{font:500 10.5px Inter,sans-serif;opacity:.85;position:absolute;top:8px;left:10px}
-.cc .sc{position:absolute;top:7px;right:8px;font:700 12px "Space Grotesk",sans-serif;background:rgba(0,0,0,.28);padding:1px 6px;border-radius:6px}
-.cc.lt .sc{background:rgba(255,255,255,.55)}
-.cc .mine{position:absolute;bottom:-1px;right:-1px;background:var(--bg);color:var(--ink);font:600 10.5px Inter,sans-serif;padding:2px 6px;border-radius:7px 0 9px 0;display:none}
-.showmine .cc.own .mine{display:block}
-.showmine .cc:not(.own){opacity:.38}
-.panel{border:1px solid var(--line);border-radius:12px;background:var(--pan);padding:18px}
-.panel .k{color:var(--mut);font-size:13px}
-.vd{display:inline-block;font:600 13px Inter,sans-serif;padding:3px 9px;border-radius:999px;margin:8px 6px 0 0;background:var(--row);border:1px solid var(--line)}
-.vd.t{background:#d9f5e1;color:#0c5a26;border-color:#b6e6c4}.vd.m{background:#fff2cc;color:#6b4e00;border-color:#f0dc9c}.vd.l{background:#ffe0e0;color:#8a1111;border-color:#f3baba}
-.quote{margin:12px 0;font-size:15px}
-.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:12px 0}
+.tl{display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 26px "Inter Tight",sans-serif;padding:8px 2px;text-align:center}
+.tl small{font:500 12px Inter,sans-serif;margin-top:2px;opacity:.85}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;padding:8px;background:var(--row)}
+.empty{color:var(--mut);font-size:14px;padding:12px 6px}
+.cc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:6px;min-height:58px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--tile);color:var(--ink);font:600 14px/1.25 Inter,sans-serif;text-align:left;cursor:pointer}
+.cc:hover{border-color:var(--mut)}
+.cc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cc[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:4px}
+.sc{font:600 13px "Inter Tight",sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.cc .yes{display:none;color:var(--acc);font-size:13px}
+.cc.own .yes{display:inline}
+.showmine .cc:not(.own){opacity:.32}
+#panel{border:1px solid var(--line);border-radius:12px;background:var(--tile);padding:18px}
+.cards #panel,.board>#panel{border-radius:0;border-width:1px 0 0}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.k{color:var(--mut);font-size:14px}
+.ph h2{font-size:24px;margin-top:2px}
+.big{font:700 34px/1 "Inter Tight",sans-serif;color:var(--acc)}
+.x{border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
+.scores div{background:var(--row);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mut)}
+.scores b{display:block;font:600 16px "Inter Tight",sans-serif;color:var(--ink)}
+.quote{margin:0 0 12px;font-size:15px}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px;margin:0 0 14px}
 .specs dt{color:var(--mut)}.specs dd{margin:0}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px}
-.pc ul{margin:4px 0 0;padding-left:18px}
-.sig{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-.srow{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
-.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--acc)}
-.ex{font-size:13.5px;margin:6px 0;padding-left:10px;border-left:2px solid var(--line)}
-.ex b{font-weight:600}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;padding:9px 14px;border-radius:8px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--mut)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}
+.srow{display:grid;grid-template-columns:118px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.track{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--acc)}
+.ex{font-size:14px;margin:10px 0}
+.ex span{color:var(--mut)}
 a{color:var(--acc)}
-:root[data-theme=dark] a{color:#8fa8ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#8fa8ff}}
-.two{display:grid;gap:24px}
-@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.wt{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.more{padding-bottom:40px}
+.more>.wrap>details{border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;margin:0 0 10px}
+.more summary{font:600 18px "Inter Tight",sans-serif;padding:8px 0}
+.wt{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .wt input{width:100%;accent-color:var(--acc);height:28px}
-.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;padding:8px 14px;border-radius:8px;cursor:pointer}
-.note{font-size:14px;color:var(--mut)}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.defs{display:grid;gap:4px 16px;font-size:14px;color:var(--mut);margin:14px 0 0}
+.defs b{color:var(--ink);font-weight:600}
+@media(min-width:800px){.howgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}}
+.scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-weight:600;background:var(--row);cursor:pointer}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mut);cursor:pointer}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;width:26px;text-align:center;font:700 13px "Space Grotesk",sans-serif;border-radius:5px;color:#111318}
-footer{font-size:13.5px;color:var(--mut)}
-footer li{margin:4px 0}
-@media(max-width:600px){.cc{width:calc(50% - 4px);aspect-ratio:1.85}.tl small{font-size:10px}.tier{grid-template-columns:48px minmax(0,1fr)}.tl{font-size:24px}.tog{margin-left:0}.wt{grid-template-columns:110px minmax(0,1fr) 34px}table{font-size:13px}th,td{padding:6px 6px}.pc{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.cc{transition:none}}
+.pill{display:inline-block;width:24px;text-align:center;font:700 13px "Inter Tight",sans-serif;border-radius:5px}
+footer{font-size:13.5px;color:var(--mut);margin-top:18px}
+footer ul{margin:6px 0 0;padding-left:18px}
+footer li{margin:3px 0}
+@media(max-width:600px){.tier{grid-template-columns:40px minmax(0,1fr)}.tl{font-size:22px}.tl small{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wt{grid-template-columns:112px minmax(0,1fr) 30px}table{font-size:13px}th,td{padding:6px 5px}.ph h2{font-size:22px}}
 </style>
-
-<div class="band"><div class="wrap">
+<!--body-->
+<header class="top band"><div class="wrap">
   <h1>Singapore miles cards, ranked</h1>
-  <p class="lede" id="lede">A consensus tier list built from The MileLion's full 2025–26 review set, his own 2026 card lineup, other Singapore miles sites and Seedly user ratings. Tap any card for the why.</p>
-  <p class="alert" id="alert" hidden></p>
-  <div class="bar" role="toolbar" aria-label="Filter cards">
-    <button class="seg" data-seg="all" aria-pressed="true">All cards</button>
-    <button class="seg" data-seg="specialist" aria-pressed="false">4 mpd specialists</button>
-    <button class="seg" data-seg="general" aria-pressed="false">General spend</button>
-    <button class="seg" data-seg="premium" aria-pressed="false">S$120k+ premium</button>
-    <label class="tog"><input type="checkbox" id="mine"> Show my wallet <span id="mycount" class="note"></span></label>
+  <p class="sub">43 cards scored from The MileLion, Suitesmile, Mainly Miles and Seedly. Tap a card to see why.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <p class="note" id="alert" hidden></p>
+  <div class="bar">
+    <div class="tabs" role="toolbar" aria-label="Filter cards">
+      <button class="tab" data-seg="all" aria-pressed="true">All</button>
+      <button class="tab" data-seg="specialist" aria-pressed="false">4 mpd</button>
+      <button class="tab" data-seg="general" aria-pressed="false">General spend</button>
+      <button class="tab" data-seg="premium" aria-pressed="false">Premium</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="mine"> My wallet <span id="mycount"></span></label>
   </div>
   <div class="main">
     <div class="board" id="board"></div>
-    <aside class="panel" id="panel" aria-live="polite"></aside>
+    <aside id="side"><div id="panel" aria-live="polite" hidden></div></aside>
   </div>
-</div></div>
+</div></main>
 
-<div class="band" style="padding-top:0"><div class="wrap two">
-  <section>
-    <h2>How the score works</h2>
-    <p class="note" style="margin-top:0">Each card gets seven signals from 0 to 1, weighted into a score out of 100. A site that hasn't reviewed a card drops out for that card and the other weights fill in. Drag the weights and the board re-tiers. S is 90+, A 78+, B 50+, C 35+, D below.</p>
-    <div id="weights"></div>
-    <button class="btn" id="reset">Reset weights</button>
-  </section>
-  <section>
-    <h2>What each signal means</h2>
-    <dl class="specs" style="font-size:15px">
-      <dt>MileLion verdict</dt><dd>Take It 1, Take It Or Leave It 0.5, Leave It 0. Journey is Take It in year one, Take It Or Leave It after, so 0.75.</dd>
-      <dt>MileLion's wallet</dt><dd>In his "minipack" for smaller spenders 1; in his own 2026 lineup 0.8; named best for a category only 0.4.</dd>
-      <dt>Suitesmile</dt><dd>Its /5 score from Best Miles Credit Cards (Nov 2026), stretched to its own 0.5 to 4.5 range. A card that also sits on one of its avoid lists gets a 0 averaged in with the score. Cards it lists without a score use recommend 1, neutral 0.5, avoid 0.</dd>
-      <dt>Mainly Miles</dt><dd>Its /5 review score (2026 reviews), stretched to its own 2 to 4.5 range, so a harsh grader counts the same as a generous one. The site blocks scripts, so these scores come from a single read and couldn't be re-checked.</dd>
-      <dt>SingSaver / Seedly</dt><dd>Their best-card lists: recommend 1, neutral 0.5, avoid 0. Both are MoneyHero and paid per application, so they share one small weight.</dd>
-      <dt>Crowd</dt><dd>Seedly star rating, pulled toward 3.4 stars when a card has few reviews; pages with no review in the last two years count half. Missing ratings drop out and the other weights fill in. Most Seedly reviews predate 2025, so this is a light tiebreaker.</dd>
-      <dt>Access</dt><dd>Income bar (S$30k scores highest) and annual fee (free or waivable scores highest). Relationship-only cards score low.</dd>
-    </dl>
-  </section>
-</div></div>
-
-<div class="band" style="padding-top:0"><div class="wrap">
-  <h2>Every card, sortable</h2>
-  <div class="scroll"><table id="tbl"></table></div>
-</div></div>
-
-<div class="band" style="padding-top:0"><div class="wrap">
+<section class="band more"><div class="wrap">
+  <details>
+    <summary>How the score works</summary>
+    <div class="howgrid">
+      <div>
+        <p style="margin:6px 0 4px;font-size:15px">Up to seven signals, each 0 to 1, weighted into a score out of 100. A site that hasn't reviewed a card drops out for it. Drag to re-rank. S 90+, A 78+, B 50+, C 35+.</p>
+        <div id="weights"></div>
+        <button class="btn" id="reset">Reset weights</button>
+      </div>
+      <div class="defs">
+        <div><b>MileLion</b>: Take It 1, Take It Or Leave It 0.5, Leave It 0. Plus a bonus if the card is in his own 2026 wallet.</div>
+        <div><b>Suitesmile, Mainly Miles</b>: their /5 scores, each stretched to that site's own range so a harsh grader counts the same as a generous one. A card on Suitesmile's avoid list has a 0 averaged in.</div>
+        <div><b>SingSaver / Seedly</b>: their best-card lists. Same owner, paid per application, so one small weight.</div>
+        <div><b>Seedly stars</b>: user ratings, pulled toward average when reviews are few or old.</div>
+        <div><b>Access</b>: income bar and annual fee.</div>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>All cards as a table</summary>
+    <div class="scroll"><table id="tbl"></table></div>
+  </details>
   <footer>
-    <h3 style="color:var(--ink);margin-bottom:6px">Sources and caveats</h3>
+    <b style="color:var(--ink)">Sources.</b> Snapshot taken 5 Dec 2026. Caps and fees change: check the bank's terms before applying. Not financial advice.
     <ul id="src"></ul>
   </footer>
-</div></div>
+</div></section>
 
 <script>
 {
 const DATA = __DATA__;
 const CARDS = DATA.cards, META = DATA.meta;
-const ISS = {Citi:'#0b4ea2',DBS:'#c8102e',UOB:'#14316b',HSBC:'#3b3f45',OCBC:'#8a1538',Maybank:'#f2c200',StanChart:'#0f7a4f',AMEX:'#556270',Trust:'#5b3fd1',BOC:'#6b1d1d',Chocolate:'#5a3825',DCS:'#1b1b1f'};
-const LIGHT = new Set(['Maybank']);
+const ISS = {Citi:'#0b6fd6',DBS:'#d7262f',UOB:'#1f3f8f',HSBC:'#5b6169',OCBC:'#a0173f',Maybank:'#e8b400',StanChart:'#12905e',AMEX:'#5f7a96',Trust:'#6a4fe0',BOC:'#8a2a2a',Chocolate:'#6b4329',DCS:'#2b2b30'};
+const SHORT = {'maybank-world':'Maybank World MC','uob-ladys':"UOB Lady's",'amex-kf-ascend':'AMEX KF Ascend','amex-sol-pps':'AMEX Solitaire PPS','sc-vi':'StanChart VI','uob-vi-metal':'UOB VI Metal','maybank-vi':'Maybank VI','amex-plat-charge':'AMEX Plat Charge','amex-plat-credit':'AMEX Plat Credit','maybank-xl':'Maybank XL'};
 const DEF = {ml:25,wallet:10,ss:20,mm:20,mh:5,crowd:10,access:10};
-const LAB = {ml:'MileLion verdict',wallet:"MileLion's wallet",ss:'Suitesmile',mm:'Mainly Miles',mh:'SingSaver / Seedly',crowd:'Crowd (Seedly)',access:'Access'};
-let W = {...DEF}, seg = 'all', sel = null, sortK = 'score', sortD = -1;
-let MY = new Set();
-try { MY = new Set(JSON.parse(localStorage.getItem('myCards') || '[]')); } catch(e) {}
-const saveMy = () => { try { localStorage.setItem('myCards', JSON.stringify([...MY])); } catch(e) {} };
-try { const s = JSON.parse(localStorage.getItem('tierW2')||'null'); if (s) W = {...DEF, ...s}; } catch(e) {}
-const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const LAB = {ml:'MileLion verdict',wallet:"MileLion's wallet",ss:'Suitesmile',mm:'Mainly Miles',mh:'SingSaver / Seedly',crowd:'Seedly stars',access:'Access'};
 const TIERS = [['S',90,'Must-have'],['A',78,'Great'],['B',50,'Niche'],['C',35,'Meh'],['D',-1,'Skip']];
+const narrow = matchMedia('(max-width: 999px)');
+let W = {...DEF}, seg = 'all', sel = null, sortK = 'score', sortD = -1;
+try { const s = JSON.parse(localStorage.getItem('tierW2') || 'null'); if (s) W = {...DEF, ...s}; } catch(e) {}
+let MY = null;
+try { const m = localStorage.getItem('myCards'); if (m) MY = new Set(JSON.parse(m)); } catch(e) {}
+if (!MY) MY = new Set(CARDS.filter(c => c.mine).map(c => c.id));
+const saveMy = () => { try { localStorage.setItem('myCards', JSON.stringify([...MY])); } catch(e) {} };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const nm = c => SHORT[c.id] || c.name;
 
 function signals(c) {
-  const v = c.ml_verdict, r = c.ml_verdict_recurring;
   const vm = {'Take It':1,'Take It Or Leave It':.5,'Leave It':0};
-  const ml = v == null ? null : (r ? (vm[v]+vm[r])/2 : vm[v]);
-  const wallet = c.minipack ? 1 : c.ml_wallet_2026 ? .8 : (c.ml_category_picks||[]).length ? .4 : 0;
-  const ss0 = c.site_scores || {};
-  const ss = ss0['Suitesmile'] ?? null, mm = ss0['Mainly Miles'] ?? null, mh = ss0['SingSaver / Seedly'] ?? null;
+  const v = c.ml_verdict, r = c.ml_verdict_recurring;
+  const ml = v == null ? null : (r ? (vm[v] + vm[r]) / 2 : vm[v]);
+  const wallet = c.minipack ? 1 : c.ml_wallet_2026 ? .8 : (c.ml_category_picks || []).length ? .4 : 0;
+  const s0 = c.site_scores || {};
   let crowd = null;
-  if (c.seedly && c.seedly.rating) { const n = (c.seedly.review_count || 0) * (c.seedly.reviews_last_24m ? 1 : 0.5), raw = (c.seedly.rating - 1) / 4; crowd = (n*raw + 8*0.6) / (n + 8); }
-  return {ml, wallet, ss, mm, mh, crowd, access: c.access};
+  if (c.seedly && c.seedly.rating) { const n = (c.seedly.review_count || 0) * (c.seedly.reviews_last_24m ? 1 : .5), raw = (c.seedly.rating - 1) / 4; crowd = (n * raw + 8 * .6) / (n + 8); }
+  return {ml, wallet, ss: s0['Suitesmile'] ?? null, mm: s0['Mainly Miles'] ?? null, mh: s0['SingSaver / Seedly'] ?? null, crowd, access: c.access};
 }
-function score(c) {
-  const s = signals(c); let tw = 0, tot = 0;
-  for (const k in W) { if (s[k] == null) continue; tw += W[k]; tot += W[k] * s[k]; }
-  return tw ? Math.round(100 * tot / tw) : 0;
+function score(s) { let tw = 0, tot = 0; for (const k in W) { if (s[k] == null) continue; tw += W[k]; tot += W[k] * s[k]; } return tw ? Math.round(100 * tot / tw) : 0; }
+function recompute() {
+  CARDS.forEach(c => { c.mine = MY.has(c.id); c.sig = signals(c); c.score = score(c.sig); c.tier = c.segment === 'ultra' ? 'U' : TIERS.find(t => c.score >= t[1])[0]; });
+  document.getElementById('mycount').textContent = MY.size ? `(${MY.size})` : '';
 }
-function tierOf(c) { if (c.segment === 'ultra') return 'U'; const sc = c.score; return TIERS.find(t => sc >= t[1])[0]; }
-function recompute() { CARDS.forEach(c => { c.mine = MY.has(c.id); c.sig = signals(c); c.score = score(c); c.tier = tierOf(c); }); const n = MY.size; document.getElementById('mycount').textContent = n ? `(${n})` : '(tap a card to add)'; }
+const r5 = (c, site) => { const e = (c.experts || []).find(x => x.site === site); return e && e.score5 ? e.score5 : null; };
 
 function chip(c) {
-  const col = ISS[c.issuer] || '#444';
-  return `<button class="cc${LIGHT.has(c.issuer)?' lt':''}${c.mine?' own':''}" style="--c:${col}" data-id="${esc(c.id)}" aria-current="${sel===c.id}" aria-label="${esc(c.name)}, score ${c.score}">
-    <span class="is">${esc(c.issuer)}</span>${c.segment==='ultra'?'':`<span class="sc">${c.score}</span>`}<span>${esc(c.name)}</span><span class="mine">Yours</span></button>`;
+  return `<button class="cc${c.mine ? ' own' : ''}" style="--c:${ISS[c.issuer] || '#777'}" data-id="${esc(c.id)}" aria-current="${sel === c.id}" aria-label="${esc(c.name)}${c.segment === 'ultra' ? '' : ', score ' + c.score}"><span class="dot"></span><span>${esc(nm(c))} <span class="yes">✓</span></span><span class="sc">${c.segment === 'ultra' ? '' : c.score}</span></button>`;
 }
 function drawBoard() {
-  const vis = CARDS.filter(c => seg === 'all' ? true : seg === 'premium' ? (c.segment === 'premium' || c.segment === 'ultra') : c.segment === seg);
-  const rows = TIERS.map(t => [t[0], t[2]]).concat([['U','S$500k club, unrated']]);
-  document.getElementById('board').innerHTML = rows.map(([t,lab]) => {
-    const cs = vis.filter(c => c.tier === t).sort((a,b) => b.score - a.score);
+  const vis = CARDS.filter(c => seg === 'all' || (seg === 'premium' ? (c.segment === 'premium' || c.segment === 'ultra') : c.segment === seg));
+  const rows = TIERS.map(t => [t[0], t[2]]).concat([['U', 'Unrated']]);
+  const board = document.getElementById('board'), panel = document.getElementById('panel');
+  board.innerHTML = rows.map(([t, lab]) => {
+    const cs = vis.filter(c => c.tier === t).sort((a, b) => b.score - a.score);
     if (t === 'U' && !cs.length) return '';
-    return `<div class="tier"><div class="tl" style="background:var(--${t})">${t==='U'?'?':t}<small>${esc(lab)}</small></div><div class="cards">${cs.length ? cs.map(chip).join('') : '<span class="empty">Nothing here in this view</span>'}</div></div>`;
+    return `<div class="tier" data-t="${t}"><div class="tl" style="background:var(--${t});color:var(--${t}2)">${t === 'U' ? '?' : t}<small>${lab}</small></div><div class="cards">${cs.length ? cs.map(chip).join('') : '<span class="empty">None in this view</span>'}</div></div>`;
   }).join('');
+  if (narrow.matches) {
+    const card = sel && board.querySelector(`.cc[data-id="${CSS.escape(sel)}"]`);
+    if (card) { card.closest('.tier').after(panel); panel.hidden = false; } else { document.getElementById('side').appendChild(panel); panel.hidden = true; }
+  } else { document.getElementById('side').appendChild(panel); panel.hidden = false; }
 }
-function vclass(v) { return v === 'Take It' ? 't' : v === 'Leave It' ? 'l' : v ? 'm' : ''; }
 function drawPanel() {
-  const c = CARDS.find(x => x.id === sel) || CARDS.slice().sort((a,b)=>b.score-a.score)[0];
-  sel = c.id;
-  const s = c.sig;
-  const bars = Object.keys(DEF).map(k => `<div class="srow"><span>${LAB[k]}</span><span class="track"><i style="width:${s[k]==null?0:Math.round(s[k]*100)}%"></i></span><span>${s[k]==null?'n/a':Math.round(s[k]*100)}</span></div>`).join('');
-  const ex = (c.experts||[]).map(e => `<div class="ex"><b>${esc(e.site)}</b> · ${esc(e.stance)}${e.score5?` · ${esc(e.score5)}/5`:''}${e.uses.length?`<br><span class="note">${esc(e.uses.join('; '))}</span>`:''}${e.quote?`<br>${e.url?`<a href="${esc(e.url)}">“${esc(e.quote)}”</a>`:`“${esc(e.quote)}”`}`:''}</div>`).join('') || '<p class="note">Not covered in the other sites\' current guides.</p>';
-  const sd = c.seedly && c.seedly.rating ? `${c.seedly.rating.toFixed(1)} ★ from ${c.seedly.review_count} reviews${c.seedly.latest_review_date?` (latest ${esc(c.seedly.latest_review_date)})`:''}` : 'No Seedly rating found';
-  document.getElementById('panel').innerHTML = `
-    <div class="k">${esc(c.issuer)} · tier ${c.tier==='U'?'unrated':c.tier}${c.mine?' · in your wallet':''}</div>
-    <h3 style="font-size:26px;margin-top:4px">${esc(c.name)} ${c.segment==='ultra'?'':`<span style="color:var(--mut);font-weight:500">${c.score}</span>`}</h3>
-    ${c.ml_verdict?`<span class="vd ${vclass(c.ml_verdict)}">MileLion: ${esc(c.ml_verdict)}${c.ml_verdict_recurring?` (then ${esc(c.ml_verdict_recurring)})`:''}</span>`:'<span class="vd">MileLion: no rating for S$500k cards</span>'}
-    ${c.minipack?'<span class="vd t">In his minipack</span>':c.ml_wallet_2026?'<span class="vd t">In his 2026 wallet</span>':''}
-    ${c.ml_blurb?`<p class="quote">“${esc(c.ml_blurb)}”</p>`:''}
-    <dl class="specs">
-      <dt>Bonus</dt><dd>${esc(c.bonus)}</dd>
-      <dt>Cap</dt><dd>${esc(c.cap)}</dd>
-      <dt>Min spend</dt><dd>${esc(c.min_spend)}</dd>
-      <dt>Local / FCY</dt><dd>${esc(c.local_mpd)} / ${esc(c.fcy_mpd)} · FCY fee ${esc(c.fcy_fee)}</dd>
-      <dt>Income</dt><dd>${esc(c.income)}</dd>
-      <dt>Annual fee</dt><dd>${esc(c.annual_fee)}</dd>
-      ${(c.ml_category_picks||[]).length?`<dt>His pick for</dt><dd>${esc(c.ml_category_picks.join(', '))}</dd>`:''}
-      <dt>Seedly</dt><dd>${c.seedly&&c.seedly.url?`<a href="${esc(c.seedly.url)}">${esc(sd)}</a>`:esc(sd)}</dd>
-    </dl>
-    ${c.ml_pros?`<div class="pc"><div><b>Good</b><ul>${c.ml_pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b>Bad</b><ul>${(c.ml_cons||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:''}
-    <div class="sig"><b style="font-size:14px">Signals</b>${bars}</div>
-    <div class="sig"><b style="font-size:14px">Other experts</b>${ex}</div>
-    <p style="margin:14px 0 0"><button class="btn" id="own" data-id="${esc(c.id)}">${c.mine ? 'Remove from my wallet' : 'I have this card'}</button></p>
-    <p class="note" style="margin-bottom:0"><a href="${esc(c.ml_url)}">MileLion review</a>, ${esc(c.ml_date)}</p>`;
+  if (!sel && !narrow.matches) sel = CARDS.slice().sort((a, b) => b.score - a.score)[0].id;
+  const c = CARDS.find(x => x.id === sel); const panel = document.getElementById('panel');
+  if (!c) { panel.innerHTML = ''; return; }
+  const s = c.sig, vshort = {'Take It':'Take it','Take It Or Leave It':'Either way','Leave It':'Leave it'};
+  const bars = Object.keys(DEF).map(k => `<div class="srow"><span>${LAB[k]}</span><span class="track"><i style="width:${s[k] == null ? 0 : Math.round(s[k] * 100)}%"></i></span><span>${s[k] == null ? '–' : Math.round(s[k] * 100)}</span></div>`).join('');
+  const ex = (c.experts || []).map(e => `<div class="ex"><b>${esc(e.site)}</b> <span>${esc(e.stance)}${e.score5 ? ', ' + esc(e.score5) + '/5' : ''}</span>${e.quote ? `<br>${e.url ? `<a href="${esc(e.url)}">“${esc(e.quote)}”</a>` : `“${esc(e.quote)}”`}` : ''}</div>`).join('');
+  const seed = c.seedly && c.seedly.rating ? `<div class="ex"><b>Seedly</b> <span>${c.seedly.rating.toFixed(1)} stars from ${c.seedly.review_count} reviews${c.seedly.latest_review_date ? ', latest ' + esc(c.seedly.latest_review_date) : ''}</span></div>` : '';
+  panel.innerHTML = `
+    <div class="ph"><div><div class="k">${esc(c.issuer)} · ${c.tier === 'U' ? 'unrated' : 'tier ' + c.tier}</div><h2>${esc(c.name)}</h2></div>
+    ${c.segment === 'ultra' ? '' : `<div class="big">${c.score}</div>`}${narrow.matches ? '<button class="x" id="close" aria-label="Close">×</button>' : ''}</div>
+    <div class="scores"><div>MileLion<b>${esc(vshort[c.ml_verdict] || '–')}</b></div><div>Suitesmile<b>${r5(c, 'Suitesmile') ? esc(r5(c, 'Suitesmile')) + '/5' : '–'}</b></div><div>Mainly Miles<b>${r5(c, 'Mainly Miles') ? esc(r5(c, 'Mainly Miles')) + '/5' : '–'}</b></div></div>
+    ${c.ml_blurb ? `<p class="quote">“${esc(c.ml_blurb)}” <a href="${esc(c.ml_url)}">MileLion</a></p>` : ''}
+    <dl class="specs"><dt>Bonus</dt><dd>${esc(c.bonus)}</dd><dt>Cap</dt><dd>${esc(c.cap)}</dd>${c.min_spend && c.min_spend !== 'None' ? `<dt>Min spend</dt><dd>${esc(c.min_spend)}</dd>` : ''}<dt>Annual fee</dt><dd>${esc(c.annual_fee)}</dd><dt>Income</dt><dd>${esc(c.income)}</dd></dl>
+    <button class="btn${c.mine ? ' on' : ''}" id="own" data-id="${esc(c.id)}">${c.mine ? '✓ In my wallet' : 'I have this card'}</button>
+    <details><summary>Why this score</summary>${bars}${ex}${seed}${(c.ml_category_picks || []).length ? `<div class="ex"><b>MileLion's pick for</b> <span>${esc(c.ml_category_picks.join(', '))}</span></div>` : ''}</details>`;
 }
-function r5(c,k) { const site = k==='ss' ? 'Suitesmile' : 'Mainly Miles'; const e = (c.experts||[]).find(x => x.site === site); return e && e.score5 ? e.score5 : null; }
 function drawTable() {
-  const cols = [['name','Card'],['tier','Tier'],['score','Score','n'],['ml','MileLion'],['ss','Suitesmile','n'],['mm','Mainly Miles','n'],['crowd','Seedly','n'],['income','Income'],['fee','Annual fee']];
-  const val = (c,k) => k==='ml' ? (c.ml_verdict||'—') : (k==='ss'||k==='mm') ? +(r5(c,k)||-1) : k==='crowd' ? (c.seedly&&c.seedly.rating ? c.seedly.rating : null) : k==='income' ? c.income : k==='fee' ? c.annual_fee : k==='tier' ? 'SABCDU'.indexOf(c.tier) : c[k];
-  const rows = CARDS.slice().sort((a,b) => { const x = val(a,sortK), y = val(b,sortK); return (x>y?1:x<y?-1:0) * sortD; });
-  document.getElementById('tbl').innerHTML = `<thead><tr>${cols.map(([k,l,n]) => `<th class="${n||''}" data-k="${k}">${l}${sortK===k?(sortD>0?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr><td><a href="#" data-id="${esc(c.id)}">${esc(c.name)}</a>${c.mine?' · yours':''}</td><td><span class="pill" style="background:var(--${c.tier})">${c.tier==='U'?'?':c.tier}</span></td><td class="n">${c.segment==='ultra'?'—':c.score}</td><td>${esc(c.ml_verdict||'—')}</td><td class="n">${r5(c,'ss')||'—'}</td><td class="n">${r5(c,'mm')||'—'}</td><td class="n">${c.seedly&&c.seedly.rating?c.seedly.rating.toFixed(1):'—'}</td><td>${esc(c.income)}</td><td>${esc(c.annual_fee)}</td></tr>`).join('')}</tbody>`;
+  const vt = {'Take It':'Take it','Take It Or Leave It':'Either','Leave It':'Leave it'};
+  const cols = [['name','Card'],['tier','Tier'],['score','Score','n'],['ml','MileLion'],['ss','Suitesmile','n'],['mm','Mainly Miles','n']];
+  const val = (c, k) => k === 'ml' ? (c.ml_verdict || '') : k === 'ss' ? +(r5(c, 'Suitesmile') || -1) : k === 'mm' ? +(r5(c, 'Mainly Miles') || -1) : k === 'tier' ? 'SABCDU'.indexOf(c.tier) : k === 'name' ? c.name : c.score;
+  const rows = CARDS.slice().sort((a, b) => { const x = val(a, sortK), y = val(b, sortK); return (x > y ? 1 : x < y ? -1 : 0) * sortD; });
+  document.getElementById('tbl').innerHTML = `<thead><tr>${cols.map(([k, l, n]) => `<th class="${n || ''}" data-k="${k}">${l}${sortK === k ? (sortD > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr><td><a href="#" data-id="${esc(c.id)}">${esc(nm(c))}</a></td><td><span class="pill" style="background:var(--${c.tier});color:var(--${c.tier}2)">${c.tier === 'U' ? '?' : c.tier}</span></td><td class="n">${c.segment === 'ultra' ? '–' : c.score}</td><td>${esc(vt[c.ml_verdict] || '–')}</td><td class="n">${esc(r5(c, 'Suitesmile') || '–')}</td><td class="n">${esc(r5(c, 'Mainly Miles') || '–')}</td></tr>`).join('')}</tbody>`;
 }
 function drawWeights() {
   document.getElementById('weights').innerHTML = Object.keys(DEF).map(k => `<div class="wt"><label for="w-${k}">${LAB[k]}</label><input type="range" id="w-${k}" min="0" max="50" step="5" value="${W[k]}" data-k="${k}"><span id="v-${k}">${W[k]}</span></div>`).join('');
 }
-function all() { recompute(); drawBoard(); drawPanel(); drawTable(); }
+function all() { recompute(); drawPanel(); drawBoard(); drawTable(); }
+function pick(id) { sel = id; drawPanel(); drawBoard(); if (narrow.matches) document.getElementById('panel').scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
 
-document.getElementById('board').addEventListener('click', e => { const b = e.target.closest('.cc'); if (!b) return; sel = b.dataset.id; drawBoard(); drawPanel(); if (innerWidth < 1000) document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'}); });
-document.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => { seg = b.dataset.seg; document.querySelectorAll('.seg').forEach(x => x.setAttribute('aria-pressed', x === b)); drawBoard(); }));
-document.getElementById('panel').addEventListener('click', e => { const b = e.target.closest('#own'); if (!b) return; const id = b.dataset.id; MY.has(id) ? MY.delete(id) : MY.add(id); saveMy(); all(); });
+document.getElementById('board').addEventListener('click', e => {
+  const b = e.target.closest('.cc'); if (b) { pick(sel === b.dataset.id && narrow.matches ? null : b.dataset.id); return; }
+  if (e.target.closest('#close')) { sel = null; drawPanel(); drawBoard(); }
+});
+document.getElementById('side').addEventListener('click', e => { if (e.target.closest('#close')) { sel = null; drawPanel(); drawBoard(); } });
+document.addEventListener('click', e => { const b = e.target.closest('#own'); if (!b) return; const id = b.dataset.id; MY.has(id) ? MY.delete(id) : MY.add(id); saveMy(); all(); });
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { seg = b.dataset.seg; document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === b)); drawBoard(); }));
 document.getElementById('mine').addEventListener('change', e => document.getElementById('board').classList.toggle('showmine', e.target.checked));
-document.getElementById('weights').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; W[k] = +e.target.value; document.getElementById('v-'+k).textContent = W[k]; try { localStorage.setItem('tierW2', JSON.stringify(W)); } catch(err) {} all(); });
-document.getElementById('reset').addEventListener('click', () => { W = {...DEF}; try { localStorage.removeItem('tierW2'); } catch(err) {} drawWeights(); all();
-if (META.alert) { const al = document.getElementById('alert'); al.textContent = 'Heads up: ' + META.alert; al.hidden = false; } });
-document.getElementById('tbl').addEventListener('click', e => { const th = e.target.closest('th'); if (th) { const k = th.dataset.k; sortD = sortK === k ? -sortD : (k==='name'||k==='tier'?1:-1); sortK = k; drawTable(); return; } const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); sel = a.dataset.id; drawBoard(); drawPanel(); document.getElementById('board').scrollIntoView({behavior:'smooth'}); } });
-document.getElementById('src').innerHTML = META.sources.map(s => `<li>${s.url?`<a href="${esc(s.url)}">${esc(s.name)}</a>`:esc(s.name)}${s.note?` — ${esc(s.note)}`:''}</li>`).join('');
+document.getElementById('weights').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; W[k] = +e.target.value; document.getElementById('v-' + k).textContent = W[k]; try { localStorage.setItem('tierW2', JSON.stringify(W)); } catch(err) {} all(); });
+document.getElementById('reset').addEventListener('click', () => { W = {...DEF}; try { localStorage.removeItem('tierW2'); } catch(err) {} drawWeights(); all(); });
+document.getElementById('tbl').addEventListener('click', e => {
+  const th = e.target.closest('th'); if (th) { const k = th.dataset.k; sortD = sortK === k ? -sortD : (k === 'name' || k === 'tier' ? 1 : -1); sortK = k; drawTable(); return; }
+  const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); pick(a.dataset.id); document.getElementById('board').scrollIntoView({behavior: 'smooth'}); }
+});
+narrow.addEventListener('change', () => { drawPanel(); drawBoard(); });
+document.getElementById('src').innerHTML = META.sources.filter(s => s.url).map(s => `<li><a href="${esc(s.url)}">${esc(s.name)}</a></li>`).join('');
+if (META.alert) { const al = document.getElementById('alert'); al.textContent = META.alert; al.hidden = false; }
 drawWeights(); all();
-if (META.alert) { const al = document.getElementById('alert'); al.textContent = 'Heads up: ' + META.alert; al.hidden = false; }
-const top = CARDS.filter(c => c.tier === 'S').sort((a,b)=>b.score-a.score).map(c => c.name);
-if (top.length) document.getElementById('lede').innerHTML = `<b>${top.length} cards make S tier: ${esc(top.slice(0,-1).join(', '))}${top.length>1?' and ':''}${esc(top[top.length-1])}.</b> Built from The MileLion's 2025–26 reviews and his own 2026 lineup, cross-checked with other Singapore miles sites and Seedly ratings. Scraped ${esc(META.scraped)}. Tap any card for the why.`;
 }
 </script>
