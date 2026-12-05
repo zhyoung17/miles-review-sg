@@ -1,3 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Consensus S-to-D tier list of 43 Singapore miles credit cards from The MileLion, Suitesmile, Mainly Miles, SingSaver/Seedly and Seedly ratings.">
 <title>SG Miles Card Tiers</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +89,8 @@ footer li{margin:4px 0}
 @media(max-width:600px){.cc{width:calc(50% - 4px);aspect-ratio:1.85}.tl small{font-size:10px}.tier{grid-template-columns:48px minmax(0,1fr)}.tl{font-size:24px}.tog{margin-left:0}.wt{grid-template-columns:110px minmax(0,1fr) 34px}table{font-size:13px}th,td{padding:6px 6px}.pc{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.cc{transition:none}}
 </style>
-
+</head>
+<body>
 <div class="band"><div class="wrap">
   <h1>Singapore miles cards, ranked</h1>
   <p class="lede" id="lede">A consensus tier list built from The MileLion's full 2025–26 review set, his own 2026 card lineup, other Singapore miles sites and Seedly user ratings. Tap any card for the why.</p>
@@ -240,3 +247,5 @@ const top = CARDS.filter(c => c.tier === 'S').sort((a,b)=>b.score-a.score).map(c
 if (top.length) document.getElementById('lede').innerHTML = `<b>${top.length} cards make S tier: ${esc(top.slice(0,-1).join(', '))}${top.length>1?' and ':''}${esc(top[top.length-1])}.</b> Built from The MileLion's 2025–26 reviews and his own 2026 lineup, cross-checked with other Singapore miles sites and Seedly ratings. Scraped ${esc(META.scraped)}. Tap any card for the why.`;
 }
 </script>
+</body>
+</html>

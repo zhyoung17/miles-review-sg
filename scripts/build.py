@@ -115,7 +115,13 @@ meta['sources'] += [
   {'name': 'MileLion links some cards through referral or SingSaver offers; SingSaver is an affiliate comparison site', 'url': None, 'note': 'expert picks are opinion, not neutral data'}]
 data = {'cards': cards, 'meta': meta}
 html = (ROOT / 'scripts' / 'template.html').read_text().replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
-DOCS.mkdir(exist_ok=True); (DOCS / 'index.html').write_text(html)
+# GitHub Pages serves the file as is, so give it a full document: doctype, charset, mobile viewport
+cut = html.index('<div class="band">')
+page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        '<meta name="description" content="Consensus S-to-D tier list of 43 Singapore miles credit cards from The MileLion, Suitesmile, Mainly Miles, SingSaver/Seedly and Seedly ratings.">\n'
+        + html[:cut].strip() + '\n</head>\n<body>\n' + html[cut:].strip() + '\n</body>\n</html>\n')
+DOCS.mkdir(exist_ok=True); (DOCS / 'index.html').write_text(page)
 (DATA / 'cards.json').write_text(json.dumps(data, indent=1, ensure_ascii=False))
 print('sites:', sites); print('unmatched:', unmatched)
 print('seedly matched:', sum(1 for c in cards if c.get('seedly')), ' experts matched:', sum(1 for c in cards if c.get('experts')))
