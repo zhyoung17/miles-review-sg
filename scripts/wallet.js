@@ -146,6 +146,58 @@ const WALLET = (() => {
     return S;
   }
 
+  // "dining and travel (in shops and abroad)": ways to pay with the same list are said once
+  const SAY = {tap: 'in shops', online: 'online', abroad: 'abroad', online_fx: 'online in foreign currency'};
+  const and = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0];
+  function where(byMode) {
+    const groups = new Map();
+    for (const [mode, cats] of Object.entries(byMode)) {
+      const n = MODES[mode].cats.filter(k => k !== 'bills').length;
+      const k = cats.length >= n - 1 ? 'almost everything' : and(cats);
+      groups.set(k, [...(groups.get(k) || []), SAY[mode]]);
+    }
+    return [...groups].map(([cats, modes]) => `${cats} (${and(modes)})`).join('; ');
+  }
+
+  // Gap filler: for each gap in a plan, the card you don't hold that earns most there, and the cards that fix the
+  // most gaps overall. Skips closed and invite-only cards and bonuses gated by a balance or banking tier.
+  // A pick-your-category card is tried with each category on its own. order: id -> tier-list score, for ties.
+  function fill(P, held, all, order) {
+    const have = new Set(held.map(c => c.id)), score = id => order[id] || 0;
+    const cands = all.filter(c => !have.has(c.id) && c.status === 'open' && !/invitation/i.test(c.eligibility || ''));
+    const tries = c => {
+      const p = settings([c]).pickers[0];
+      if (!p) return [{met: new Set(), variant: {}, choices: {}, pick: null}];
+      return p.choices.map(ch => ({met: new Set(), variant: {[c.id]: p.variants[0] || null}, choices: {[c.id]: [ch]}, pick: ch}));
+    };
+    const cells = {}, tally = new Map();
+    for (const mode in P.modes) {
+      cells[mode] = {};
+      for (const x of P.modes[mode]) {
+        if (!x.gap) continue;
+        let best = null;
+        for (const c of cands) for (const T of tries(c)) {
+          // not a short promo, and not a minimum spend most people won't reach
+          const o = options(c, x.cat, mode, T).filter(o => !o.limited && !(o.rule && (o.rule.valid_until
+            || (o.rule.min_spend && (o.rule.min_spend.amount ?? 0) > 1000)))).sort(rank)[0];
+          if (!o || o.mpd < BONUS[MODES[mode].cur] || o.mpd <= x.best) continue;
+          const k = c.id + '|' + (T.pick || ''), t = tally.get(k) || {card: c.id, pick: T.pick, n: 0, by: {}};
+          t.n++; (t.by[mode] ||= []).push(word(x.cat)); tally.set(k, t);
+          const r = best ? rank(o, best.o) : -1;
+          if (r < 0 || (r === 0 && score(c.id) > score(best.c.id))) best = {c, o, T};
+        }
+        if (best) cells[mode][x.cat] = {card: best.c.id, mpd: best.o.mpd, cap: capTxt(best.c, best.o, x.cat, best.T),
+          min: minTxt(best.o.rule?.min_spend), pick: best.T.pick, eligibility: best.c.eligibility || ''};
+      }
+    }
+    const top = new Map();
+    for (const t of tally.values()) if (!top.has(t.card) || t.n > top.get(t.card).n) top.set(t.card, t);
+    const best = [...top.values()].sort((a, b) => b.n - a.n || score(b.card) - score(a.card)).slice(0, 3)
+      .map(t => ({card: t.card, n: t.n, pick: t.pick, where: where(t.by)}));
+    const gaps = Object.values(P.modes).flat().filter(x => x.gap).length;
+    return {cells, best, gaps};
+  }
+
   function plan(cards, S, today, names) {
     const nm = id => names[id] || id;
     const byId = Object.fromEntries(cards.map(c => [c.id, c]));
@@ -177,18 +229,6 @@ const WALLET = (() => {
                   cap: capTxt(c, {rule: r}, null, S), min: minTxt(r.min_spend)})))
       .sort((a, b) => b.mpd - a.mpd);
 
-    // One line per card: what to reach for it for. Ways to pay with the same list are said once.
-    const SAY = {tap: 'in shops', online: 'online', abroad: 'abroad', online_fx: 'online in foreign currency'};
-    const and = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0];
-    const where = byMode => {
-      const groups = new Map();
-      for (const [mode, cats] of Object.entries(byMode)) {
-        const n = MODES[mode].cats.filter(k => k !== 'bills').length;
-        const k = cats.length >= n - 1 ? 'almost everything' : and(cats);
-        groups.set(k, [...(groups.get(k) || []), SAY[mode]]);
-      }
-      return [...groups].map(([cats, modes]) => `${cats} (${and(modes)})`).join('; ');
-    };
     const uses = cards.map(c => {
       const r = roles[c.id] || {}, m = merchants.filter(x => x.card === c.id);
       let kind, text;
@@ -230,6 +270,6 @@ const WALLET = (() => {
     return {modes, merchants, uses, notes};
   }
 
-  return {CATS, MODES, BONUS, KINDS, options, chain, settings, defaults, plan, money, mpdTxt, dateTxt};
+  return {CATS, MODES, BONUS, KINDS, options, chain, settings, defaults, plan, fill, money, mpdTxt, dateTxt};
 })();
 if (typeof module !== 'undefined') module.exports = WALLET;

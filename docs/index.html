@@ -39,8 +39,7 @@ h1,h2,h3{margin:0}
 .top{padding-top:calc(env(safe-area-inset-top,0px) + 34px);padding-bottom:28px;border-bottom:1px solid var(--line)}
 h1{font:600 clamp(34px,5.4vw,60px)/1.02 "Fira Sans",sans-serif;letter-spacing:-.022em;text-wrap:balance}
 .sub{margin:12px 0 0;color:var(--mut);font-size:17px;line-height:1.45;max-width:58ch}
-.route{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;margin-top:28px}
-.strip{flex:1 1 480px;max-width:620px}
+.strip{max-width:620px;margin-top:28px}
 .strip ol{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .strip ol::before{content:"";position:absolute;left:10%;right:10%;top:11px;height:8px;border-radius:4px;background:linear-gradient(to right,var(--S) 0 25%,var(--A) 25% 50%,var(--B) 50% 75%,var(--C) 75% 100%);transform-origin:left;animation:draw .8s cubic-bezier(.3,.7,.2,1) both}
 .strip a{display:flex;flex-direction:column;align-items:center;padding:0 2px 4px;color:var(--ink);text-align:center;text-decoration:none;border-radius:6px}
@@ -50,8 +49,20 @@ h1{font:600 clamp(34px,5.4vw,60px)/1.02 "Fira Sans",sans-serif;letter-spacing:-.
 .strip a:hover .sn{text-decoration:underline;text-underline-offset:3px}
 @keyframes draw{from{transform:scaleX(0)}}
 @keyframes stop{from{opacity:0;transform:scale(.5)}}
-.cta{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:6px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none}
-.cta:hover{filter:brightness(1.1)}
+/* Two views: the ranking, and your own wallet. The tab bar stays on screen. */
+.top{border-bottom:0}
+.views{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.views .wrap{display:flex;gap:4px 28px}
+.view{border:0;background:none;color:var(--mut);font-weight:600;font-size:18px;min-height:52px;padding:0 2px;cursor:pointer;box-shadow:inset 0 -4px 0 transparent}
+.view:hover{color:var(--ink)}
+.view[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -4px 0 var(--acc)}
+.view span{font-weight:500;color:var(--acc)}
+[data-view=wallet] main,[data-view=wallet] .rankonly,[data-view=wallet] .sub,[data-view=wallet] .strip,[data-view=rank] .plan{display:none}
+[data-view=wallet] .top{padding-bottom:18px}
+[data-view=wallet] h1{font-size:clamp(26px,3.4vw,36px)}
+.nudge{display:block;margin-top:10px;font-weight:600;font-size:15px}
+/* Issuer badge on each station, so you can scan by bank */
+.iss{align-self:center;min-width:46px;padding:0 5px;border-radius:5px;background:var(--c,var(--mut));color:var(--c2,#fff);font:600 12.5px/20px "Fira Sans",sans-serif;font-style:normal;text-align:center}
 /* Service alert and controls */
 .note{margin:18px 0 0;font-size:15px;line-height:1.45;display:flex;gap:10px;align-items:baseline;max-width:86ch}
 .note::before,.flag{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--coral)}
@@ -60,11 +71,9 @@ h1{font:600 clamp(34px,5.4vw,60px)/1.02 "Fira Sans",sans-serif;letter-spacing:-.
 .tab{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:15px;padding:0 14px;border-radius:6px;cursor:pointer;min-height:44px}
 .tab:hover{border-color:var(--mut)}
 .tab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
-.barr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .tog{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px;padding-right:4px}
 .tog input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--acc)}
 .tog span{color:var(--mut);font-weight:400}
-.go{font-weight:600;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
 details>summary{cursor:pointer}
 summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px}
 summary::-webkit-details-marker{display:none}
@@ -84,7 +93,7 @@ details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 .main{display:grid;gap:28px;padding-bottom:40px}
 @media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 360px;align-items:start}#side{position:sticky;top:16px}}
 /* The line: zones, stations, terminus */
-.tier{position:relative;padding:0 0 24px 56px}
+.tier{position:relative;padding:0 0 24px 56px;scroll-margin-top:64px}
 .tier::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:8px;background:var(--t)}
 .tier:first-child::before{top:15px}
 .tier[data-t=D]::before{bottom:22px}
@@ -105,12 +114,12 @@ details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 .cards>li.slot{padding:2px 0 14px}
 .tier[data-t=U] .cards>li::before{box-shadow:inset 0 0 0 2px var(--t)}
 .empty{color:var(--mut);font-size:15px;padding:6px 0}
-.cc{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:baseline;column-gap:12px;width:100%;min-height:52px;padding:8px 10px 9px 4px;border:0;border-radius:6px;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.cc{display:grid;grid-template-columns:38px 46px minmax(0,1fr) auto;align-items:baseline;column-gap:12px;width:100%;min-height:52px;padding:8px 10px 9px 4px;border:0;border-radius:6px;background:none;color:var(--ink);text-align:left;cursor:pointer}
 .cc:hover,.cc[aria-current=true]{background:var(--row)}
 .sc{font:700 27px/1 var(--num);text-align:right;font-variant-numeric:tabular-nums}
 .tier[data-t=D] .sc,.tier[data-t=U] .sc{color:var(--mut)}
 .nm{font:600 17px/1.25 "Fira Sans",sans-serif}
-.bn{grid-column:2/-1;margin-top:2px;font-size:14px;line-height:1.35;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn{grid-column:3/-1;margin-top:2px;font-size:14px;line-height:1.35;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .marks{display:flex;align-items:center;gap:8px}
 .cc .yes{display:none;color:var(--acc);font-size:14px;font-weight:600}
 .cc.own .yes{display:inline}
@@ -185,9 +194,23 @@ details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 .lane.none{padding-bottom:14px}.lane.none p{margin:0}
 .stops{list-style:none;margin:0;padding:0}
 .stop{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:0 0 12px 26px}
-.stop::before{content:"";position:absolute;left:2px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--row);box-shadow:inset 0 0 0 4px var(--acc);z-index:1}
-.stop::after{content:"";position:absolute;left:8px;top:12px;bottom:-8px;width:4px;background:var(--acc);opacity:.35}
-.stop:first-child::before{background:var(--acc)}
+.stop::before{content:"";position:absolute;left:2px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--row);box-shadow:inset 0 0 0 4px var(--c,var(--acc));z-index:1}
+.stop::after{content:"";position:absolute;left:8px;top:12px;bottom:-8px;width:4px;background:var(--mut);opacity:.3}
+.stop:first-child::before{background:var(--c,var(--acc))}
+.dot{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:7px}
+.uses .dot{vertical-align:-1px}
+/* Gap filler */
+.next{margin:18px 0 0;border:1px solid var(--line);border-left:6px solid var(--coral);border-radius:10px;background:var(--tile);padding:12px 16px 14px}
+.next[hidden]{display:none}
+.next h3{font-weight:600;font-size:19px;line-height:1.25}
+.next ol{list-style:none;margin:6px 0 0;padding:0}
+.next li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.next li:first-child{border-top:0}
+.next li b{font-size:16px}
+.next li span{color:var(--mut)}
+.next button,.fillp button{border:0;background:none;padding:0;color:var(--acc);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fillp{margin:-4px 0 12px;font-size:14px;line-height:1.4}
+.fillp span{color:var(--mut)}
 .stop:last-child::after{display:none}
 .mpd{font:700 23px/1 var(--num);text-align:right;font-variant-numeric:tabular-nums}
 .mpd small{display:block;font:500 12.5px/1.4 "Fira Sans",sans-serif;color:var(--mut)}
@@ -257,10 +280,8 @@ footer li{padding:7px 0}
 @media(max-width:600px){
   .top{padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:22px}
   .sub{font-size:16px}
-  .route{margin-top:22px;gap:18px}
-  .strip{flex-basis:100%}
+  .strip{margin-top:22px}
   .strip .sn{font-size:13.5px}.strip .sk{font-size:13px}
-  .cta{width:100%;justify-content:center}
   .tabs{gap:5px}.tab{padding:0 11px}
   #tune>summary span{display:none}
   .tier{padding-left:50px}
@@ -268,7 +289,9 @@ footer li{padding:7px 0}
   .th .code{left:1px}
   .tier[data-t=D]::after{left:4px}
   .cards>li::before{left:-40px}
-  .cc{grid-template-columns:32px minmax(0,1fr) auto;column-gap:10px;padding-left:2px}
+  .cc{grid-template-columns:32px 44px minmax(0,1fr) auto;column-gap:9px;padding-left:2px}
+  .iss{min-width:44px}
+  .view{font-size:17px}
   .sc{font-size:25px}.nm{font-size:16.5px}
   .wt{grid-template-columns:118px minmax(0,1fr) 26px}
   .ph h3{font-size:23px}
@@ -283,11 +306,12 @@ footer li{padding:7px 0}
 <header class="top band"><div class="wrap">
   <h1>Singapore miles cards, ranked</h1>
   <p class="sub" id="sub"></p>
-  <div class="route">
-    <nav class="strip" aria-label="Jump to a tier"><ol id="strip"></ol></nav>
-    <a class="cta" href="#plan">Pick your cards, see which to use where</a>
-  </div>
+  <nav class="strip" aria-label="Jump to a tier"><ol id="strip"></ol></nav>
 </div></header>
+<nav class="views band" aria-label="Views"><div class="wrap">
+  <button class="view" data-view="rank" aria-pressed="true">Ranked</button>
+  <button class="view" data-view="wallet" aria-pressed="false">My wallet <span id="vwn"></span></button>
+</div></nav>
 
 <main class="band"><div class="wrap">
   <p class="note" id="alert" hidden></p>
@@ -298,7 +322,7 @@ footer li{padding:7px 0}
       <button class="tab" data-seg="general" aria-pressed="false">General spend</button>
       <button class="tab" data-seg="premium" aria-pressed="false">Premium</button>
     </div>
-    <div class="barr"><label class="tog"><input type="checkbox" id="mine"> My wallet <span id="mycount"></span></label><a class="go" href="#plan">Which card where</a></div>
+    <label class="tog"><input type="checkbox" id="mine"> Highlight my cards <span id="mycount"></span></label>
   </div>
   <details id="tune">
     <summary>Change what counts <span>and watch the cards move</span></summary>
@@ -314,7 +338,7 @@ footer li{padding:7px 0}
 </div></main>
 
 <section class="band plan" id="plan" aria-labelledby="plan-h"><div class="wrap">
-  <h2 id="plan-h">Which card where</h2>
+  <h2 id="plan-h" tabindex="-1">Which card where</h2>
   <p class="lede">Pick the cards you hold. For each kind of spend you'll see the card to use first, how far its cap goes, and what to switch to after.</p>
   <ul class="picked" id="picked" aria-label="Cards you picked"></ul>
   <div class="empty2" id="planempty"><p>No cards picked yet. Add yours below, or start from The MileLion's own 2026 wallet.</p><button class="btn" id="mlw">Try The MileLion's wallet</button></div>
@@ -327,6 +351,7 @@ footer li{padding:7px 0}
     <div class="opts" id="opts"></div>
     <div class="tabs modes" id="modes" role="toolbar" aria-label="How you pay"></div>
     <p class="fine" id="modelong"></p>
+    <div class="next" id="next" hidden></div>
     <div class="lanes" id="cells"></div>
     <div class="after">
       <section class="blk" aria-labelledby="uses-h"><h3 id="uses-h">How to use each card</h3><ul class="uses" id="uses"></ul></section>
@@ -340,7 +365,7 @@ footer li{padding:7px 0}
 </div></section>
 
 <section class="band more"><div class="wrap">
-  <details>
+  <details class="rankonly">
     <summary>How the score works</summary>
     <div class="defs">
       <p>Up to eight signals, each 0 to 1, weighted into a score out of 100. A site that hasn't reviewed a card drops out for it. S is 90 and up, A 78, B 50, C 35, D anything lower.</p>
@@ -352,7 +377,7 @@ footer li{padding:7px 0}
       <p><b>Access</b>: income bar and annual fee.</p>
     </div>
   </details>
-  <details>
+  <details class="rankonly">
     <summary>All cards as a table</summary>
     <div class="scroll"><table id="tbl"></table></div>
   </details>
@@ -511,6 +536,58 @@ const WALLET = (() => {
     return S;
   }
 
+  // "dining and travel (in shops and abroad)": ways to pay with the same list are said once
+  const SAY = {tap: 'in shops', online: 'online', abroad: 'abroad', online_fx: 'online in foreign currency'};
+  const and = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0];
+  function where(byMode) {
+    const groups = new Map();
+    for (const [mode, cats] of Object.entries(byMode)) {
+      const n = MODES[mode].cats.filter(k => k !== 'bills').length;
+      const k = cats.length >= n - 1 ? 'almost everything' : and(cats);
+      groups.set(k, [...(groups.get(k) || []), SAY[mode]]);
+    }
+    return [...groups].map(([cats, modes]) => `${cats} (${and(modes)})`).join('; ');
+  }
+
+  // Gap filler: for each gap in a plan, the card you don't hold that earns most there, and the cards that fix the
+  // most gaps overall. Skips closed and invite-only cards and bonuses gated by a balance or banking tier.
+  // A pick-your-category card is tried with each category on its own. order: id -> tier-list score, for ties.
+  function fill(P, held, all, order) {
+    const have = new Set(held.map(c => c.id)), score = id => order[id] || 0;
+    const cands = all.filter(c => !have.has(c.id) && c.status === 'open' && !/invitation/i.test(c.eligibility || ''));
+    const tries = c => {
+      const p = settings([c]).pickers[0];
+      if (!p) return [{met: new Set(), variant: {}, choices: {}, pick: null}];
+      return p.choices.map(ch => ({met: new Set(), variant: {[c.id]: p.variants[0] || null}, choices: {[c.id]: [ch]}, pick: ch}));
+    };
+    const cells = {}, tally = new Map();
+    for (const mode in P.modes) {
+      cells[mode] = {};
+      for (const x of P.modes[mode]) {
+        if (!x.gap) continue;
+        let best = null;
+        for (const c of cands) for (const T of tries(c)) {
+          // not a short promo, and not a minimum spend most people won't reach
+          const o = options(c, x.cat, mode, T).filter(o => !o.limited && !(o.rule && (o.rule.valid_until
+            || (o.rule.min_spend && (o.rule.min_spend.amount ?? 0) > 1000)))).sort(rank)[0];
+          if (!o || o.mpd < BONUS[MODES[mode].cur] || o.mpd <= x.best) continue;
+          const k = c.id + '|' + (T.pick || ''), t = tally.get(k) || {card: c.id, pick: T.pick, n: 0, by: {}};
+          t.n++; (t.by[mode] ||= []).push(word(x.cat)); tally.set(k, t);
+          const r = best ? rank(o, best.o) : -1;
+          if (r < 0 || (r === 0 && score(c.id) > score(best.c.id))) best = {c, o, T};
+        }
+        if (best) cells[mode][x.cat] = {card: best.c.id, mpd: best.o.mpd, cap: capTxt(best.c, best.o, x.cat, best.T),
+          min: minTxt(best.o.rule?.min_spend), pick: best.T.pick, eligibility: best.c.eligibility || ''};
+      }
+    }
+    const top = new Map();
+    for (const t of tally.values()) if (!top.has(t.card) || t.n > top.get(t.card).n) top.set(t.card, t);
+    const best = [...top.values()].sort((a, b) => b.n - a.n || score(b.card) - score(a.card)).slice(0, 3)
+      .map(t => ({card: t.card, n: t.n, pick: t.pick, where: where(t.by)}));
+    const gaps = Object.values(P.modes).flat().filter(x => x.gap).length;
+    return {cells, best, gaps};
+  }
+
   function plan(cards, S, today, names) {
     const nm = id => names[id] || id;
     const byId = Object.fromEntries(cards.map(c => [c.id, c]));
@@ -542,18 +619,6 @@ const WALLET = (() => {
                   cap: capTxt(c, {rule: r}, null, S), min: minTxt(r.min_spend)})))
       .sort((a, b) => b.mpd - a.mpd);
 
-    // One line per card: what to reach for it for. Ways to pay with the same list are said once.
-    const SAY = {tap: 'in shops', online: 'online', abroad: 'abroad', online_fx: 'online in foreign currency'};
-    const and = xs => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs[0];
-    const where = byMode => {
-      const groups = new Map();
-      for (const [mode, cats] of Object.entries(byMode)) {
-        const n = MODES[mode].cats.filter(k => k !== 'bills').length;
-        const k = cats.length >= n - 1 ? 'almost everything' : and(cats);
-        groups.set(k, [...(groups.get(k) || []), SAY[mode]]);
-      }
-      return [...groups].map(([cats, modes]) => `${cats} (${and(modes)})`).join('; ');
-    };
     const uses = cards.map(c => {
       const r = roles[c.id] || {}, m = merchants.filter(x => x.card === c.id);
       let kind, text;
@@ -595,7 +660,7 @@ const WALLET = (() => {
     return {modes, merchants, uses, notes};
   }
 
-  return {CATS, MODES, BONUS, KINDS, options, chain, settings, defaults, plan, money, mpdTxt, dateTxt};
+  return {CATS, MODES, BONUS, KINDS, options, chain, settings, defaults, plan, fill, money, mpdTxt, dateTxt};
 })();
 if (typeof module !== 'undefined') module.exports = WALLET;
 </script>
@@ -617,6 +682,16 @@ if (!MY) MY = new Set(CARDS.filter(c => c.mine).map(c => c.id));
 const saveMy = () => { try { localStorage.setItem('myCards', JSON.stringify([...MY])); } catch(e) {} };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const nm = c => SHORT[c.id] || c.name;
+// Issuer badges: short code, colour, text colour. Hues are spread apart to tell banks apart, not exact brand colours.
+const ISS = {AMEX: ['AMEX', '#2f7fd6'], BOC: ['BOC', '#8a1538'], Chocolate: ['Choc', '#6b4226'], Citi: ['Citi', '#0e4f9e'], DBS: ['DBS', '#d6101e'], DCS: ['DCS', '#5b5f66'],
+  HSBC: ['HSBC', '#2b2b2b'], Maybank: ['MBB', '#f2b600', '#10201b'], OCBC: ['OCBC', '#e4572e'], StanChart: ['SC', '#0f9fb5'], Trust: ['Trust', '#6a3fd1'], UOB: ['UOB', '#0b2e83']};
+function setView(v, focus) {
+  document.body.dataset.view = v;
+  document.querySelectorAll('.view').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  try { history.replaceState(null, '', v === 'wallet' ? '#wallet' : location.pathname + location.search); } catch(e) {}
+  scrollTo(0, 0);
+  if (focus) document.getElementById('plan-h')?.focus({preventScroll: true});
+}
 
 function signals(c) {
   const vm = {'Take It':1,'Take It Or Leave It':.5,'Leave It':0};
@@ -632,6 +707,7 @@ function score(s) { let tw = 0, tot = 0; for (const k in W) { if (s[k] == null) 
 function recompute() {
   CARDS.forEach(c => { c.mine = MY.has(c.id); c.sig = signals(c); c.score = score(c.sig); c.tier = c.segment === 'ultra' ? 'U' : TIERS.find(t => c.score >= t[1])[0]; });
   document.getElementById('mycount').textContent = MY.size ? `(${MY.size})` : '';
+  document.getElementById('vwn').textContent = MY.size ? `(${MY.size})` : '';
 }
 const r5 = (c, site) => { const e = (c.experts || []).find(x => x.site === site); return e && e.score5 ? e.score5 : null; };
 
@@ -643,7 +719,7 @@ const folded = t => narrow.matches && FOLD.includes(t) && !openT.has(t);
 // Each card is a station on the line: score, name, and its bonus in one line
 function chip(c) {
   const ultra = c.segment === 'ultra';
-  return `<li${c.mine ? ' class="own"' : ''}><button class="cc${c.mine ? ' own' : ''}" data-id="${esc(c.id)}" aria-current="${sel === c.id}" aria-label="${esc(c.name)}${ultra ? ', unrated' : ', score ' + c.score}${c.mine ? ', in my wallet' : ''}${ALERTED.has(c.id) ? ', has an alert' : ''}"><span class="sc">${ultra ? '–' : c.score}</span><span class="nm">${esc(c.name)}</span><span class="marks">${ALERTED.has(c.id) ? '<i class="flag"></i>' : ''}<span class="yes">✓</span></span><span class="bn">${esc(c.bonus || '')}</span></button></li>`;
+  return `<li${c.mine ? ' class="own"' : ''}><button class="cc${c.mine ? ' own' : ''}" data-id="${esc(c.id)}" aria-current="${sel === c.id}" aria-label="${esc(c.name)}${ultra ? ', unrated' : ', score ' + c.score}${c.mine ? ', in my wallet' : ''}${ALERTED.has(c.id) ? ', has an alert' : ''}"><span class="sc">${ultra ? '–' : c.score}</span><i class="iss" style="--c:${(ISS[c.issuer] || [])[1] || 'var(--mut)'};--c2:${(ISS[c.issuer] || [])[2] || '#fff'}" aria-hidden="true">${esc((ISS[c.issuer] || [c.issuer])[0])}</i><span class="nm">${esc(c.name)}</span><span class="marks">${ALERTED.has(c.id) ? '<i class="flag"></i>' : ''}<span class="yes">✓</span></span><span class="bn">${esc(c.bonus || '')}</span></button></li>`;
 }
 // Laptop: the sign sits in the sticky side column. Phone: it opens right under the tapped station.
 function placePanel() {
@@ -693,7 +769,7 @@ function drawPanel() {
     <div class="scores"><div>MileLion<b>${esc(vshort[c.ml_verdict] || '–')}</b></div><div>Suitesmile<b>${r5(c, 'Suitesmile') ? esc(r5(c, 'Suitesmile')) + '/5' : '–'}</b></div><div>Mainly Miles<b>${r5(c, 'Mainly Miles') ? esc(r5(c, 'Mainly Miles')) + '/5' : '–'}</b></div></div>
     ${c.ml_blurb ? `<p class="quote">“${esc(c.ml_blurb)}” <a href="${esc(c.ml_url)}">MileLion</a></p>` : ''}
     <dl class="specs"><dt>Bonus</dt><dd>${esc(c.bonus)}</dd><dt>Cap</dt><dd>${esc(c.cap)}</dd>${c.min_spend && c.min_spend !== 'None' ? `<dt>Min spend</dt><dd>${esc(c.min_spend)}</dd>` : ''}<dt>Annual fee</dt><dd>${esc(c.annual_fee)}</dd><dt>Income</dt><dd>${esc(c.income)}</dd></dl>
-    <button class="btn${c.mine ? ' on' : ''}" id="own" data-id="${esc(c.id)}" aria-pressed="${!!c.mine}">${c.mine ? '✓ In my wallet' : 'Add to my wallet'}</button>
+    <button class="btn${c.mine ? ' on' : ''}" id="own" data-id="${esc(c.id)}" aria-pressed="${!!c.mine}">${c.mine ? '✓ In my wallet' : 'Add to my wallet'}</button>${c.mine ? '<a class="nudge" href="#wallet" data-go="wallet">See which card to use where</a>' : ''}
     <details${panel.querySelector('details')?.open ? ' open' : ''}><summary>Why this score</summary>${bars}${ex}${seed}${(c.ml_category_picks || []).length ? `<div class="ex"><b>MileLion's pick for</b> <span>${esc(c.ml_category_picks.join(', '))}</span></div>` : ''}</details>`;
 }
 function drawTable() {
@@ -756,6 +832,13 @@ document.getElementById('snap').textContent = META.scraped;
 document.getElementById('src').innerHTML = META.sources.filter(s => s.url).map(s => `<li><a href="${esc(s.url)}">${esc(s.name)}</a></li>`).join('');
 if (META.alert) { const al = document.getElementById('alert'); al.textContent = META.alert; al.hidden = false; }
 if (Object.keys(DEF).some(k => W[k] !== DEF[k])) document.getElementById('tune').open = true;
+document.addEventListener('click', e => {
+  const v = e.target.closest('.view'); if (v) { setView(v.dataset.view); return; }
+  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); setView(g.dataset.go, true); return; }
+  const s = e.target.closest('[data-see]'); if (s) { setView('rank'); pick(s.dataset.see, {focus: true}); }
+});
+document.body.dataset.view = /^#(wallet|plan)$/.test(location.hash) ? 'wallet' : 'rank';
+document.querySelectorAll('.view').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === document.body.dataset.view));
 drawWeights(); all();
 
 // ---------- Which card where (engine: scripts/wallet.js) ----------
@@ -771,6 +854,11 @@ const saveWS = () => { try { localStorage.setItem('walletS', JSON.stringify({met
 const held = () => CARDS.filter(c => MY.has(c.id) && RULES[c.id]).sort((a, b) => nm(a).localeCompare(nm(b)));
 const mpdN = n => String(Math.round(n * 100) / 100);
 const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+// Each card you hold gets its own colour, so it reads as the same card on every line
+const HUES = ['#00796b', '#1565c0', '#e08a00', '#6a3fd1', '#0f9fb5', '#c2187a', '#2b8a3e', '#5b5f66'];
+let HUE = {}, FILL = null;
+const dot = id => `<i class="dot" style="--c:${HUE[id] || 'var(--mut)'}"></i>`;
+const see = id => `<button data-see="${esc(id)}">${esc(NAMES[id])}</button>`;
 const few = (xs, n = 3) => xs.length > n ? xs.slice(0, n).join(', ') + ` and ${xs.length - n} more` : xs.join(', ');
 
 function drawPicker() {
@@ -789,16 +877,19 @@ function cellHTML(x) {
     if (r.min) bits.push(r.min + (r.alt ? ', ' + r.alt : ''));
     if (r.ends) bits.push('until ' + WALLET.dateTxt(r.ends));
     if (r.fee != null) bits.push(r.fee ? r.fee + '% foreign currency fee' : 'no foreign currency fee');
-    return `<li class="stop"><span class="mpd">${mpdN(r.mpd)}<small>mpd</small></span><div><b>${i ? '<span class="then">then</span> ' : ''}${esc(NAMES[r.card])}</b><p>${esc(cap1(bits.join('; ')))}</p></div></li>`;
+    return `<li class="stop" style="--c:${HUE[r.card]}"><span class="mpd">${mpdN(r.mpd)}<small>mpd</small></span><div><b>${i ? '<span class="then">then</span> ' : ''}${esc(NAMES[r.card])}</b><p>${esc(cap1(bits.join('; ')))}</p></div></li>`;
   }).join('');
   const gap = x.gap ? `<p class="gapn"><i class="flag"></i><span>${x.rows.some(r => r.merchants.length) ? `The bonus is only at those merchants. Elsewhere, none of your cards earns ${WALLET.BONUS[WALLET.MODES[mode].cur]} mpd or more here.` : `None of your cards earns ${WALLET.BONUS[WALLET.MODES[mode].cur]} mpd or more here.`}</span></p>` : '';
-  return `<div class="lane${x.gap ? ' gap' : ''}"><h3>${x.gap ? '<i class="flag"></i>' : ''}${esc(x.label)}</h3><div><ol class="stops">${stops}</ol>${gap}</div></div>`;
+  const f = x.gap && FILL && FILL.cells[mode][x.cat];
+  const fillp = f ? `<p class="fillp">To fill it: ${see(f.card)}, ${mpdN(f.mpd)} mpd <span>${esc([f.pick ? 'with ' + f.pick + ' as your category' : '', f.cap || 'no cap', f.min, f.eligibility].filter(Boolean).join('; '))}</span></p>` : '';
+  return `<div class="lane${x.gap ? ' gap' : ''}"><h3>${x.gap ? '<i class="flag"></i>' : ''}${esc(x.label)}</h3><div><ol class="stops">${stops}</ol>${gap}${fillp}</div></div>`;
 }
 function drawPlan(refocus) {
   const mine = held(), cards = mine.map(c => RULES[c.id]);
   document.querySelectorAll('#pklist .pk').forEach(b => b.setAttribute('aria-pressed', MY.has(b.dataset.pk)));
   document.getElementById('pkn').textContent = mine.length ? `(${mine.length} picked)` : '';
-  document.getElementById('picked').innerHTML = mine.map(c => `<li><button class="chipx" data-rm="${esc(c.id)}" aria-label="Remove ${esc(nm(c))}">${esc(nm(c))}<span aria-hidden="true">×</span></button></li>`).join('');
+  HUE = Object.fromEntries(mine.map((c, i) => [c.id, HUES[i % HUES.length]]));
+  document.getElementById('picked').innerHTML = mine.map(c => `<li><button class="chipx" data-rm="${esc(c.id)}" aria-label="Remove ${esc(nm(c))}">${dot(c.id)}${esc(nm(c))}<span aria-hidden="true">×</span></button></li>`).join('');
   document.getElementById('planempty').hidden = mine.length > 0;
   document.getElementById('planout').hidden = !mine.length;
   if (!mine.length) return;
@@ -814,8 +905,13 @@ function drawPlan(refocus) {
   document.querySelectorAll('#modes .tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
   const P = WALLET.plan(cards, WS, new Date(), NAMES), M = WALLET.MODES[mode];
   document.getElementById('modelong').textContent = M.long + (M.chans.includes('contactless') ? ' with Apple Pay, Google Pay or Samsung Pay.' : '.') + ' Use the top card until its cap fills, then move down the line.';
+  FILL = WALLET.fill(P, cards, DATA.rules, Object.fromEntries(CARDS.map(c => [c.id, c.score])));
+  const nx = document.getElementById('next');
+  nx.hidden = !FILL.best.length;
+  nx.innerHTML = FILL.best.length ? `<h3>${FILL.gaps} gap${FILL.gaps > 1 ? 's' : ''} across the four ways to pay. Cards that would fill the most:</h3><ol>${FILL.best.map(b =>
+    `<li><b>${see(b.card)}</b> fills ${b.n}${b.pick ? `, with ${esc(b.pick)} as its category` : ''}: <span>${esc(b.where)}.${RULES[b.card].eligibility ? ' ' + esc(RULES[b.card].eligibility) : ''}</span></li>`).join('')}</ol>` : '';
   document.getElementById('cells').innerHTML = P.modes[mode].map(cellHTML).join('');
-  document.getElementById('uses').innerHTML = P.uses.map(u => `<li><span class="role r-${u.kind}">${ROLE[u.kind]}</span><div><b>${esc(NAMES[u.card])}</b><p>${esc(u.text)}.</p></div></li>`).join('');
+  document.getElementById('uses').innerHTML = P.uses.map(u => `<li><span class="role r-${u.kind}">${ROLE[u.kind]}</span><div>${dot(u.card)}<b>${esc(NAMES[u.card])}</b><p>${esc(u.text)}.</p></div></li>`).join('');
   document.getElementById('notes').innerHTML = P.notes.map(t => `<li>${esc(t)}</li>`).join('');
   document.getElementById('merchd').hidden = !P.merchants.length;
   document.getElementById('mn').textContent = `(${P.merchants.length})`;

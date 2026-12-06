@@ -2,7 +2,7 @@
 
 A consensus S-to-D tier list of 43 Singapore miles credit cards, built from what the main Singapore miles sites and one TikTok creator say about them. Tap any card for its earn rates, caps, fees and each site's verdict, and drag the weights to re-rank the board.
 
-**Which card where:** pick the cards you hold and the page shows, for each kind of spend and way to pay (in shops, online, abroad, online in foreign currency), the card to use first, its cap, and what to switch to after. It also flags spend no card covers well, cards that add nothing, minimum spends, promos ending soon and merchant bonuses.
+**Which card where:** pick the cards you hold and the page shows, for each kind of spend and way to pay (in shops, online, abroad, online in foreign currency), the card to use first, its cap, and what to switch to after. For each gap it names the card you don't hold that would fill it, and the cards that fill the most gaps overall. It also flags spend no card covers well, cards that add nothing, minimum spends, promos ending soon and merchant bonuses.
 
 **Live page:** https://zhyoung17.github.io/miles-review-sg/
 

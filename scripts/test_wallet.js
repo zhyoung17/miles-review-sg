@@ -126,5 +126,20 @@ t('promos ending within 120 days are flagged', () => {
   assert(p.notes.some(n => /ends 31 Jan 2027/.test(n)), p.notes.join(' | '));
 });
 
+t('gap filler: recommends open cards you lack, never promos, big minimum spends or invite-only cards', () => {
+  const held = wallet(['citi-pm', 'hsbc-rev']), P = W.plan(held, W.defaults(held), TODAY, NAMES);
+  const F = W.fill(P, held, DATA.rules, {});
+  assert(F.gaps > 0 && F.best.length > 0 && F.best[0].n >= F.best[F.best.length - 1].n);
+  for (const mode in F.cells) for (const [cat, f] of Object.entries(F.cells[mode])) {
+    const r = RULES[f.card], x = cell(P, mode, cat);
+    assert(x.gap && f.mpd > x.best, `${mode}/${cat}`);
+    assert(r.status === 'open' && !/invitation/i.test(r.eligibility || '') && !['citi-pm', 'hsbc-rev'].includes(f.card), f.card);
+    assert(!/S\$5,000/.test(f.min), f.card + ' ' + f.min);
+  }
+  assert.strictEqual(F.cells.tap.petrol.card, 'maybank-world');
+  const full = wallet(MILELION), PF = W.plan(full, W.defaults(full), TODAY, NAMES);
+  assert(W.fill(PF, full, DATA.rules, {}).gaps <= 2, 'a 12-card wallet has few gaps');
+});
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
