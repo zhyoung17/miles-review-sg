@@ -202,6 +202,7 @@ details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 /* Gap filler */
 .next{margin:18px 0 0;border:1px solid var(--line);border-left:6px solid var(--coral);border-radius:10px;background:var(--tile);padding:12px 16px 14px}
 .next[hidden]{display:none}
+.next.ok{border-left-color:var(--acc)}
 .next h3{font-weight:600;font-size:19px;line-height:1.25}
 .next ol{list-style:none;margin:6px 0 0;padding:0}
 .next li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
@@ -907,9 +908,9 @@ function drawPlan(refocus) {
   document.getElementById('modelong').textContent = M.long + (M.chans.includes('contactless') ? ' with Apple Pay, Google Pay or Samsung Pay.' : '.') + ' Use the top card until its cap fills, then move down the line.';
   FILL = WALLET.fill(P, cards, DATA.rules, Object.fromEntries(CARDS.map(c => [c.id, c.score])));
   const nx = document.getElementById('next');
-  nx.hidden = !FILL.best.length;
+  nx.hidden = false; nx.classList.toggle('ok', !FILL.gaps);
   nx.innerHTML = FILL.best.length ? `<h3>${FILL.gaps} gap${FILL.gaps > 1 ? 's' : ''} across the four ways to pay. Cards that would fill the most:</h3><ol>${FILL.best.map(b =>
-    `<li><b>${see(b.card)}</b> fills ${b.n}${b.pick ? `, with ${esc(b.pick)} as its category` : ''}: <span>${esc(b.where)}.${RULES[b.card].eligibility ? ' ' + esc(RULES[b.card].eligibility) : ''}</span></li>`).join('')}</ol>` : '';
+    `<li><b>${see(b.card)}</b> fills ${b.n}${b.pick ? `, with ${esc(b.pick)} as its category` : ''}: <span>${esc(b.where)}.${RULES[b.card].eligibility ? ' ' + esc(RULES[b.card].eligibility) : ''}</span></li>`).join('')}</ol>` : `<h3>${FILL.gaps ? FILL.gaps + ' gap' + (FILL.gaps > 1 ? 's' : '') + ', and no card you can apply for fills ' + (FILL.gaps > 1 ? 'them' : 'it') + '.' : 'No gaps. Every kind of spend has a card earning a bonus, in all four ways to pay.'}</h3>`;
   document.getElementById('cells').innerHTML = P.modes[mode].map(cellHTML).join('');
   document.getElementById('uses').innerHTML = P.uses.map(u => `<li><span class="role r-${u.kind}">${ROLE[u.kind]}</span><div>${dot(u.card)}<b>${esc(NAMES[u.card])}</b><p>${esc(u.text)}.</p></div></li>`).join('');
   document.getElementById('notes').innerHTML = P.notes.map(t => `<li>${esc(t)}</li>`).join('');
