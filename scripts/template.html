@@ -129,13 +129,91 @@ td a{display:inline-block;padding:9px 0;font-weight:500}
 footer{font-size:14.5px;color:var(--mut);margin-top:18px}
 footer ul{margin:4px 0 0;padding-left:18px}
 footer li{padding:7px 0}
-@media(max-width:600px){.tabs{gap:5px}.tab{padding:0 12px}#tune>summary span{display:none}.tier{padding-left:46px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cc{grid-template-columns:26px minmax(0,1fr) auto;gap:6px;padding:7px 8px}.sc{font-size:23px}.nm{font-size:15.5px}.wt{grid-template-columns:118px minmax(0,1fr) 26px}.ph h3{font-size:24px}#panel{padding:16px}}
+/* Which card where: each kind of spend is a short line, the card to use first is its first stop */
+.sub2{margin:8px 0 0;font-size:16px}.sub2 a{color:#fff;font-weight:600}
+.barr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.go{font-weight:600;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+.plan{background:var(--row);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:30px;padding-bottom:36px;margin-bottom:28px;scroll-margin-top:0}
+.plan h2{font:700 clamp(30px,4.4vw,42px)/1 "Barlow Condensed",Barlow,sans-serif}
+.lede{margin:8px 0 0;max-width:68ch}
+.fine{margin:6px 0 0;font-size:14.5px;color:var(--mut);max-width:80ch}
+.picked{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:16px 0 0;padding:0}
+.picked:empty{display:none}
+.chipx{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 4px 0 13px;border:1px solid var(--acc);border-radius:20px;background:var(--tile);color:var(--ink);font:600 15.5px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;cursor:pointer}
+.chipx span{color:var(--mut);font:400 22px/1 Barlow,sans-serif;width:28px;text-align:center}
+.chipx:hover span{color:var(--coral)}
+#addc{border:1px solid var(--line);border-radius:10px;background:var(--tile);padding:0 14px;margin:12px 0 0}
+#addc>summary{font-weight:600;font-size:15px}
+#addc>summary span{color:var(--mut);font-weight:400}
+.pkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 10px}
+.pkbar input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.pklist{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:6px}
+.pklist li[hidden]{display:none}
+.pk{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font:600 15.5px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}
+.pk small{display:block;font:400 13px/1.3 Barlow,sans-serif;color:var(--mut)}
+.pk:hover{border-color:var(--mut)}
+.pk[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--row)}
+.pk::after{content:"+";flex:none;color:var(--mut);font:400 20px/1 Barlow,sans-serif}
+.pk[aria-pressed=true]::after{content:"✓";color:var(--acc);font-size:16px;font-weight:600}
+.empty2{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.empty2[hidden]{display:none}
+.empty2 p{margin:0;flex:1 1 260px;color:var(--mut)}
+.opts{display:grid;gap:10px;margin:14px 0 0}
+.optbox{border:1px solid var(--line);border-radius:10px;background:var(--tile);padding:10px 14px;margin:0}
+.optbox legend,.optbox>b{font:600 16px "Barlow Semi Condensed",Barlow,sans-serif;padding:0 4px;margin-left:-4px}
+.optbox .tog{align-items:flex-start;font-weight:400;padding:8px 0;min-height:0}
+.optbox .tog input{flex:none;margin-top:1px}
+.optbox .k{margin:8px 0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.tab.sm{min-height:40px;font-size:14.5px;padding:0 13px}
+.modes{margin:20px 0 0}
+#modelong{margin:8px 0 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;margin:14px 0 0}
+.cell{background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px}
+.cell h3{font:600 18px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin-bottom:8px}
+.cell.none{padding-bottom:12px}.cell.none p{margin:0}
+.stops{list-style:none;margin:0;padding:0}
+.stop{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;padding:0 0 12px 24px}
+.stop::before{content:"";position:absolute;left:3px;top:6px;width:12px;height:12px;border-radius:50%;border:3px solid var(--acc);background:var(--tile)}
+.stop::after{content:"";position:absolute;left:8px;top:21px;bottom:1px;width:2px;background:var(--line)}
+.stop:first-child::before{background:var(--acc)}
+.stop:last-child::after{display:none}
+.mpd{font:700 23px/1 "Barlow Condensed",sans-serif;text-align:right;font-variant-numeric:tabular-nums;padding-top:1px}
+.mpd small{display:block;font:500 12.5px/1.3 Barlow,sans-serif;color:var(--mut)}
+.stop:first-child .mpd{font-size:30px;color:var(--acc)}
+.stop b{display:block;font:600 16.5px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}
+.stop:first-child b{font-size:18px}
+.then{color:var(--mut);font-weight:500}
+.stop p{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--mut)}
+.gapn{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.35;margin:-4px 0 12px}
+.gapn .flag{width:8px;height:8px}
+.after{display:grid;gap:10px;margin:22px 0 0}
+@media(min-width:1000px){.after{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.after>section,.after>details{background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.after h3,.after summary{font:600 19px "Barlow Semi Condensed",Barlow,sans-serif}
+.after summary span{color:var(--mut);font:400 15px Barlow,sans-serif}
+.after details summary{min-height:36px}
+.uses,.mlist,.notes{list-style:none;margin:8px 0 0;padding:0}
+.uses li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.uses li:first-child{border-top:0}
+.uses b,.mlist b{font:600 16px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}
+.uses p,.mlist p{margin:2px 0 0;font-size:14.5px;line-height:1.4;color:var(--mut)}
+.role{align-self:start;text-align:center;font:600 13px/24px Barlow,sans-serif;border-radius:12px;background:var(--row);color:var(--mut)}
+.role.r-first{background:var(--acc);color:var(--bg)}
+.role.r-backup{box-shadow:inset 0 0 0 1.5px var(--acc);background:none;color:var(--ink)}
+.role.r-idle{box-shadow:inset 0 0 0 1.5px var(--coral);background:none;color:var(--coral)}
+.mlist li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.mlist li:first-child{border-top:0}
+.notes li{position:relative;padding:6px 0 6px 18px;font-size:15px;line-height:1.4}
+.notes li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--mut)}
+@media(max-width:600px){.tabs{gap:5px}.tab{padding:0 12px}#tune>summary span{display:none}.tier{padding-left:46px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cc{grid-template-columns:26px minmax(0,1fr) auto;gap:6px;padding:7px 8px}.sc{font-size:23px}.nm{font-size:15.5px}.wt{grid-template-columns:118px minmax(0,1fr) 26px}.ph h3{font-size:24px}#panel{padding:16px}.cell{padding:12px 12px 4px}.stop{grid-template-columns:44px minmax(0,1fr);padding-left:22px}.uses li{grid-template-columns:76px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <!--body-->
 <header class="top band"><div class="wrap">
   <h1>Singapore miles cards, ranked</h1>
   <p class="sub" id="sub"></p>
+  <p class="sub2"><a href="#plan">Got some of these cards? See which to use for what ↓</a></p>
 </div></header>
 
 <main class="band"><div class="wrap">
@@ -147,7 +225,7 @@ footer li{padding:7px 0}
       <button class="tab" data-seg="general" aria-pressed="false">General spend</button>
       <button class="tab" data-seg="premium" aria-pressed="false">Premium</button>
     </div>
-    <label class="tog"><input type="checkbox" id="mine"> My wallet <span id="mycount"></span></label>
+    <div class="barr"><label class="tog"><input type="checkbox" id="mine"> My wallet <span id="mycount"></span></label><a class="go" href="#plan">Which card where ↓</a></div>
   </div>
   <details id="tune">
     <summary>Change what counts <span>and watch the cards move</span></summary>
@@ -161,6 +239,32 @@ footer li{padding:7px 0}
     <aside id="side"><section id="panel" aria-label="Card detail" hidden></section></aside>
   </div>
 </div></main>
+
+<section class="band plan" id="plan" aria-labelledby="plan-h"><div class="wrap">
+  <h2 id="plan-h">Which card where</h2>
+  <p class="lede">Pick the cards you hold. For each kind of spend you'll see the card to use first, how far its cap goes, and what to switch to after.</p>
+  <ul class="picked" id="picked" aria-label="Cards you picked"></ul>
+  <div class="empty2" id="planempty"><p>No cards picked yet. Add yours below, or start from The MileLion's own 2026 wallet.</p><button class="btn" id="mlw">Try The MileLion's wallet</button></div>
+  <details id="addc">
+    <summary>Add or remove cards <span id="pkn"></span></summary>
+    <div class="pkbar"><input type="search" id="pkq" placeholder="Search cards" aria-label="Search cards"><button class="btn" id="pkclear">Clear all</button></div>
+    <ul class="pklist" id="pklist"></ul>
+  </details>
+  <div id="planout" hidden>
+    <div class="opts" id="opts"></div>
+    <div class="tabs modes" id="modes" role="toolbar" aria-label="How you pay"></div>
+    <p class="fine" id="modelong"></p>
+    <div class="cells" id="cells"></div>
+    <div class="after">
+      <section aria-labelledby="uses-h"><h3 id="uses-h">How to use each card</h3><ul class="uses" id="uses"></ul></section>
+      <div>
+        <section class="optbox" aria-labelledby="notes-h"><h3 id="notes-h">Check before you rely on it</h3><ul class="notes" id="notes"></ul></section>
+        <details class="optbox" id="merchd" style="margin-top:10px"><summary>Merchant bonuses <span id="mn"></span></summary><ul class="mlist" id="merch"></ul></details>
+      </div>
+    </div>
+    <p class="fine">Rules as of 6 Dec 2026, from each bank's own terms where they could be checked. This shows the order to use your cards; it doesn't track how full each cap is, and it counts the bonus rate only, not sign-up gifts or fees. Not financial advice.</p>
+  </div>
+</div></section>
 
 <section class="band more"><div class="wrap">
   <details>
@@ -185,6 +289,9 @@ footer li{padding:7px 0}
   </footer>
 </div></section>
 
+<script>
+__WALLET__
+</script>
 <script>
 {
 const DATA = __DATA__;
@@ -305,7 +412,7 @@ document.getElementById('board').addEventListener('click', e => {
   if (e.target.closest('#close')) closePanel();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && narrow.matches && sel && document.getElementById('panel').contains(document.activeElement)) closePanel(); });
-document.addEventListener('click', e => { const b = e.target.closest('#own'); if (!b) return; const id = b.dataset.id; MY.has(id) ? MY.delete(id) : MY.add(id); saveMy(); all(); document.getElementById('own')?.focus({preventScroll: true}); });
+document.addEventListener('click', e => { const b = e.target.closest('#own'); if (!b) return; const id = b.dataset.id; MY.has(id) ? MY.delete(id) : MY.add(id); saveMy(); all(); drawPlan(); document.getElementById('own')?.focus({preventScroll: true}); });
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { seg = b.dataset.seg; document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === b)); drawBoard(); }));
 document.getElementById('mine').addEventListener('change', e => document.getElementById('board').classList.toggle('showmine', e.target.checked));
 document.getElementById('weights').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; W[k] = +e.target.value; document.getElementById('v-' + k).textContent = W[k]; try { localStorage.setItem('tierW2', JSON.stringify(W)); } catch(err) {} all(); });
@@ -321,5 +428,107 @@ document.getElementById('src').innerHTML = META.sources.filter(s => s.url).map(s
 if (META.alert) { const al = document.getElementById('alert'); al.textContent = META.alert; al.hidden = false; }
 if (Object.keys(DEF).some(k => W[k] !== DEF[k])) document.getElementById('tune').open = true;
 drawWeights(); all();
+
+// ---------- Which card where (engine: scripts/wallet.js) ----------
+const RULES = Object.fromEntries((DATA.rules || []).map(r => [r.id, r]));
+const NAMES = Object.fromEntries(CARDS.map(c => [c.id, nm(c)]));
+const ROLE = {first: 'Lead', backup: 'Backup', fallback: 'Catch-all', merchant: 'Merchants', idle: 'Spare'};
+let mode = 'tap', WS = {met: new Set(), variant: {}, choices: {}};
+try {
+  const s = JSON.parse(localStorage.getItem('walletS') || 'null');
+  if (s) { WS = {met: new Set(s.met || []), variant: s.variant || {}, choices: s.choices || {}}; if (WALLET.MODES[s.mode]) mode = s.mode; }
+} catch(e) {}
+const saveWS = () => { try { localStorage.setItem('walletS', JSON.stringify({met: [...WS.met], variant: WS.variant, choices: WS.choices, mode})); } catch(e) {} };
+const held = () => CARDS.filter(c => MY.has(c.id) && RULES[c.id]).sort((a, b) => nm(a).localeCompare(nm(b)));
+const mpdN = n => String(Math.round(n * 100) / 100);
+const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+const few = (xs, n = 3) => xs.length > n ? xs.slice(0, n).join(', ') + ` and ${xs.length - n} more` : xs.join(', ');
+
+function drawPicker() {
+  document.getElementById('pklist').innerHTML = CARDS.slice().sort((a, b) => nm(a).localeCompare(nm(b))).map(c =>
+    `<li data-q="${esc((c.name + ' ' + c.issuer + ' ' + nm(c)).toLowerCase())}"><button class="pk" data-pk="${esc(c.id)}" aria-pressed="${MY.has(c.id)}"><span>${esc(nm(c))}<small>${esc(c.issuer)}${RULES[c.id] && RULES[c.id].status === 'closed' ? ', closed to new applicants' : ''}</small></span></button></li>`).join('');
+  document.getElementById('modes').innerHTML = Object.entries(WALLET.MODES).map(([k, m]) =>
+    `<button class="tab" data-mode="${k}" aria-pressed="${k === mode}">${esc(m.label)}</button>`).join('');
+}
+function cellHTML(x) {
+  if (x.none) return `<article class="cell none"><h3>${esc(x.label)}</h3><p class="k">None of your cards earn miles on this.</p></article>`;
+  const stops = x.rows.map((r, i) => {
+    const bits = [];
+    if (r.merchants.length) bits.push('only at ' + few(r.merchants));
+    bits.push(r.cap || (r.base ? 'base rate, no cap' : 'no cap'));
+    if (r.min) bits.push(r.min + (r.alt ? ', ' + r.alt : ''));
+    if (r.ends) bits.push('until ' + WALLET.dateTxt(r.ends));
+    if (r.fee != null) bits.push(r.fee ? r.fee + '% foreign currency fee' : 'no foreign currency fee');
+    return `<li class="stop"><span class="mpd">${mpdN(r.mpd)}<small>mpd</small></span><div><b>${i ? '<span class="then">then</span> ' : ''}${esc(NAMES[r.card])}</b><p>${esc(cap1(bits.join('; ')))}</p></div></li>`;
+  }).join('');
+  const gap = x.gap ? `<p class="gapn"><i class="flag"></i><span>${x.rows.some(r => r.merchants.length) ? `The bonus is only at those merchants. Elsewhere, none of your cards earns ${WALLET.BONUS[WALLET.MODES[mode].cur]} mpd or more here.` : `None of your cards earns ${WALLET.BONUS[WALLET.MODES[mode].cur]} mpd or more here.`}</span></p>` : '';
+  return `<article class="cell${x.gap ? ' gap' : ''}"><h3>${esc(x.label)}</h3><ol class="stops">${stops}</ol>${gap}</article>`;
+}
+function drawPlan(refocus) {
+  const mine = held(), cards = mine.map(c => RULES[c.id]);
+  document.querySelectorAll('#pklist .pk').forEach(b => b.setAttribute('aria-pressed', MY.has(b.dataset.pk)));
+  document.getElementById('pkn').textContent = mine.length ? `(${mine.length} picked)` : '';
+  document.getElementById('picked').innerHTML = mine.map(c => `<li><button class="chipx" data-rm="${esc(c.id)}" aria-label="Remove ${esc(nm(c))}">${esc(nm(c))}<span aria-hidden="true">×</span></button></li>`).join('');
+  document.getElementById('planempty').hidden = mine.length > 0;
+  document.getElementById('planout').hidden = !mine.length;
+  if (!mine.length) return;
+  const d = WALLET.defaults(cards);
+  for (const id in d.variant) { if (!(id in WS.variant)) WS.variant[id] = d.variant[id]; if (!(WS.choices[id] || []).length) WS.choices[id] = d.choices[id]; }
+  const set = WALLET.settings(cards);
+  const reqs = set.requires.map(q => `<label class="tog"><input type="checkbox" data-req="${esc(q.text)}"${WS.met.has(q.text) ? ' checked' : ''}><span><b>${esc(NAMES[q.card])}</b>: ${esc(q.text)}</span></label>`).join('');
+  const picks = set.pickers.map(p => {
+    const v = WS.variant[p.card], n = p.n(v), ch = WS.choices[p.card] || [];
+    return `<div class="optbox"><b>${esc(NAMES[p.card])}</b>${p.variants.length > 1 ? `<p class="k">Which version you hold</p><div class="seg">${p.variants.map(x => `<button class="tab sm" data-var="${esc(p.card)}" data-v="${esc(x)}" aria-pressed="${x === v}">${esc(x)}</button>`).join('')}</div>` : ''}<p class="k">The ${n > 1 ? n + ' bonus categories' : 'bonus category'} you picked with the bank</p><div class="seg">${p.choices.map(x => `<button class="tab sm" data-ch="${esc(p.card)}" data-v="${esc(x)}" aria-pressed="${ch.includes(x)}">${esc(x)}</button>`).join('')}</div></div>`;
+  }).join('');
+  document.getElementById('opts').innerHTML = (reqs ? `<fieldset class="optbox"><legend>Tick what applies to you</legend>${reqs}</fieldset>` : '') + picks;
+  document.querySelectorAll('#modes .tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  const P = WALLET.plan(cards, WS, new Date(), NAMES), M = WALLET.MODES[mode];
+  document.getElementById('modelong').textContent = M.long + (M.chans.includes('contactless') ? ' with Apple Pay, Google Pay or Samsung Pay.' : '.') + ' Use the top card until its cap fills, then move down the line.';
+  document.getElementById('cells').innerHTML = P.modes[mode].map(cellHTML).join('');
+  document.getElementById('uses').innerHTML = P.uses.map(u => `<li><span class="role r-${u.kind}">${ROLE[u.kind]}</span><div><b>${esc(NAMES[u.card])}</b><p>${esc(u.text)}.</p></div></li>`).join('');
+  document.getElementById('notes').innerHTML = P.notes.map(t => `<li>${esc(t)}</li>`).join('');
+  document.getElementById('merchd').hidden = !P.merchants.length;
+  document.getElementById('mn').textContent = `(${P.merchants.length})`;
+  document.getElementById('merch').innerHTML = P.merchants.map(m => `<li><b>${esc(NAMES[m.card])}</b>: ${esc(m.label)}<p>${esc(cap1([
+    'at ' + few(m.merchants, 8), m.cap, m.requires ? 'needs: ' + m.requires.charAt(0).toLowerCase() + m.requires.slice(1) : '', m.ends ? 'until ' + WALLET.dateTxt(m.ends) : ''].filter(Boolean).join('; ')))}</p></li>`).join('');
+  if (refocus) document.querySelector(refocus)?.focus({preventScroll: true});
+}
+const plan = document.getElementById('plan');
+const sel1 = (attr, card, v) => `[${attr}="${CSS.escape(card)}"][data-v="${CSS.escape(v)}"]`;
+plan.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.pk) { const id = t.dataset.pk; MY.has(id) ? MY.delete(id) : MY.add(id); saveMy(); all(); drawPlan(); return; }
+  if (t.dataset.rm) {
+    const chips = [...document.querySelectorAll('#picked .chipx')], i = chips.indexOf(t), next = chips[i + 1] || chips[i - 1];
+    MY.delete(t.dataset.rm); saveMy(); all();
+    drawPlan(next ? `#picked [data-rm="${CSS.escape(next.dataset.rm)}"]` : '#addc > summary'); return;
+  }
+  if (t.id === 'mlw') { CARDS.filter(c => c.ml_wallet_2026).forEach(c => MY.add(c.id)); saveMy(); all(); drawPlan('#picked .chipx'); return; }
+  if (t.id === 'pkclear') { MY.clear(); saveMy(); all(); drawPlan('#mlw'); return; }
+  if (t.dataset.mode) { mode = t.dataset.mode; saveWS(); drawPlan(); return; }
+  const set = WALLET.settings(held().map(c => RULES[c.id]));
+  if (t.dataset.var) {
+    const id = t.dataset.var, p = set.pickers.find(x => x.card === id);
+    WS.variant[id] = t.dataset.v; WS.choices[id] = (WS.choices[id] || []).slice(-p.n(t.dataset.v));
+    saveWS(); drawPlan(sel1('data-var', id, t.dataset.v)); return;
+  }
+  if (t.dataset.ch) {
+    const id = t.dataset.ch, v = t.dataset.v, p = set.pickers.find(x => x.card === id), cur = (WS.choices[id] || []).slice();
+    if (cur.includes(v)) { if (cur.length > 1) cur.splice(cur.indexOf(v), 1); }
+    else { cur.push(v); while (cur.length > p.n(WS.variant[id])) cur.shift(); }
+    WS.choices[id] = cur; saveWS(); drawPlan(sel1('data-ch', id, v)); return;
+  }
+});
+plan.addEventListener('change', e => {
+  const q = e.target.dataset && e.target.dataset.req; if (q == null) return;
+  e.target.checked ? WS.met.add(q) : WS.met.delete(q); saveWS();
+  drawPlan(`[data-req="${CSS.escape(q)}"]`);
+});
+document.getElementById('pkq').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#pklist li').forEach(li => { li.hidden = !!q && !li.dataset.q.includes(q); });
+});
+drawPicker(); drawPlan();
+if (!MY.size) document.getElementById('addc').open = false;
 }
 </script>

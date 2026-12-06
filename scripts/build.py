@@ -131,7 +131,16 @@ meta['sources'] += [
   {'name': 'Caps, fees and earn rates change often', 'url': None, 'note': 'check the bank\'s own terms before applying; this page reflects the reviews as published'},
   {'name': 'MileLion links some cards through referral or SingSaver offers; SingSaver is an affiliate comparison site', 'url': None, 'note': 'expert picks are opinion, not neutral data'}]
 data = {'cards': cards, 'meta': meta}
-html = (ROOT / 'scripts' / 'template.html').read_text().replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
+# Earn rules for "Which card where": only the fields scripts/wallet.js reads (sources and notes stay in earn_rules.json)
+KEEP = ['id', 'status', 'eligibility', 'base', 'fcy_fee_pct', 'no_earn_categories', 'watch_out', 'choose', 'verified']
+RK = ['label', 'categories', 'excludes_categories', 'merchants', 'mpd', 'currency', 'channel', 'cap', 'min_spend',
+      'requires', 'variant', 'choice', 'active', 'valid_until']
+rules = [{**{k: r[k] for k in KEEP}, 'rules': [{k: x[k] for k in RK} for x in r['rules']]}
+         for r in json.loads((DATA / 'earn_rules.json').read_text())]
+wallet_js = (ROOT / 'scripts' / 'wallet.js').read_text()
+assert '</script' not in wallet_js.lower()
+html = (ROOT / 'scripts' / 'template.html').read_text().replace('__WALLET__', wallet_js.strip()).replace(
+    '__DATA__', json.dumps({**data, 'rules': rules}, ensure_ascii=False).replace('</', '<\\/'))
 # GitHub Pages serves the file as is, so give it a full document: doctype, charset, mobile viewport
 head, body = html.split('<!--body-->', 1)
 page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'

@@ -123,6 +123,11 @@
   ],
   "choose": null,
   "no_earn": "Education, government services and fines, parking, insurance, utilities, hospitals, charities and religious or political groups, rent to property agents, quasi-cash and wallet top-ups (GrabPay, YouTrip), bill payments, AXS/SAM, and SimplyGo bus/MRT and other transit charges.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": null,
   "after_cap": "0.4 mpd once the S$1,000 statement-month cap fills.",
   "points": {
    "pooling": false,
@@ -221,6 +226,10 @@
   ],
   "choose": null,
   "no_earn": "Utilities, insurance, education, hospitals, government services, tax and fines, parking and tolls, charities and religious or political groups, rent to property agents, quasi-cash and wallet top-ups (YouTrip, ShopeePay, EZ-Link), AXS/SAM and bill payments via internet banking, and Amaze.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "Online spend above S$1,000 a month earns 0.4 mpd in SGD and 1.2 mpd in FCY (the 2X overseas bonus is uncapped).",
   "points": {
    "pooling": true,
@@ -336,6 +345,10 @@
   ],
   "choose": null,
   "no_earn": "Utilities, insurance, education, hospitals, government services, tax and fines, parking, charities and religious or political groups, rent to property agents, bill payments, wallet top-ups (GrabPay, YouTrip, EZ-Link), AXS, iPayMy, Amaze, NETS, and Shell and SPC stations.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "No miles at Shell or SPC petrol stations.",
   "after_cap": "0.4 mpd once a category's S$600 cap fills; the other category's cap is unaffected.",
   "points": {
    "pooling": true,
@@ -484,6 +497,10 @@
   ],
   "choose": null,
   "no_earn": "Utilities, insurance, education, hospitals, government services, tax and fines, parking, charities and religious or political groups, rent to property agents, bill payments, wallet top-ups (GrabPay, YouTrip, EZ-Link), AXS, iPayMy, Amaze, NETS, and Shell and SPC stations.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "No miles at Shell or SPC petrol stations.",
   "after_cap": "0.4 mpd once a category's S$1,200 cap fills; the other category's cap is unaffected.",
   "points": {
    "pooling": true,
@@ -606,6 +623,10 @@
   ],
   "choose": null,
   "no_earn": "Insurance, education, utilities, hospitals, government and tax, charity, e-wallet/prepaid top-ups, money transfers (incl. CardUp, ipaymy), brokerages, gambling, AXS, parking, property management, professional services (e.g. Google/Facebook Ads, AWS), instalment plans.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "0.4 mpd (1 point per S$1, uncapped).",
   "points": {
    "pooling": true,
@@ -720,6 +741,10 @@
   ],
   "choose": null,
   "no_earn": "Utilities (from 1 Dec 2025), insurance, government services, charity, brokerage/securities, gambling, prepaid and wallet top-ups (GrabPay, YouTrip, EZ-Link), NETS, AXS. Education and hospitals still earn.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "Education and hospitals earn the base rate.",
   "after_cap": "0.4 mpd. All spend earns 0.4 mpd in a month where the S$500 minimum isn't met.",
   "points": {
    "pooling": true,
@@ -1129,6 +1154,10 @@
    "note": "Lady's picks 1; Solitaire picks 2 (n=2). Choices take effect next quarter and carry over if unchanged. UOB names: Beauty & Wellness, Dining (+food_delivery), Entertainment, Family (groceries), Fashion (shopping), Transport (+ride_hailing, petrol), Travel. Solitaire Metal (invite-only): 2 picks, S$2,000 shared cap."
   },
   "no_earn": "Utilities, insurance, education, hospitals, government, charity, real estate rentals, parking, gambling, brokerage, wallet/prepaid top-ups, AXS, NETS, Amaze, ipaymy, Shell and SPC petrol stations.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "No miles at Shell or SPC petrol stations.",
   "after_cap": "0.4 mpd (UNI$1 per S$5).",
   "points": {
    "pooling": true,
@@ -1264,6 +1293,10 @@
   ],
   "choose": null,
   "no_earn": "Insurance, education, utilities, hospitals (incl. private), government and tax, charity, real estate, parking, tolls, gambling, brokerage, wallet/prepaid top-ups (EZ-Link, TransitLink, ShopeePay), AXS, SAM, instalment plans.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "0.4 mpd (5 OCBC$ per S$5).",
   "points": {
    "pooling": true,
@@ -1412,6 +1445,10 @@
   ],
   "choose": null,
   "no_earn": "Utilities, insurance, education, hospitals, charity, government and tax, rentals, parking, tolls, cleaning, betting, money transfers, AXS, Amaze, EZ-Link, YouTrip and other top-ups.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "Yuu merchants earn 0.28 mpd (base 1 point per S$1); SimplyGo and all other spend earn 0.14 mpd.",
   "points": {
    "pooling": true,
@@ -1584,6 +1621,10 @@
   ],
   "choose": null,
   "no_earn": "Betting, brokerage, charity, government services, insurance premiums, prepaid top-ups (GrabPay, YouTrip), utilities. Education and hospitals do earn.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "Education and hospitals earn the base rate.",
   "after_cap": "Luxury Galleria spend above the cap earns the 0.4 mpd base. No other caps.",
   "points": {
    "pooling": true,
@@ -1757,6 +1798,10 @@
   ],
   "choose": null,
   "no_earn": "Betting, brokerage, charity, government services, prepaid top-ups (GrabPay, YouTrip), utilities.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "SGD air tickets above S$10,000 a month earn 1.2 mpd. What SGD Selected Categories earn above S$3,000 a month isn't stated.",
   "points": {
    "pooling": true,
@@ -1965,6 +2010,10 @@
   ],
   "choose": null,
   "no_earn": "Charity, education, government services, GrabPay and YouTrip top-ups, hospitals, insurance premiums, utilities (SC retail transaction exclusions list).",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps. Below S$800 a statement month, everything earns 0.46 mpd, bonus merchants included.",
   "points": {
    "pooling": false,
@@ -2148,6 +2197,10 @@
   ],
   "choose": null,
   "no_earn": "Utilities, insurance, education, hospitals and doctors, government and tax, charity, rentals, parking, gambling, brokerage, top-ups (EZ-Link, YouTrip, GrabPay), AXS, Amaze, NETS, SPC stations, UOB$ merchants.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "No miles at SPC petrol stations.",
   "after_cap": "No caps. Without the S$1,000 SIA Group spend, the 2.4 mpd categories earn 1.2 mpd.",
   "points": {
    "pooling": null,
@@ -2195,6 +2248,10 @@
   "rules": [],
   "choose": null,
   "no_earn": "Utilities, rentals, cleaning, insurance, education, charity, political and religious bodies, government and tax, gambling, money transfers, top-ups, AXS, SAM, and MCC 7299/7399/8999 (incl. CardUp). Hospitals do earn.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "Hospitals earn the base rate.",
   "after_cap": "No cap or min spend: all eligible spend earns 1.3 mpd in Miles mode. Mode is picked in the app and can be switched each membership quarter.",
   "points": {
    "pooling": null,
@@ -2447,6 +2504,10 @@
   ],
   "choose": null,
   "no_earn": "Charity, education, government, hospitals, insurance, real estate agents, utilities, CardUp, ipaymy, AXS/SAM, and wallet top-ups (GrabPay, ShopeePay, YouTrip, EZ-Link).",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "Base 1.4 mpd local / 2.8 mpd FCY, uncapped. The FCY rate needs a merchant payment gateway outside Singapore.",
   "points": {
    "pooling": false,
@@ -2500,6 +2561,10 @@
   "rules": [],
   "choose": null,
   "no_earn": "Charity, education, government, hospitals, insurance, utilities, real estate agents, professional services (e.g. Google/Facebook ads, AWS), GrabPay top-ups, CardUp, ipaymy, RentHero.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps: all eligible spend earns 1.2 mpd local / 2.4 mpd FCY.",
   "points": {
    "pooling": true,
@@ -2569,6 +2634,10 @@
   ],
   "choose": null,
   "no_earn": "Charity, education, government, hospitals, insurance, utilities, and GrabPay/YouTrip top-ups.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "Base 1.2 mpd SGD / 2 mpd FCY, uncapped.",
   "points": {
    "pooling": true,
@@ -2769,6 +2838,10 @@
   ],
   "choose": null,
   "no_earn": "Charity, education, government, hospitals, insurance, utilities, real estate agents, wallet top-ups (GrabPay, YouTrip), Amaze, ipaymy, NETS.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "Base 1.4 mpd SGD / 2.4 mpd FCY (3 mpd regional FCY), uncapped; FCY rates need an overseas payment gateway.",
   "points": {
    "pooling": true,
@@ -2889,6 +2962,10 @@
   ],
   "choose": null,
   "no_earn": "Education, government, hospitals, insurance, utilities, real estate agents, professional services and membership organisations, wallet top-ups (GrabPay, YouTrip).",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps: 1.2 mpd SGD / 2.2 mpd FCY on all eligible spend (Amaze-paired spend earns the SGD rate).",
   "points": {
    "pooling": false,
@@ -2936,6 +3013,10 @@
   "rules": [],
   "choose": null,
   "no_earn": "Utilities, insurance, hospitals, education, charities, government, tax and fines, parking (MCC 7523), tolls, rental agents, money transfers, betting, AXS/SAM, Amaze, and wallet top-ups (GrabPay, ShopeePay, YouTrip, EZ-Link).",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps: 1.3 mpd SGD / 2.2 mpd FCY on all eligible spend.",
   "points": {
    "pooling": true,
@@ -3024,6 +3105,11 @@
   ],
   "choose": null,
   "no_earn": "Charity, education, government, hospitals, insurance, utilities, real estate agents, wallet top-ups, and public transport incl. SimplyGo bus/MRT (Grab, Gojek and licensed taxis still earn).",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": null,
   "after_cap": "No caps: 1.3 mpd SGD / 2.1 mpd FCY on all eligible spend.",
   "points": {
    "pooling": true,
@@ -3114,6 +3200,10 @@
   ],
   "choose": null,
   "no_earn": "Everything, in a month after SGD ADB fell below S$5,000. Always: money transfers, cash and quasi-cash, wallet top-ups (GrabPay, YouTrip, EZ-Link, SimplyGo wallet), AXS; overseas donations are blocked.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "0.4 mpd on spend above S$2,000 a month, local or FCY (no FCY fee). Bill-payment MCCs earn nothing after 300 Max Miles.",
   "points": {
    "pooling": true,
@@ -3203,6 +3293,11 @@
   ],
   "choose": null,
   "no_earn": "SimplyGo/public transit, SPC petrol, utilities, insurance (except via AMEX), SingPost/SAM bill payments, public hospitals, education, charity, and wallet top-ups (GrabPay, ShopeePay).",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "No miles at SPC petrol stations.",
   "after_cap": "1.3 mpd on Grab spend above S$200 a month and on all other eligible spend, local or FCY.",
   "points": {
    "pooling": true,
@@ -3292,6 +3387,11 @@
   ],
   "choose": null,
   "no_earn": "SimplyGo/public transit, SPC petrol, utilities, insurance (except via AMEX), SingPost/SAM bill payments, public hospitals, education, charity, and wallet top-ups (GrabPay, ShopeePay).",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "No miles at SPC petrol stations.",
   "after_cap": "1.5 mpd on Grab spend above S$200 a month and on all other eligible spend, local or FCY.",
   "points": {
    "pooling": true,
@@ -3356,6 +3456,11 @@
   ],
   "choose": null,
   "no_earn": "SingPost/SAM bill payments, insurance (except via AMEX), SPC petrol, SimplyGo/public transit, EZ-Link and wallet top-ups, utilities, public hospitals, education, charity. Card doesn't work on CardUp.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "No miles at SPC petrol stations.",
   "after_cap": "No caps: 1.2 mpd on all other eligible spend, local or FCY.",
   "points": {
    "pooling": true,
@@ -3391,6 +3496,10 @@
   "rules": [],
   "choose": null,
   "no_earn": "All FCY spend (no FX fee, but no miles). Also donations, education, government, hospitals, insurance, real estate agents, utilities, parking, tolls, betting, AXS/SAM, wallet top-ups (GrabPay, YouTrip, EZ-Link, ShopeePay).",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps or minimum spend in miles mode; all eligible SGD spend earns 1.3 mpd.",
   "points": {
    "pooling": true,
@@ -3509,6 +3618,11 @@
   ],
   "choose": null,
   "no_earn": "Insurance, utilities, SimplyGo/BUS/MRT, SPC petrol stations, public hospitals and polyclinics, education, charity, SingPost/SAM bill payments, wallet top-ups (GrabPay, ShopeePay), instalment plans.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "No miles at SPC petrol stations.",
   "after_cap": "No caps; all eligible spend earns the base rate.",
   "points": {
    "pooling": true,
@@ -3577,6 +3691,10 @@
   ],
   "choose": null,
   "no_earn": "Donations, SGD education, government, hospitals, insurance, professional services (e.g. Google/Facebook ads, AWS), real estate agents, utilities, GrabPay top-ups; CardUp, ipaymy, RentHero.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps; all eligible spend earns the base rate.",
   "points": {
    "pooling": true,
@@ -3624,6 +3742,11 @@
   "rules": [],
   "choose": null,
   "no_earn": "Donations, education, government, insurance, real estate, utilities, parking, tolls, AXS/SAM, wallet top-ups (GrabPay, ShopeePay, EZ-Link), public hospitals and polyclinics; SimplyGo and taxis or ride-hailing other than Comfort, CityCab, Grab, Gojek, Trans-Cab, SMRT/Premier/Prime Taxi. Private hospitals (Mount Elizabeth, Gleneagles etc.) do earn.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "Private hospitals earn; only named taxi and ride-hailing firms earn (Grab, Gojek, ComfortDelGro and a few others).",
   "after_cap": "No caps; all eligible spend earns the base rate.",
   "points": {
    "pooling": true,
@@ -3719,6 +3842,11 @@
   ],
   "choose": null,
   "no_earn": "Insurance, utilities, SimplyGo/BUS/MRT, SPC petrol stations, public hospitals and polyclinics, education, charity, SingPost/SAM bill payments, wallet top-ups (GrabPay, ShopeePay), instalment plans.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "No miles at SPC petrol stations.",
   "after_cap": "No caps. FCY spend fills the S$3,800 monthly threshold at 1.5 mpd before the higher FCY rate starts.",
   "points": {
    "pooling": null,
@@ -3820,6 +3948,11 @@
   ],
   "choose": null,
   "no_earn": "Insurance, utilities, SimplyGo/BUS/MRT, SPC petrol stations, public hospitals and polyclinics, education, charity, SingPost/SAM bill payments, wallet top-ups (GrabPay, ShopeePay), instalment plans.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "No miles at SPC petrol stations.",
   "after_cap": "No caps. FCY spend fills the S$3,800 monthly threshold at 1.5 mpd before the higher FCY rate starts.",
   "points": {
    "pooling": null,
@@ -3873,6 +4006,10 @@
   "rules": [],
   "choose": null,
   "no_earn": "Donations, education, government, hospitals, insurance, real estate agents, utilities, parking, tolls, betting, AXS/SAM, wallet top-ups (GrabPay, YouTrip, EZ-Link, ShopeePay).",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps; all eligible spend earns the base rate.",
   "points": {
    "pooling": true,
@@ -3926,6 +4063,10 @@
   "rules": [],
   "choose": null,
   "no_earn": "Donations, education, government, hospitals, insurance, professional services and membership organisations, quasi-cash, real estate agents, utilities, wallet top-ups (YouTrip, GrabPay).",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps; all eligible spend earns the base rate.",
   "points": {
    "pooling": false,
@@ -3973,6 +4114,11 @@
   "rules": [],
   "choose": null,
   "no_earn": "Donations, education, government, insurance, real estate, utilities, parking, tolls, AXS/SAM, wallet top-ups (GrabPay, ShopeePay, EZ-Link), public hospitals and polyclinics; SimplyGo and taxis or ride-hailing other than Comfort, CityCab, Grab, Gojek, Trans-Cab, SMRT/Premier/Prime Taxi. Private hospitals (Mount Elizabeth, Gleneagles etc.) do earn.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "Private hospitals earn; only named taxi and ride-hailing firms earn (Grab, Gojek, ComfortDelGro and a few others).",
   "after_cap": "No caps; all eligible spend earns the base rate.",
   "points": {
    "pooling": false,
@@ -4069,6 +4215,10 @@
   ],
   "choose": null,
   "no_earn": "Charitable donations, education, government services, hospitals, insurance premiums, utilities, GrabPay and YouTrip top-ups.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps. Below S$2,000 per statement cycle all spend earns 1 mpd.",
   "points": {
    "pooling": true,
@@ -4191,6 +4341,10 @@
   ],
   "choose": null,
   "no_earn": "Charitable donations, education, government services, hospitals, insurance premiums, utilities, GrabPay and YouTrip top-ups.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps. If the AUM is not held at month-end, PB/PP cardholders earn the Regular rates (1.5/3 mpd).",
   "points": {
    "pooling": true,
@@ -4232,6 +4386,10 @@
   "rules": [],
   "choose": null,
   "no_earn": "Utilities, hospitals, insurance, donations, government and tax, bill payments, Shell and SPC petrol stations, parking, wallet and EZ-Link top-ups, rentals via agents. Education does earn.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "Education earns the base rate. No miles at Shell or SPC petrol stations.",
   "after_cap": "No caps.",
   "points": {
    "pooling": true,
@@ -4304,6 +4462,10 @@
   ],
   "choose": null,
   "no_earn": "Donations, government services, betting, brokerage, wallet top-ups (GrabPay, YouTrip), utilities (from 1 Dec 2025). Insurance earns base rate on up to S$3,000/month; hospitals and education earn base.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "Insurance earns the base rate on up to S$3,000 a month; hospitals and education earn the base rate.",
   "after_cap": "No caps. Below S$4,000 per calendar month FCY earns 2 mpd.",
   "points": {
    "pooling": true,
@@ -4535,6 +4697,11 @@
   ],
   "choose": null,
   "no_earn": "Insurance (unless bought via AMEX), SPC petrol, Singapore bus/MRT, wallet top-ups, utilities, public hospitals, SingPost/AXS bill payments. Education and donations earn.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "Education and donations earn the base rate. No miles at SPC petrol stations.",
   "after_cap": "10Xcelerator spend above S$16,000 a year earns 3.125 mpd; FCY spend above S$15,000 (or after 22 Feb 2027) earns 0.625 mpd.",
   "points": {
    "pooling": true,
@@ -4607,6 +4774,10 @@
   ],
   "choose": null,
   "no_earn": "Amaze, charitable donations, education, government services, hospitals, insurance premiums, wallet top-ups (GrabPay, YouTrip), utilities.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps. Below S$4,000 FCY per calendar month FCY earns 2.4 mpd.",
   "points": {
    "pooling": false,
@@ -4648,6 +4819,11 @@
   "rules": [],
   "choose": null,
   "no_earn": "Education, government (incl. parking), insurance, non-profits, bill payments, financial institutions, gambling, wallet top-ups, transit (incl. SimplyGo), utilities, real estate agents. Hospitals earn.",
+  "no_earn_categories": [
+   "bills",
+   "transport"
+  ],
+  "watch_out": "Hospitals earn the base rate.",
   "after_cap": "No caps.",
   "points": {
    "pooling": false,
@@ -4695,6 +4871,10 @@
   "rules": [],
   "choose": null,
   "no_earn": "Charitable donations, education, government services, hospitals, insurance, wallet top-ups (GrabPay, YouTrip), utilities, AXS and SAM bill payments, tolls.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": null,
   "after_cap": "No caps.",
   "points": {
    "pooling": true,
@@ -4856,6 +5036,10 @@
   ],
   "choose": null,
   "no_earn": "Utilities, hospitals, insurance, donations, government and tax, bill payments, Shell and SPC petrol stations, parking, wallet and EZ-Link top-ups, rentals via agents. Education does earn.",
+  "no_earn_categories": [
+   "bills"
+  ],
+  "watch_out": "Education earns the base rate. No miles at Shell or SPC petrol stations.",
   "after_cap": "Luxury spend above S$20,000 a month earns the 1.6 mpd base.",
   "points": {
    "pooling": true,

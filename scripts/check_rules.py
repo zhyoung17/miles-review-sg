@@ -7,7 +7,8 @@
     add --requires to count rules gated by a balance, banking tier or sign-up (skipped by default)
 
 The combo view is a rough check of the data, not the feature: it flags minimum spends and
-chosen categories (UOB Lady's) rather than modelling them, and ignores how caps fill."""
+chosen categories (UOB Lady's) rather than modelling them, and ignores how caps fill.
+The page's own engine is scripts/wallet.js, tested by scripts/test_wallet.js."""
 import json, sys
 from common import DATA
 
@@ -18,7 +19,7 @@ CURRENCY = {"any", "sgd", "fcy"}
 CHANNEL = {"any", "online", "contactless", "mobile_contactless", "online_or_contactless", "in_person"}
 PERIOD = {"calendar_month", "statement_month", "calendar_quarter", "calendar_year", "membership_year", "promo"}
 TOP = ["id", "name", "status", "eligibility", "points_currency", "earn_block", "base", "fcy_fee_pct", "rules", "choose",
-       "no_earn", "after_cap", "points", "sources", "verified", "changes_since_review", "open_questions"]
+       "no_earn", "no_earn_categories", "watch_out", "after_cap", "points", "sources", "verified", "changes_since_review", "open_questions"]
 RULE = ["label", "categories", "excludes_categories", "merchants", "mpd", "currency", "channel", "cap",
         "min_spend", "requires", "variant", "choice", "active", "valid_until", "conditions", "excludes"]
 
@@ -51,6 +52,8 @@ def validate(recs):
         for s in r.get("sources") or []:
             if s.get("type") not in ("bank", "review", "news") or not s.get("url"):
                 e(f"bad source {s}")
+        if not set(r.get("no_earn_categories") or []) <= CATS - {"all"}:
+            e("no_earn_categories outside the category list")
         ch = r.get("choose")
         if ch and not set(ch.get("options", [])) <= CATS:
             e(f"choose.options outside the category list: {set(ch['options']) - CATS}")
@@ -107,8 +110,10 @@ def best(recs, cat, pay, gated=False):
     opts = []
     for r in recs:
         mine = []  # a card's matching rules replace its base rate, even a lower one (e.g. bills on Maybank Horizon)
+        no_earn = cat in r["no_earn_categories"]  # only a rule naming the category earns there
         for rule in r["rules"]:
-            covers = cat in rule["categories"] or ("all" in rule["categories"] and cat not in rule["excludes_categories"])
+            covers = cat in rule["categories"] or (not no_earn and "all" in rule["categories"]
+                                                   and cat not in rule["excludes_categories"])
             if (rule["active"] and covers and rule["channel"] in chans and rule["currency"] in ("any", cur)
                     and (gated or not rule["requires"]) and rule["variant"] in (None, "Solitaire")):
                 note = []
@@ -130,7 +135,7 @@ def best(recs, cat, pay, gated=False):
         b = r["base"]["fcy_mpd" if cur == "fcy" else "local_mpd"]
         if mine:
             opts.append(max(mine))
-        elif b:
+        elif b and not no_earn:
             opts.append(((b, True, True, True, 1e9), r["name"], "base"))
     if not opts:
         return None
