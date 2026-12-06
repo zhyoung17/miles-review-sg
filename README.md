@@ -4,7 +4,7 @@ A consensus S-to-D tier list of 43 Singapore miles credit cards, built from what
 
 **Live page:** https://zhyoung17.github.io/miles-review-sg/
 
-- This ranks opinion, not issuer terms. Caps, fees and earn rates are as each review published them and change often: check the bank's terms before you apply. Not financial advice.
+- This ranks opinion, not issuer terms. Each card's bonus, cap and minimum-spend lines were checked against the banks' own terms on 6 Dec 2026 where possible (see Earn rules); fees are as each review published them. All of it changes often: check the bank's terms before you apply. Not financial advice.
 
 ## Rebuild
 
