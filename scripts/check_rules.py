@@ -4,9 +4,10 @@
     python3 check_rules.py                      # validate every record; exit 1 on any error
     python3 check_rules.py --combo ID ID ...    # best card in a wallet for each kind of spend
     python3 check_rules.py --milelion           # MileLion's own 2026 wallet vs his category picks
+    add --requires to count rules gated by a balance, banking tier or sign-up (skipped by default)
 
-The combo view is a rough check of the data, not the feature: it ignores minimum spends
-(it flags them), chosen-category cards (UOB Lady's) and how caps fill across categories."""
+The combo view is a rough check of the data, not the feature: it flags minimum spends and
+chosen categories (UOB Lady's) rather than modelling them, and ignores how caps fill."""
 import json, sys
 from common import DATA
 
@@ -16,10 +17,10 @@ CATS = {"dining", "food_delivery", "groceries", "shopping", "transport", "ride_h
 CURRENCY = {"any", "sgd", "fcy"}
 CHANNEL = {"any", "online", "contactless", "mobile_contactless", "online_or_contactless", "in_person"}
 PERIOD = {"calendar_month", "statement_month", "calendar_quarter", "calendar_year", "membership_year", "promo"}
-TOP = ["id", "name", "status", "points_currency", "earn_block", "base", "fcy_fee_pct", "rules", "choose",
+TOP = ["id", "name", "status", "eligibility", "points_currency", "earn_block", "base", "fcy_fee_pct", "rules", "choose",
        "no_earn", "after_cap", "points", "sources", "verified", "changes_since_review", "open_questions"]
 RULE = ["label", "categories", "excludes_categories", "merchants", "mpd", "currency", "channel", "cap",
-        "min_spend", "active", "valid_until", "conditions", "excludes"]
+        "min_spend", "requires", "variant", "choice", "active", "valid_until", "conditions", "excludes"]
 
 
 def validate(recs):
@@ -81,6 +82,9 @@ def validate(recs):
                     seen = buckets.setdefault(cap["bucket"], (cid, cap.get("spend"), cap.get("period")))
                     if seen != (cid, cap.get("spend"), cap.get("period")):
                         re_(f"bucket {cap['bucket']} differs from another rule using it: {seen}")
+            for k in ("requires", "variant", "choice"):
+                if not isinstance(rule.get(k), (str, type(None))):
+                    re_(f"{k} must be text or null")
             ms = rule.get("min_spend")
             if ms is not None and (ms.get("period") not in PERIOD | {None} or
                                    not isinstance(ms.get("amount"), (int, float, type(None)))):
@@ -98,26 +102,43 @@ SHOW = ["dining", "food_delivery", "groceries", "shopping", "transport", "ride_h
         "entertainment", "health_beauty", "bills"]
 
 
-def best(recs, cat, pay):
+def best(recs, cat, pay, gated=False):
     chans, cur = PAY[pay]
     opts = []
     for r in recs:
+        mine = []  # a card's matching rules replace its base rate, even a lower one (e.g. bills on Maybank Horizon)
         for rule in r["rules"]:
             covers = cat in rule["categories"] or ("all" in rule["categories"] and cat not in rule["excludes_categories"])
-            if (rule["active"] and covers and rule["channel"] in chans and rule["currency"] in ("any", cur)):
+            if (rule["active"] and covers and rule["channel"] in chans and rule["currency"] in ("any", cur)
+                    and (gated or not rule["requires"]) and rule["variant"] in (None, "Solitaire")):
                 note = []
+                if rule["choice"]:
+                    note.append("if chosen")
+                if rule["requires"]:
+                    note.append("needs " + rule["requires"][:30])
+                if rule["merchants"]:
+                    note.append("named merchants")
                 if rule["cap"] and rule["cap"].get("spend"):
                     note.append(f"cap S${rule['cap']['spend']:,.0f}")
                 if rule["min_spend"]:
                     note.append("min spend")
-                opts.append((rule["mpd"], r["name"], ", ".join(note)))
+                if rule["valid_until"]:
+                    note.append("to " + rule["valid_until"])
+                # ties go to the rule with fewer strings attached
+                mine.append(((rule["mpd"], not rule["min_spend"], not rule["choice"], not rule["merchants"],
+                              (rule["cap"] or {}).get("spend") or 1e9), r["name"], ", ".join(note)))
         b = r["base"]["fcy_mpd" if cur == "fcy" else "local_mpd"]
-        if b:
-            opts.append((b, r["name"], "base"))
-    return max(opts) if opts else None
+        if mine:
+            opts.append(max(mine))
+        elif b:
+            opts.append(((b, True, True, True, 1e9), r["name"], "base"))
+    if not opts:
+        return None
+    key, name, note = max(opts)
+    return key[0], name, note
 
 
-def combo(recs, ids):
+def combo(recs, ids, gated=False):
     pick = [r for r in recs if r["id"] in ids]
     unknown = set(ids) - {r["id"] for r in pick}
     if unknown:
@@ -126,7 +147,7 @@ def combo(recs, ids):
     for cat in SHOW:
         cells = []
         for pay in PAY:
-            b = best(pick, cat, pay)
+            b = best(pick, cat, pay, gated)
             cells.append(f"{b[1]} {b[0]:g}" + (f" ({b[2]})" if b[2] else "") if b else "-")
         print(f"{cat:14s} | {cells[0]:34s} | {cells[1]:34s} | {cells[2]}")
 
@@ -138,8 +159,9 @@ if __name__ == "__main__":
     recs = json.loads(RULES.read_text())
     errs = validate(recs)
     if "--combo" in sys.argv or "--milelion" in sys.argv:
-        ids = MILELION_WALLET if "--milelion" in sys.argv else sys.argv[sys.argv.index("--combo") + 1:]
-        combo(recs, ids)
+        ids = MILELION_WALLET if "--milelion" in sys.argv else [
+            a for a in sys.argv[sys.argv.index("--combo") + 1:] if not a.startswith("--")]
+        combo(recs, ids, "--requires" in sys.argv)
         if "--milelion" in sys.argv:
             print("\nMileLion's own picks (data/milelion_strategy_2026.json):")
             for k, v in json.loads((DATA / "milelion_strategy_2026.json").read_text()).items():

@@ -1,0 +1,4891 @@
+[
+ {
+  "id": "citi-rewards",
+  "name": "Citi Rewards",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "Citi ThankYou points",
+  "earn_block": "S$1 per transaction, rounded down",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "4 mpd on online spend, SGD or FCY (not travel or mobile-wallet payments)",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [
+     "travel",
+     "transport",
+     "bills"
+    ],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "online",
+    "cap": {
+     "spend": 1000,
+     "period": "statement_month",
+     "bucket": "citi-rewards-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Blacklist: any transaction the merchant's acquirer flags as online earns 10X (1 base + 9 bonus points per S$1). Capped at 9,000 bonus points per statement month = S$1,000, shared with the department store and apparel rule.",
+    "excludes": "Travel MCCs (3000-3999, 4111, 4112, 4411, 4511, 4722, 4723, 4789, 5962, 7011, 7012, 7512), in-app or online Apple Pay/Google Pay payments, bill payments and all no-earn transactions."
+   },
+   {
+    "label": "4 mpd at department stores and shops selling clothes, shoes and bags, online or in-store",
+    "categories": [
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "statement_month",
+     "bucket": "citi-rewards-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "By MCC whitelist only: 5311, 5611, 5621, 5631, 5641, 5651, 5655, 5661, 5691, 5699, 5948. In-store taps with Apple/Google Pay count; shares the S$1,000 statement-month cap with the online rule.",
+    "excludes": "Other in-store retail (electronics, supermarkets, pharmacies, general merchandise) earns 0.4 mpd."
+   },
+   {
+    "label": "4 mpd on FCY spend paid through Amaze (suspended)",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [
+     "travel",
+     "transport",
+     "bills"
+    ],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "statement_month",
+     "bucket": "citi-rewards-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": false,
+    "valid_until": null,
+    "conditions": "Suspended: all Amaze and Instarem services have been down since 3 Dec 2026, with no restart date. When it worked, Amaze billed overseas spend to the card in SGD as an online transaction (Amaze FX spread, no 3.25% Citi FCY fee).",
+    "excludes": "Travel MCCs still excluded (Amaze keeps the merchant's MCC)."
+   },
+   {
+    "label": "4 mpd on local in-store spend paid through Amaze (suspended)",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [
+     "travel",
+     "transport",
+     "bills"
+    ],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "sgd",
+    "channel": "in_person",
+    "cap": {
+     "spend": 1000,
+     "period": "statement_month",
+     "bucket": "citi-rewards-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": false,
+    "valid_until": null,
+    "conditions": "Suspended: Amaze and Instarem have been down since 3 Dec 2026. Even when it worked, Amaze charged a 1% fee (min S$0.50) on every SGD transaction from 10 Mar 2025.",
+    "excludes": "Travel MCCs still excluded (Amaze keeps the merchant's MCC)."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Education, government services and fines, parking, insurance, utilities, hospitals, charities and religious or political groups, rent to property agents, quasi-cash and wallet top-ups (GrabPay, YouTrip), bill payments, AXS/SAM, and SimplyGo bus/MRT and other transit charges.",
+  "after_cap": "0.4 mpd once the S$1,000 statement-month cap fills.",
+  "points": {
+   "pooling": false,
+   "expiry": "60 months from card approval, plus 3 months grace; validity runs in cohorts, so a point can have as little as 3 months left",
+   "conversion_fee": "S$27.25 per transfer",
+   "min_conversion": "25,000 ThankYou points (10,000 miles); transfers in 10,000-mile blocks",
+   "transfer_partners": 11
+  },
+  "sources": [
+   {
+    "url": "https://www.citibank.com.sg/rewardscard",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 10X on online (no mobile wallet or travel) and department/clothing MCCs, 9,000 bonus points per statement month, 1 point per S$1 base, 60-month validity"
+   },
+   {
+    "url": "https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/pdf/10x-rewards-promotion-terms-and-conditions-2020.pdf",
+    "type": "bank",
+    "date": "2024-04-01",
+    "what": "10X Rewards T&Cs (effective 1 Apr 2024): eligible MCCs, travel blacklist, cap, rounding, validity; checked 6 Dec 2026"
+   },
+   {
+    "url": "https://www.citibank.com.sg/credit-cards/pdf/rewards-exclusion-list.pdf",
+    "type": "bank",
+    "date": "2024-12-16",
+    "what": "Rewards exclusion list (effective 16 Dec 2024): no-earn MCCs and merchants incl. SimplyGo, BUS/MRT, TRANSIT; checked 6 Dec 2026"
+   },
+   {
+    "url": "https://www.citibank.com.sg/citirewards",
+    "type": "bank",
+    "date": "2026-03-01",
+    "what": "ThankYou Rewards T&Cs (effective 1 Mar 2026): S$27.25 transfer fee, 10,000-unit transfer blocks;"
+   },
+   {
+    "url": "https://milelion.com/2026/02/27/review-citi-rewards-credit-card/",
+    "type": "review",
+    "date": "2026-08-21",
+    "what": "MileLion review (modified 21 Aug 2026): Amaze route, 1% Amaze SGD fee, 11 partners, expiry mechanics"
+   },
+   {
+    "url": "https://milelion.com/2026/11/22/die-another-day-citi-rewards-visa-sets-next-batch-of-retirements/",
+    "type": "news",
+    "date": "2026-11-22",
+    "what": "Citi Rewards Visa: first batch retired 15 Oct 2026, next batch on 24 Feb 2027"
+   },
+   {
+    "url": "https://suitesmile.com/blog/2026/12/04/amaze-instarem-services-suspended-dec-2026/",
+    "type": "news",
+    "date": "2026-12-04",
+    "what": "Amaze and Instarem services suspended since 3 Dec 2026"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "Amaze and Instarem have been suspended since 3 Dec 2026, so both Amaze rules are inactive. The Citi Rewards Visa is being retired: some cards ended 15 Oct 2026, and the rest end 24 Feb 2027 (last use per Citi's notice). After that, only the Mastercard's single S$1,000 cap is left. Citi's page shows no change to the 10X rate, the cap or the exclusions.",
+  "open_questions": "Suitesmile reported the Visa as discontinued in 2026, but MileLion (22 Nov 2026) says a second batch of Visas stays live until 24 Feb 2027, each with its own S$1,000 cap; this file covers the Mastercard only. No date has been given for Amaze to restart, or for whether Citi will still award the bonus on Amaze spend afterwards. Telco bills (MCC 4814) are not on the excluded-MCC list, but Citi excludes 'bill payments', so whether they earn the online bonus is unclear. The 11-partner count comes from the review, not from Citi."
+ },
+ {
+  "id": "dbs-wwmc",
+  "name": "DBS Woman's World",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "DBS Points",
+  "earn_block": "Per transaction: amount ÷ S$5 × points rate, rounded down (no S$5 blocks, so sub-S$5 spend still earns)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 1.2
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "4 mpd on online spend, SGD or FCY",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [
+     "bills"
+    ],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "online",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "dbs-wwmc-online"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Blacklist: any spend processed as online through Mastercard earns 10X (SGD 1+9X, FCY 1+2+7X), including in-app Apple/Google Pay, travel and OTAs booked online. The cap is on the first S$1,000 of online spend per calendar month, by transaction date (merchant settlement date, in the acquirer's time zone); bonus points arrive by the end of the following month.",
+    "excludes": "In-store mobile taps; online banking, phone and mail orders; MCCs such as 7399, 7372, 7311, 8111, 4784, 7523; merchants such as CardUp, iPayMy, ShopeePay, FavePay, AXS, SAM, Amaze, YouTrip and crypto exchanges."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Utilities, insurance, education, hospitals, government services, tax and fines, parking and tolls, charities and religious or political groups, rent to property agents, quasi-cash and wallet top-ups (YouTrip, ShopeePay, EZ-Link), AXS/SAM and bill payments via internet banking, and Amaze.",
+  "after_cap": "Online spend above S$1,000 a month earns 0.4 mpd in SGD and 1.2 mpd in FCY (the 2X overseas bonus is uncapped).",
+  "points": {
+   "pooling": true,
+   "expiry": "1 year from the date earned (T&Cs); the review says points expire by quarter, so 12-15 months",
+   "conversion_fee": "S$27.25 per conversion",
+   "min_conversion": "5,000 DBS Points (10,000 miles)",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.dbs.com.sg/iwov-resources/media/pdf/cards/dbs-womans-card-tnc.pdf",
+    "type": "bank",
+    "date": "2026-11-05",
+    "what": "Woman's Card T&Cs (updated 5 Nov 2026): 10X online, 3X overseas, S$1,000 calendar-month cap, online definition and exclusions; checked 6 Dec 2026"
+   },
+   {
+    "url": "https://www.dbs.com.sg/personal/cards/credit-cards/dbs-woman-mastercard-card",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: up to 10X online, up to 3X overseas, S$196.20 fee (no cap stated)"
+   },
+   {
+    "url": "https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf",
+    "type": "bank",
+    "date": "2026-09-01",
+    "what": "DBS Rewards T&Cs (last updated Sep 2026): no-earn MCCs and merchants, expiry, S$27.25 fee, partners KrisFlyer, Asia Miles, airasia;"
+   },
+   {
+    "url": "https://milelion.com/2026/08/11/review-dbs-womans-world-card/",
+    "type": "review",
+    "date": "2026-08-11",
+    "what": "MileLion review: in-app vs in-store wallet treatment, transaction-date cap, expiry, pooling"
+   },
+   {
+    "url": "https://milelion.com/2026/09/27/dbs-removes-points-transfers-to-qantas-frequent-flyer/",
+    "type": "news",
+    "date": "2026-09-27",
+    "what": "DBS removed Qantas Frequent Flyer as a transfer partner"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "DBS dropped Qantas Frequent Flyer as a transfer partner (reported 27 Sep 2026), leaving 3: KrisFlyer, Asia Miles and airasia. DBS reissued the Woman's Card T&Cs on 5 Nov 2026, with the same 10X rate, S$1,000 calendar-month cap and online definition as the review.",
+  "open_questions": "I could not get the pre-November T&Cs (the archive fetch failed), so I can't tell whether any online-bonus exclusions in the 5 Nov 2026 list are new, e.g. MCC 7372 or 8111. Telco bills (MCC 4814) are on neither exclusion list, so they may earn 4 mpd online; this is not confirmed. DBS's support page still says the cap is S$2,000, while the T&Cs say S$1,000; I have followed the T&Cs."
+ },
+ {
+  "id": "uob-ppv",
+  "name": "UOB Preferred Visa",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "UNI$",
+  "earn_block": "S$5 per transaction, rounded down (SimplyGo fares are summed per calendar month first)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "4 mpd on mobile contactless payments in-store, SGD or FCY",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [
+     "bills"
+    ],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "mobile_contactless",
+    "cap": {
+     "spend": 600,
+     "period": "calendar_month",
+     "bucket": "uob-ppv-contactless"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Apple Pay, Google Pay or Samsung Pay tapped at a Visa payWave reader in a physical store; SimplyGo bus/MRT taps count from 28 Aug 2025. Capped at 1,080 bonus UNI$ per calendar month = S$600, counted by posting date.",
+    "excludes": "Tapping the physical card, Samsung Pay MST, and in-app wallet payments (these earn 0.4 mpd unless they fit the online rule); Shell and SPC earn nothing."
+   },
+   {
+    "label": "4 mpd on selected online spend: shopping, groceries, dining, food delivery, entertainment",
+    "categories": [
+     "shopping",
+     "groceries",
+     "dining",
+     "food_delivery",
+     "entertainment",
+     "health_beauty"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "online",
+    "cap": {
+     "spend": 600,
+     "period": "calendar_month",
+     "bucket": "uob-ppv-online"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "MCC whitelist: 4816, 5262, 5306, 5309-5311, 5331, 5399, 5611-5699 apparel, 5732-5735, 5912, 5942, 5944-5949, 5964, 5966-5970, 5992, 5999; 5333, 5411, 5441, 5462, 5499, 5811, 5812, 5814, 8012, 9751; 7278, 7832, 7841, 7922, 7991, 7996, 7998, 7999. Capped at 1,080 bonus UNI$ per calendar month = S$600, separate from the contactless cap; in-app wallet payments count if the MCC fits.",
+    "excludes": "Recurring payments, travel, ride-hailing, bars (5813), most streaming services (not on the whitelist) and MCC 5965; health_beauty means pharmacies only (MCC 5912), not cosmetics shops or salons."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Utilities, insurance, education, hospitals, government services, tax and fines, parking, charities and religious or political groups, rent to property agents, bill payments, wallet top-ups (GrabPay, YouTrip, EZ-Link), AXS, iPayMy, Amaze, NETS, and Shell and SPC stations.",
+  "after_cap": "0.4 mpd once a category's S$600 cap fills; the other category's cap is unaffected.",
+  "points": {
+   "pooling": true,
+   "expiry": "2 years from the end of the quarter earned (24-27 months)",
+   "conversion_fee": "S$27 per transfer",
+   "min_conversion": "5,000 UNI$ (10,000 miles); transfers in 10,000-mile blocks",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.uob.com.sg/web-resources/personal/pdf/personal/cards/credit-cards/rewards-cards/uob-preferred-platinum-visa-card/terms-and-conditions-for-preferred-plat-visa.pdf",
+    "type": "bank",
+    "date": "2026-03-10",
+    "what": "Card T&Cs (updated 10 Mar 2026, Ver 3.0): wallet definition, online MCC whitelist, 1,080 bonus UNI$ cap per category, SimplyGo, exclusions; checked 6 Dec 2026"
+   },
+   {
+    "url": "https://www.uob.com.sg/personal/cards/rewards/preferred-visa-card.page",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: UNI$2,160 monthly cap with UNI$1,080 per category, no minimum spend"
+   },
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/personal/cards/rewardsplus_tnc.pdf",
+    "type": "bank",
+    "date": "2026-06-14",
+    "what": "UOB Rewards T&Cs (published 14 Jun 2026): expiry, S$27 fee, UNI$1 = 2 miles, 10,000-mile blocks"
+   },
+   {
+    "url": "https://www.uob.com.sg/personal/cards/news-and-announcements.page",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "UOB card notices: nothing affecting this card after the 10 Mar 2026 rebrand"
+   },
+   {
+    "url": "https://milelion.com/2026/03/29/review-uob-preferred-platinum-visa-card/",
+    "type": "review",
+    "date": "2026-07-30",
+    "what": "MileLion review (modified 30 Jul 2026): sub-caps, posting-date tracking, rounding, 3 partners"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "UOB's card page still says mobile contactless excludes SimplyGo and still lists Android Pay; the T&Cs and the 28 Aug 2025 notice include SimplyGo, so I followed the T&Cs. The card FAQ still quotes the old UNI$2,000 combined cap. MCC 8012 appears in UOB's food list as printed. The review lists 5964-5970, but the T&Cs have excluded 5965 since Oct 2024."
+ },
+ {
+  "id": "uob-vs",
+  "name": "UOB Visa Signature",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "UNI$",
+  "earn_block": "S$5 per transaction, rounded down, for base points; bonus points are worked out on the summed eligible spend each statement period (per review)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "4 mpd on FCY spend after S$1,000 FCY in the statement month",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [
+     "bills"
+    ],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": {
+     "spend": 1200,
+     "period": "statement_month",
+     "bucket": "uob-vs-fcy"
+    },
+    "min_spend": {
+     "amount": 1000,
+     "period": "statement_month",
+     "counts": "eligible FCY spend on the card, in-person or online through an overseas payment gateway"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Below S$1,000 of FCY spend in the statement period, all FCY spend earns 0.4 mpd. Capped at UNI$2,400 (10X) per statement period = S$1,200; tracked by posting date, with bonus credited the next statement period.",
+    "excludes": "Overseas spend billed in SGD (DCC), and FCY online spend through a Singapore payment gateway (both earn 0.4 mpd)."
+   },
+   {
+    "label": "4 mpd on SGD petrol after S$1,000 SGD petrol + contactless spend",
+    "categories": [
+     "petrol"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 1200,
+     "period": "statement_month",
+     "bucket": "uob-vs-local"
+    },
+    "min_spend": {
+     "amount": 1000,
+     "period": "statement_month",
+     "counts": "combined SGD petrol and contactless spend, including SimplyGo"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Petrol stations under MCC 5541 or 5542; shares the S$1,000 minimum and the S$1,200 cap (UNI$2,400 per statement period) with SGD contactless spend. The T&Cs don't mention EV charging.",
+    "excludes": "Shell and SPC (no UNI$ at all under the T&Cs); FCY petrol counts toward the FCY rule instead."
+   },
+   {
+    "label": "4 mpd on SGD contactless taps (card or phone) after S$1,000 SGD petrol + contactless spend",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [
+     "bills"
+    ],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "sgd",
+    "channel": "contactless",
+    "cap": {
+     "spend": 1200,
+     "period": "statement_month",
+     "bucket": "uob-vs-local"
+    },
+    "min_spend": {
+     "amount": 1000,
+     "period": "statement_month",
+     "counts": "combined SGD petrol and contactless spend, including SimplyGo"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Visa payWave tap with the physical card, or Apple Pay, Google Pay or Samsung Pay at the reader; SimplyGo bus/MRT counts from 1 Jul 2025. Below the S$1,000 minimum, all of it earns 0.4 mpd; shares the S$1,200 cap with petrol.",
+    "excludes": "Online and in-app payments, Samsung Pay MST, and FCY contactless spend (which counts toward the FCY rule)."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Utilities, insurance, education, hospitals, government services, tax and fines, parking, charities and religious or political groups, rent to property agents, bill payments, wallet top-ups (GrabPay, YouTrip, EZ-Link), AXS, iPayMy, Amaze, NETS, and Shell and SPC stations.",
+  "after_cap": "0.4 mpd once a category's S$1,200 cap fills; the other category's cap is unaffected.",
+  "points": {
+   "pooling": true,
+   "expiry": "2 years from the end of the quarter earned (24-27 months)",
+   "conversion_fee": "S$27 per transfer",
+   "min_conversion": "5,000 UNI$ (10,000 miles); transfers in 10,000-mile blocks",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.uob.com.sg/web-resources/personal/pdf/personal/cards/credit-cards/travel-cards/uob-visa-signature-card/terms-and-conditions-governing-uob-visa-signature-card.pdf",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card T&Cs (undated PDF, checked 6 Dec 2026): FCY/petrol/contactless definitions, separate S$1,000 minimums, UNI$2,400 cap per category, exclusions"
+   },
+   {
+    "url": "https://www.uob.com.sg/personal/cards/rewards/visa-signature-card.page",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: two categories, S$1,000 minimum and UNI$2,400 cap each per statement period, SimplyGo counts as contactless"
+   },
+   {
+    "url": "https://www.uob.com.sg/assets/web-resources/personal/pdf/cards/rewards/visa-signature-card/existing-cardmembers-faq-202612.pdf",
+    "type": "bank",
+    "date": "2025-07-07",
+    "what": "Existing-cardmember FAQ: separate caps from Sep 2025 statements"
+   },
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/personal/cards/rewardsplus_tnc.pdf",
+    "type": "bank",
+    "date": "2026-06-14",
+    "what": "UOB Rewards T&Cs (published 14 Jun 2026): expiry, S$27 fee, UNI$1 = 2 miles, 10,000-mile blocks"
+   },
+   {
+    "url": "https://www.uob.com.sg/personal/cards/news-and-announcements.page",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "UOB card notices: nothing affecting this card since Oct 2025"
+   },
+   {
+    "url": "https://milelion.com/2026/08/10/review-uob-visa-signature-card/",
+    "type": "review",
+    "date": "2026-08-17",
+    "what": "MileLion review (modified 17 Aug 2026): how the categories mix, posting-date tracking, bonus rounding on summed spend"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "The review's overview says 4 transfer partners (as does cards_curated.json), but its own table lists 3 (KrisFlyer, Asia Miles, AirAsia). The card T&Cs name petrol MCCs 5541 and 5542, while the UOB Rewards T&Cs say 5541 only. Shell is excluded on paper, but the review says Shell has earned UNI$ in practice. The card T&Cs still carry the old combined UNI$4,000 cap text next to the separate UNI$2,400 caps; UOB says the separate caps apply to everyone from Sep 2025 statements."
+ },
+ {
+  "id": "hsbc-rev",
+  "name": "HSBC Revolution",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "HSBC Reward points",
+  "earn_block": "S$1 (bonus on the month's total eligible spend, rounded down to S$1)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "4 mpd on dining, shopping, taxis/ride-hailing and travel, paid online or contactless",
+    "categories": [
+     "dining",
+     "shopping",
+     "ride_hailing",
+     "travel",
+     "health_beauty"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "online_or_contactless",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "hsbc-rev-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "MCC whitelist. Capped at 9,000 bonus points per calendar month = S$1,000, by posting date. Contactless = card tap (payWave) or Apple/Google/Samsung Pay. health_beauty = pharmacies (MCC 5912) only. Also gyms/clubs (7997). mpd assumes 25k:10k partners; KrisFlyer (30k:10k) gives 3.33 mpd.",
+    "excludes": "Chip/swipe payments; fast food (5814), so food delivery is hit-and-miss; travel agencies and OTAs (4722); MCC 7512 car rental; SimplyGo (4111); petrol; supermarkets; cosmetics shops, salons, spas."
+   },
+   {
+    "label": "8 mpd on the same categories with S$50k in an HSBC Everyday Global Account",
+    "categories": [
+     "dining",
+     "shopping",
+     "ride_hailing",
+     "travel",
+     "health_beauty"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 8.0,
+    "currency": "any",
+    "channel": "online_or_contactless",
+    "cap": {
+     "spend": 1200,
+     "period": "calendar_month",
+     "bucket": "hsbc-rev-bonus-ega"
+    },
+    "min_spend": null,
+    "requires": "S$50,000 average daily balance in a sole HSBC Everyday Global Account that month",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Replaces the 4 mpd rule (not on top of it) in any month the Deposits ADB in a sole SGD Everyday Global Account is at least S$50,000; joint accounts don't count. Capped at 22,800 bonus points per calendar month = S$1,200. KrisFlyer ratio gives 6.67 mpd.",
+    "excludes": "Same as the 4 mpd rule: chip/swipe, fast food (5814), travel agencies/OTAs (4722), SimplyGo, petrol, supermarkets."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Insurance, education, utilities, hospitals, government and tax, charity, e-wallet/prepaid top-ups, money transfers (incl. CardUp, ipaymy), brokerages, gambling, AXS, parking, property management, professional services (e.g. Google/Facebook Ads, AWS), instalment plans.",
+  "after_cap": "0.4 mpd (1 point per S$1, uncapped).",
+  "points": {
+   "pooling": true,
+   "expiry": "37 months (from the month after earning)",
+   "conversion_fee": "None",
+   "min_conversion": "25,000 points (10,000 miles) first block; then from 2 miles",
+   "transfer_partners": 20
+  },
+  "sources": [
+   {
+    "url": "https://www.hsbc.com.sg/content/dam/hsbc/sg/documents/credit-cards/revolution/offers/revolution-credit-card-reward-points-terms-and-conditions.pdf",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Reward points T&Cs (effective 1 Apr 2026): MCC whitelist, 9X/19X bonus, caps, EGA condition, exclusions"
+   },
+   {
+    "url": "https://www.hsbc.com.sg/credit-cards/products/revolution/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: earn table, caps, contactless/online definition, no min spend"
+   },
+   {
+    "url": "https://milelion.com/2026/04/08/review-hsbc-revolution-card/",
+    "type": "review",
+    "date": "2026-07-28",
+    "what": "Review: earn rates, MCC caveats, points expiry, partners, conversion"
+   },
+   {
+    "url": "https://milelion.com/2026/03/16/wow-hsbc-revolution-enhances-earn-rate-to-8-mpd-permanently-restores-travel-and-contactless-bonuses/",
+    "type": "news",
+    "date": "2026-03-16",
+    "what": "1 Apr 2026 change to 4/8 mpd structure"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "None to earn rules. T&Cs still dated effective 1 Apr 2026 (checked 6 Dec 2026); no MileLion news since 28 Jul 2026 on earn changes (only welcome offers).",
+  "open_questions": "T&C exclusion MCC list also names hospitals (8062), parking (7523), 7299 and 7399, which the review's exclusion summary doesn't mention. Food delivery codes as 5812 or 5814 unpredictably, so it's left out of the bonus categories. Points expiry, partners and min conversion are from the review only (HSBC Rewards T&Cs not checked)."
+ },
+ {
+  "id": "maybank-xl",
+  "name": "Maybank XL Rewards Card",
+  "status": "open",
+  "eligibility": "Applicants aged 21 to 39 only.",
+  "points_currency": "TREATS Points",
+  "earn_block": "S$5 (rounded down; see open_questions)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "4 mpd on dining, shopping, travel and entertainment",
+    "categories": [
+     "dining",
+     "food_delivery",
+     "shopping",
+     "travel",
+     "entertainment"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "maybank-xl-bonus"
+    },
+    "min_spend": {
+     "amount": 500,
+     "period": "calendar_month",
+     "counts": "All eligible spend, bonus and non-bonus (per Mainly Miles; MileLion doesn't say)"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "MCC whitelist. Cap shared with FCY spend; 10,000 bonus points a month = S$1,000. Month = spend posted by the 10th of the next month. Dining 5811/5812/5814/5462; shopping 13 MCCs incl. 5311 and 5262; travel = airlines, 4722 agencies/OTAs, hotels on 7011; entertainment = bars, cinemas, streaming, pay TV, games. Cards approved 1 Jul-30 Sep 2026: cap S$1,500 for 4 months (ends by 31 Dec 2026). Applicants must be 21-39.",
+    "excludes": "Hotel chain MCCs 3501-3999; car rental; cruises; electronics; pharmacies; supermarkets (5411); 5441, 5499; men's and kids' clothing (5611, 5641) not listed."
+   },
+   {
+    "label": "4 mpd on all foreign currency spend",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "maybank-xl-bonus"
+    },
+    "min_spend": {
+     "amount": 500,
+     "period": "calendar_month",
+     "counts": "All eligible spend, bonus and non-bonus (per Mainly Miles; MileLion doesn't say)"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Any FCY transaction that earns points, online or in person, including education and hospitals. Shares the S$1,000 cap with the local bonus categories. With Amaze, FCY becomes SGD, so only the bonus categories earn 4 mpd.",
+    "excludes": "Usual no-earn list (utilities, insurance, government, wallet top-ups etc.)."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Utilities (from 1 Dec 2025), insurance, government services, charity, brokerage/securities, gambling, prepaid and wallet top-ups (GrabPay, YouTrip, EZ-Link), NETS, AXS. Education and hospitals still earn.",
+  "after_cap": "0.4 mpd. All spend earns 0.4 mpd in a month where the S$500 minimum isn't met.",
+  "points": {
+   "pooling": true,
+   "expiry": "1 year from end of the quarter earned (12-15 months); no expiry with Rewards Infinite",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "25,000 points (10,000 KrisFlyer miles); 12,500 points for 5,000 Asia Miles",
+   "transfer_partners": 4
+  },
+  "sources": [
+   {
+    "url": "https://milelion.com/2026/07/05/review-maybank-xl-rewards-card/",
+    "type": "review",
+    "date": "2026-08-23",
+    "what": "Review: earn rates, MCCs, cap, min spend, points, exclusions"
+   },
+   {
+    "url": "https://mainlymiles.com/2026/07/25/maybank-xl-rewards-card-review-2026/",
+    "type": "review",
+    "date": "2026-10-02",
+    "what": "Min spend counts bonus and non-bonus spend; FCY shares the S$1,000 cap"
+   },
+   {
+    "url": "https://milelion.com/2025/10/25/maybank-adding-new-rewards-exclusions-including-utilities/",
+    "type": "news",
+    "date": "2025-10-25",
+    "what": "Utilities excluded from 1 Dec 2025"
+   },
+   {
+    "url": "https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-xl-rewards-card.page",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Not read: returned HTTP 403 to automated fetching"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": "None found. Maybank's card page blocked automated fetching (HTTP 403), so T&Cs weren't checked; MileLion's Maybank posts since 23 Aug 2026 have no XL earn changes.",
+  "open_questions": "Rounding: MileLion says the month's total is rounded down to S$5; Mainly Miles says each transaction is. What counts toward the S$500 minimum comes from Mainly Miles only. Maybank T&Cs (clause 2.2 exclusions, MCC lists) not checked."
+ },
+ {
+  "id": "uob-ladys",
+  "name": "UOB Lady's / Solitaire",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "UNI$",
+  "earn_block": "S$5 (base per transaction; bonus on the month's category total, rounded down to S$5)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "Lady's: 4 mpd on Beauty & Wellness (if it's your chosen category)",
+    "categories": [
+     "health_beauty"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Lady's",
+    "choice": "Beauty & Wellness",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Card only; applies only to the 1 category you chose this quarter. Capped at 1,800 bonus UNI$ per calendar month = S$1,000, by posting date. MCCs 5912, 5977, 7230, 7231, 7297, 7298: pharmacies, cosmetics, salons, spas, massage.",
+    "excludes": "Gyms (7997); beauty counters coded as department stores (5311 is Fashion)."
+   },
+   {
+    "label": "Lady's: 4 mpd on Dining (if it's your chosen category)",
+    "categories": [
+     "dining",
+     "food_delivery"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Lady's",
+    "choice": "Dining",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Card only; applies only to the 1 category you chose this quarter. Capped at 1,800 bonus UNI$ per calendar month = S$1,000, by posting date. MCCs 5811, 5812, 5814, 5499: restaurants, fast food, food delivery, misc. food stores.",
+    "excludes": "Bars (5813, under Entertainment); bakeries (5462)."
+   },
+   {
+    "label": "Lady's: 4 mpd on Entertainment (if it's your chosen category)",
+    "categories": [
+     "entertainment"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Lady's",
+    "choice": "Entertainment",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Card only; applies only to the 1 category you chose this quarter. Capped at 1,800 bonus UNI$ per calendar month = S$1,000, by posting date. MCCs 5813, 7832, 7922: bars and nightclubs, cinemas, theatre producers and ticketing agents.",
+    "excludes": "Streaming, attractions and other entertainment MCCs."
+   },
+   {
+    "label": "Lady's: 4 mpd on Family (if it's your chosen category)",
+    "categories": [
+     "groceries"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Lady's",
+    "choice": "Family",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Card only; applies only to the 1 category you chose this quarter. Capped at 1,800 bonus UNI$ per calendar month = S$1,000, by posting date. MCCs 5411 (supermarkets) and 5641 (children's wear).",
+    "excludes": "Other shopping; misc. food stores (5499 is Dining)."
+   },
+   {
+    "label": "Lady's: 4 mpd on Fashion (if it's your chosen category)",
+    "categories": [
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Lady's",
+    "choice": "Fashion",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Card only; applies only to the 1 category you chose this quarter. Capped at 1,800 bonus UNI$ per calendar month = S$1,000, by posting date. MCCs 5311, 5611, 5621, 5631, 5651, 5655, 5661, 5691, 5699, 5948: department stores (incl. HeyMax vouchers), apparel, shoes, luggage.",
+    "excludes": "Electronics, marketplaces (5262), general merchandise and other retail."
+   },
+   {
+    "label": "Lady's: 4 mpd on Transport (if it's your chosen category)",
+    "categories": [
+     "transport",
+     "ride_hailing",
+     "petrol"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Lady's",
+    "choice": "Transport",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Card only; applies only to the 1 category you chose this quarter. Capped at 1,800 bonus UNI$ per calendar month = S$1,000, by posting date. MCCs 4111, 4121, 4789, 5541, 5542: SimplyGo bus/MRT, taxis and ride-hailing, petrol.",
+    "excludes": "Shell and SPC stations earn no UNI$ at all (UOB Rewards T&Cs); parking (7523); EV charging not stated."
+   },
+   {
+    "label": "Lady's: 4 mpd on Travel (if it's your chosen category)",
+    "categories": [
+     "travel"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Lady's",
+    "choice": "Travel",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Card only; applies only to the 1 category you chose this quarter. Capped at 1,800 bonus UNI$ per calendar month = S$1,000, by posting date. UOB: major airlines and hotels (incl. online). Review-confirmed MCCs: 3000-3299, 4511, 4582, 4411 cruise, 4722 agencies/OTAs, 5309 duty-free, 3500-3999, 7011.",
+    "excludes": "Car rental, buses, trains, taxis; some airline/hotel MCCs (e.g. 3308 China Southern, 3831 Waldorf Astoria)."
+   },
+   {
+    "label": "Solitaire: 4 mpd on Beauty & Wellness (if it's one of your 2 chosen categories)",
+    "categories": [
+     "health_beauty"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 750,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-solitaire-beauty"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Solitaire",
+    "choice": "Beauty & Wellness",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Solitaire only; applies only if chosen. Capped at 1,350 bonus UNI$ per category per calendar month = S$750 (S$1,500 total for 2 categories; still S$750 if you pick one). MCCs 5912, 5977, 7230, 7231, 7297, 7298: pharmacies, cosmetics, salons, spas, massage.",
+    "excludes": "Gyms (7997); beauty counters coded as department stores (5311 is Fashion)."
+   },
+   {
+    "label": "Solitaire: 4 mpd on Dining (if it's one of your 2 chosen categories)",
+    "categories": [
+     "dining",
+     "food_delivery"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 750,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-solitaire-dining"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Solitaire",
+    "choice": "Dining",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Solitaire only; applies only if chosen. Capped at 1,350 bonus UNI$ per category per calendar month = S$750 (S$1,500 total for 2 categories; still S$750 if you pick one). MCCs 5811, 5812, 5814, 5499: restaurants, fast food, food delivery, misc. food stores.",
+    "excludes": "Bars (5813, under Entertainment); bakeries (5462)."
+   },
+   {
+    "label": "Solitaire: 4 mpd on Entertainment (if it's one of your 2 chosen categories)",
+    "categories": [
+     "entertainment"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 750,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-solitaire-entertainment"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Solitaire",
+    "choice": "Entertainment",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Solitaire only; applies only if chosen. Capped at 1,350 bonus UNI$ per category per calendar month = S$750 (S$1,500 total for 2 categories; still S$750 if you pick one). MCCs 5813, 7832, 7922: bars and nightclubs, cinemas, theatre producers and ticketing agents.",
+    "excludes": "Streaming, attractions and other entertainment MCCs."
+   },
+   {
+    "label": "Solitaire: 4 mpd on Family (if it's one of your 2 chosen categories)",
+    "categories": [
+     "groceries"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 750,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-solitaire-family"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Solitaire",
+    "choice": "Family",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Solitaire only; applies only if chosen. Capped at 1,350 bonus UNI$ per category per calendar month = S$750 (S$1,500 total for 2 categories; still S$750 if you pick one). MCCs 5411 (supermarkets) and 5641 (children's wear).",
+    "excludes": "Other shopping; misc. food stores (5499 is Dining)."
+   },
+   {
+    "label": "Solitaire: 4 mpd on Fashion (if it's one of your 2 chosen categories)",
+    "categories": [
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 750,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-solitaire-fashion"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Solitaire",
+    "choice": "Fashion",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Solitaire only; applies only if chosen. Capped at 1,350 bonus UNI$ per category per calendar month = S$750 (S$1,500 total for 2 categories; still S$750 if you pick one). MCCs 5311, 5611, 5621, 5631, 5651, 5655, 5661, 5691, 5699, 5948: department stores (incl. HeyMax vouchers), apparel, shoes, luggage.",
+    "excludes": "Electronics, marketplaces (5262), general merchandise and other retail."
+   },
+   {
+    "label": "Solitaire: 4 mpd on Transport (if it's one of your 2 chosen categories)",
+    "categories": [
+     "transport",
+     "ride_hailing",
+     "petrol"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 750,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-solitaire-transport"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Solitaire",
+    "choice": "Transport",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Solitaire only; applies only if chosen. Capped at 1,350 bonus UNI$ per category per calendar month = S$750 (S$1,500 total for 2 categories; still S$750 if you pick one). MCCs 4111, 4121, 4789, 5541, 5542: SimplyGo bus/MRT, taxis and ride-hailing, petrol.",
+    "excludes": "Shell and SPC stations earn no UNI$ at all (UOB Rewards T&Cs); parking (7523); EV charging not stated."
+   },
+   {
+    "label": "Solitaire: 4 mpd on Travel (if it's one of your 2 chosen categories)",
+    "categories": [
+     "travel"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 750,
+     "period": "calendar_month",
+     "bucket": "uob-ladys-solitaire-travel"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": "Solitaire",
+    "choice": "Travel",
+    "active": true,
+    "valid_until": null,
+    "conditions": "UOB Lady's Solitaire only; applies only if chosen. Capped at 1,350 bonus UNI$ per category per calendar month = S$750 (S$1,500 total for 2 categories; still S$750 if you pick one). UOB: major airlines and hotels (incl. online). Review-confirmed MCCs: 3000-3299, 4511, 4582, 4411 cruise, 4722 agencies/OTAs, 5309 duty-free, 3500-3999, 7011.",
+    "excludes": "Car rental, buses, trains, taxis; some airline/hotel MCCs (e.g. 3308 China Southern, 3831 Waldorf Astoria)."
+   }
+  ],
+  "choose": {
+   "n": 1,
+   "options": [
+    "health_beauty",
+    "dining",
+    "entertainment",
+    "groceries",
+    "shopping",
+    "transport",
+    "travel"
+   ],
+   "change": "every calendar quarter",
+   "note": "Lady's picks 1; Solitaire picks 2 (n=2). Choices take effect next quarter and carry over if unchanged. UOB names: Beauty & Wellness, Dining (+food_delivery), Entertainment, Family (groceries), Fashion (shopping), Transport (+ride_hailing, petrol), Travel. Solitaire Metal (invite-only): 2 picks, S$2,000 shared cap."
+  },
+  "no_earn": "Utilities, insurance, education, hospitals, government, charity, real estate rentals, parking, gambling, brokerage, wallet/prepaid top-ups, AXS, NETS, Amaze, ipaymy, Shell and SPC petrol stations.",
+  "after_cap": "0.4 mpd (UNI$1 per S$5).",
+  "points": {
+   "pooling": true,
+   "expiry": "2 years from end of the quarter earned (24-27 months)",
+   "conversion_fee": "S$27",
+   "min_conversion": "5,000 UNI$ (10,000 miles), in 10,000-mile blocks",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.uob.com.sg/ladys-tncs",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Lady's Card T&Cs (Aug 2025, v1.1): 9X bonus, caps and sub-caps, quarterly choice, Schedule 1 MCCs, exclusions"
+   },
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/personal/cards/rewardsplus_tnc.pdf",
+    "type": "bank",
+    "date": "2026-11-25",
+    "what": "UOB Rewards Programme T&Cs (published 14 Jun 2026;: Shell/SPC exclusion, UNI$ expiry, S$27 conversion fee"
+   },
+   {
+    "url": "https://milelion.com/2026/08/18/review-uob-ladys-card-ladys-solitaire/",
+    "type": "review",
+    "date": "2026-08-18",
+    "what": "Review: categories, travel MCC detail, caps, points"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "None found. Lady's T&Cs at uob.com.sg/ladys-tncs are still the Aug 2025 v1.1 (checked 6 Dec 2026); no MileLion UOB news since 18 Aug 2026 touches the Lady's earn rules. UOB's card product pages returned 404, so only the T&Cs were checked.",
+  "open_questions": "UOB doesn't publish Travel MCCs; the list is the review's. Shell/SPC exclusion is in the UOB Rewards T&Cs but not the review. Lady's Savings Account bonus (+2/4/6 mpd at MAB S$10k/50k/100k, same caps) not modelled. After a Solitaire-to-Lady's downgrade, some report the S$750 cap persisting."
+ },
+ {
+  "id": "ocbc-rewards",
+  "name": "OCBC Rewards",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "OCBC$",
+  "earn_block": "S$5 per transaction, rounded down",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "4 mpd on department stores, fashion, sporting goods and duty-free",
+    "categories": [
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1110,
+     "period": "calendar_month",
+     "bucket": "ocbc-rewards-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "MCC whitelist only: 5309, 5311, 5611, 5621, 5631, 5641, 5651, 5655, 5661, 5691, 5699, 5941, 5948. Capped at 10,000 bonus OCBC$ per calendar month = S$1,110, by posting date. 5311 includes HeyMax vouchers. Online or in-store, SGD or FCY.",
+    "excludes": "Electronics, marketplaces by MCC (5262), general merchandise, books, toys and other retail MCCs; supermarkets (5411)."
+   },
+   {
+    "label": "4 mpd at named online retailers and pharmacies",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Alibaba",
+     "AliExpress",
+     "Amazon",
+     "Ezbuy",
+     "Guardian",
+     "Lazada",
+     "Mustafa Centre",
+     "NTUC Unity",
+     "Shopee",
+     "Taobao",
+     "TikTok Shop",
+     "Watsons"
+    ],
+    "mpd": 4.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1110,
+     "period": "calendar_month",
+     "bucket": "ocbc-rewards-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Any purchase at these merchants, whatever the MCC. Shares the S$1,110 monthly cap. Tracked by merchant name, so paying through Amaze loses the bonus.",
+    "excludes": "ShopeePay (MCC 5262) earns no OCBC$; supermarket purchases (5411) earn no bonus."
+   },
+   {
+    "label": "6 mpd at Watsons, Shopee, Lazada, TikTok Shop and Taobao (promo)",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Watsons",
+     "Shopee",
+     "Lazada",
+     "TikTok Shop",
+     "Taobao"
+    ],
+    "mpd": 6.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 1000,
+     "period": "calendar_month",
+     "bucket": "ocbc-rewards-15x"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2027-03-31",
+    "conditions": "Extra 5 OCBC$ per S$1, capped at 5,000 OCBC$ per calendar month = S$1,000. This spend also uses the 4 mpd S$1,110 cap, so after S$1,000 at 6 mpd only ~S$110 of 4 mpd room is left. No registration; online or in-store, SGD or FCY. Runs 1 Jul 2026 to 31 Mar 2027.",
+    "excludes": "ShopeePay (MCC 5262 and 6540); grocery purchases on Shopee/Lazada (5411); payments via Amaze."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Insurance, education, utilities, hospitals (incl. private), government and tax, charity, real estate, parking, tolls, gambling, brokerage, wallet/prepaid top-ups (EZ-Link, TransitLink, ShopeePay), AXS, SAM, instalment plans.",
+  "after_cap": "0.4 mpd (5 OCBC$ per S$5).",
+  "points": {
+   "pooling": true,
+   "expiry": "24 months (to last day of the 24th calendar month)",
+   "conversion_fee": "S$25; waived for all partners except KrisFlyer until further notice",
+   "min_conversion": "25,000 OCBC$ (10,000 KrisFlyer miles); 10,000 OCBC$ for other partners",
+   "transfer_partners": 9
+  },
+  "sources": [
+   {
+    "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/tnc-ocbc-rewards-card-and-titanium-rewards-creditcard-programme-wef-1nov23.pdf",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card T&Cs (updated 5 Oct 2026): 45 bonus OCBC$ per S$5, 10,000 cap, MCC and merchant whitelist, expiry"
+   },
+   {
+    "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/campaign/tncs-governing-ocbc-rewards-card-15x-ocbcdollar-campaign.pdf",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "15X campaign T&Cs (updated 1 Jul 2026): 6 mpd merchants, 5,000 OCBC$ monthly cap, ends 31 Mar 2027"
+   },
+   {
+    "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Rewards exclusion list (updated 4 Nov 2026)"
+   },
+   {
+    "url": "https://www.ocbc.com/personal-banking/cards/rewards-card",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: earn rate, whitelist, 15X campaign to 31 Mar 2027"
+   },
+   {
+    "url": "https://milelion.com/2026/05/29/review-ocbc-titanium-rewards-card/",
+    "type": "review",
+    "date": "2026-09-04",
+    "what": "Review: whitelist, caps, rounding, partners, conversion"
+   },
+   {
+    "url": "https://milelion.com/2026/10/25/psa-ocbc-offering-free-points-conversions-for-most-airlines-and-hotel-partners/",
+    "type": "news",
+    "date": "2026-10-25",
+    "what": "S$25 conversion fee waived except KrisFlyer"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "Earn rules unchanged: card T&Cs re-dated 5 Oct 2026 but rate, S$1,110 cap and whitelists match the review; 15X T&Cs confirm the 31 Mar 2027 end. New exclusion list (4 Nov 2026) bars utilities, tolls and all hospitals incl. private (review said non-profit/government hospitals). Conversion fee waived except KrisFlyer (MileLion, 25 Oct 2026).",
+  "open_questions": "Card T&C 1(b) lets OCBC count other campaigns' OCBC$ toward the 10,000 cap, but the 15X T&Cs and card page say the 5,000 is on top (15,000 a month max). OCBC's card page also gives conflicting annual caps (120,000 vs 180,000 bonus OCBC$). Not clear whether the utilities exclusion is new or just newly listed. Conversion-fee waiver has no end date."
+ },
+ {
+  "id": "dbs-yuu",
+  "name": "DBS yuu",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "yuu Points",
+  "earn_block": "S$1, fractional points awarded (no rounding)",
+  "base": {
+   "local_mpd": 0.14,
+   "fcy_mpd": 0.14
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "10 mpd at yuu merchants and SimplyGo with S$800 min spend and 4 merchants",
+    "categories": [
+     "groceries",
+     "food_delivery",
+     "transport"
+    ],
+    "excludes_categories": [],
+    "merchants": [
+     "Cold Storage",
+     "CS Fresh",
+     "Jasons Deli",
+     "Giant",
+     "Guardian",
+     "7-Eleven",
+     "foodpanda (delivery, pandamart, panda shops)",
+     "Gojek",
+     "SimplyGo",
+     "Charge+ (Visa only)",
+     "CHAGEE (app orders)",
+     "Singtel Shop and Exclusive Retailers"
+    ],
+    "mpd": 10.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 822.86,
+     "period": "calendar_month",
+     "bucket": "dbs-yuu-bonus"
+    },
+    "min_spend": {
+     "amount": 800,
+     "period": "calendar_month",
+     "counts": "Any eligible spend on the card (yuu or not, supplementary included), plus transactions at 4 different participating merchants (no minimum per merchant)."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Merchant-limited: only the named merchants earn, not the whole category (e.g. FairPrice, Sheng Siong, GrabFood don't). 36 yuu Points per S$1; bonus capped at 28,800 points per card per calendar month = S$822.86 (S$811.27 if all SimplyGo). AMEX and Visa each have their own cap.",
+    "excludes": "Cold Storage On The Go (Esso), Charge+ on AMEX, foodpanda fees/tips/dine-in, Singtel bill payments, top-ups."
+   },
+   {
+    "label": "2.78 mpd at yuu merchants and SimplyGo, no min spend",
+    "categories": [
+     "groceries",
+     "food_delivery",
+     "transport"
+    ],
+    "excludes_categories": [],
+    "merchants": [
+     "Cold Storage",
+     "CS Fresh",
+     "Jasons Deli",
+     "Giant",
+     "Guardian",
+     "7-Eleven",
+     "foodpanda (delivery, pandamart, panda shops)",
+     "Gojek",
+     "SimplyGo",
+     "Charge+ (Visa only)",
+     "CHAGEE (app orders)",
+     "Singtel Shop and Exclusive Retailers"
+    ],
+    "mpd": 2.78,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 3200,
+     "period": "calendar_month",
+     "bucket": "dbs-yuu-bonus-lower"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Applies instead of the 10 mpd rule in a month its conditions aren't met (the two never stack). 10 yuu Points per S$1 (base + 9 or 9.5 bonus); same 28,800-point monthly bonus cap = S$3,200 at yuu merchants (S$3,031.58 SimplyGo). Merchant-limited as above.",
+    "excludes": "Same as the 10 mpd rule."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Utilities, insurance, education, hospitals, charity, government and tax, rentals, parking, tolls, cleaning, betting, money transfers, AXS, Amaze, EZ-Link, YouTrip and other top-ups.",
+  "after_cap": "Yuu merchants earn 0.28 mpd (base 1 point per S$1); SimplyGo and all other spend earn 0.14 mpd.",
+  "points": {
+   "pooling": true,
+   "expiry": "2 years from award",
+   "conversion_fee": "Free",
+   "min_conversion": "200 yuu Points (56 KrisFlyer miles); Max Miles in 1,800/3,600/36,000-point vouchers",
+   "transfer_partners": 2
+  },
+  "sources": [
+   {
+    "url": "https://www.dbs.com.sg/iwov-resources/media/pdf/cards/promotions/dbs-yuu-cards/dbs-yuu-card-promotion-tncs.pdf",
+    "type": "bank",
+    "date": "2026-10-30",
+    "what": "yuu Card Programme T&Cs: points per S$1, 28,800-point cap, S$800 + 4 merchants, merchant list, exclusions"
+   },
+   {
+    "url": "https://www.dbs.com.sg/personal/cards/credit-cards/dbs-yuu-cards",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 5%/2.8 mpd base with no min spend, extra 13%/7.2 mpd with min spend"
+   },
+   {
+    "url": "https://milelion.com/2026/06/27/review-dbs-yuu-card/",
+    "type": "review",
+    "date": "2026-09-19",
+    "what": "Full review: earn structure, per-card cap, points and conversions"
+   },
+   {
+    "url": "https://milelion.com/tag/dbs/",
+    "type": "news",
+    "date": "2026-12-06",
+    "what": "No yuu Card changes posted since the review"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "None to rates, cap or min spend. T&Cs reissued 30 Oct 2026 with the same structure; they also say Cold Storage On The Go (Esso) earns no bonus.",
+  "open_questions": "Per-card cap (AMEX and Visa separately) is from the review; T&Cs only say the cap is per calendar month and that supplementary spend counts towards the principal's. Points expiry (2 years) and conversion terms are from the review, not checked on yuu T&Cs."
+ },
+ {
+  "id": "maybank-world",
+  "name": "Maybank World Mastercard",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "TREATS Points",
+  "earn_block": "S$5 per transaction, rounded down (FCY bonus is computed on the monthly total)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2.8 mpd on all FCY spend with S$800 monthly spend",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.8,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 800,
+     "period": "calendar_month",
+     "counts": "All SGD and FCY spend that earns TREATS Points, principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Rate applies to all FCY spend that month from the first dollar, uncapped. Bonus is credited on the 8th of the next month. Posting-date based, but spend posted by the 7th of next month counts.",
+    "excludes": "SGD spend, including overseas purchases charged in SGD."
+   },
+   {
+    "label": "3.2 mpd on all FCY spend with S$4,000 monthly spend",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 3.2,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 4000,
+     "period": "calendar_month",
+     "counts": "All SGD and FCY spend that earns TREATS Points, principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Replaces the 2.8 mpd tier once S$4,000 is reached; applies to all FCY spend that month, uncapped.",
+    "excludes": "SGD spend."
+   },
+   {
+    "label": "4 mpd on petrol in SGD, in person",
+    "categories": [
+     "petrol"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "sgd",
+    "channel": "in_person",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Petrol stations under MCC 5541 only, at the pump or counter; uncapped, no min spend. EV charging is not mentioned in the review.",
+    "excludes": "App payments (Kris+, CaltexGo); FCY petrol (earns the FCY tier rate instead)."
+   },
+   {
+    "label": "4 mpd at specialty retail and dining merchants, in person",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Imperial Treasure",
+     "Les Amis Group",
+     "Valiram Group stores (Bath & Body Works, Michael Kors, MLB, Rituals, Steve Madden, Victoria's Secret)",
+     "Leonian",
+     "The Par Club SG",
+     "Aparo Golf",
+     "Partee Golf"
+    ],
+    "mpd": 4.0,
+    "currency": "sgd",
+    "channel": "in_person",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Offline transactions at the named Singapore outlets only (listed brands and locations in the review); uncapped, no min spend.",
+    "excludes": "Online transactions; other restaurants and shops."
+   },
+   {
+    "label": "4 mpd at Luxury Galleria, Resorts World Sentosa",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Luxury Galleria at Resorts World Sentosa"
+    ],
+    "mpd": 4.0,
+    "currency": "sgd",
+    "channel": "in_person",
+    "cap": {
+     "spend": 5000,
+     "period": "calendar_month",
+     "bucket": "maybank-world-luxury-galleria"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Capped at 50,000 TREATS Points (20,000 miles) per calendar month = S$5,000 at 10 points per S$1.",
+    "excludes": "Online transactions."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Betting, brokerage, charity, government services, insurance premiums, prepaid top-ups (GrabPay, YouTrip), utilities. Education and hospitals do earn.",
+  "after_cap": "Luxury Galleria spend above the cap earns the 0.4 mpd base. No other caps.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry (Rewards Infinite)",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "25,000 points = 10,000 KrisFlyer miles; 12,500 points = 5,000 Asia Miles or Enrich",
+   "transfer_partners": 4
+  },
+  "sources": [
+   {
+    "url": "https://milelion.com/2026/09/27/review-maybank-world-mastercard/",
+    "type": "review",
+    "date": "2026-10-06",
+    "what": "Full review: FCY tiers, petrol, specialty merchants, Luxury Galleria cap, exclusions"
+   },
+   {
+    "url": "https://mainlymiles.com/2026/11/22/maybank-world-mastercard-review-2026/",
+    "type": "review",
+    "date": "2026-11-22",
+    "what": "Cross-check of tiers and caps; lists changes to date"
+   },
+   {
+    "url": "https://milelion.com/tag/maybank/",
+    "type": "news",
+    "date": "2026-12-06",
+    "what": "No World Mastercard earn changes posted since the review"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": "None found. maybank2u.com.sg blocked automated fetching (HTTP 403), so this rests on the review and news checks.",
+  "open_questions": "Luxury Galleria: MileLion says per calendar month; Mainly Miles says Maybank doesn't state the period. S$5,000 assumes the cap counts total points. Mainly Miles (22 Nov 2026) also lists Prime Padel as a 4 mpd merchant; not in MileLion's list, not added. EV charging treatment unknown."
+ },
+ {
+  "id": "maybank-horizon",
+  "name": "Maybank Horizon",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "TREATS Points",
+  "earn_block": "S$5 per transaction, rounded down (FCY and air-ticket bonus is computed on the monthly total)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 1.2
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "1.2 mpd on local retail categories in SGD, no min spend",
+    "categories": [
+     "dining",
+     "food_delivery",
+     "groceries",
+     "petrol",
+     "shopping",
+     "travel"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 1.2,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Maybank's Local Retail list: dining, food delivery, supermarkets, petrol, department and selected retail stores, air tickets, hotels, cruises, travel packages, car rental. 'Transport' is also on the list but its MCCs aren't published, so it isn't tagged.",
+    "excludes": "SGD air tickets move to 2.8 mpd once S$800 monthly spend is met."
+   },
+   {
+    "label": "2.8 mpd on all FCY spend with S$800 monthly spend",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.8,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 800,
+     "period": "calendar_month",
+     "counts": "All SGD and FCY spend earning TREATS Points, except SGD Selected Categories (education, insurance, medical, rentals, professional services); principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Uncapped, applies to all FCY spend that month including FCY education and medical bills. 1.2 mpd posts with the transaction, the rest on the 7th of next month.",
+    "excludes": "SGD spend."
+   },
+   {
+    "label": "2.8 mpd on air tickets in SGD with S$800 monthly spend",
+    "categories": [
+     "travel"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.8,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 10000,
+     "period": "calendar_month",
+     "bucket": "maybank-horizon-air-sgd"
+    },
+    "min_spend": {
+     "amount": 800,
+     "period": "calendar_month",
+     "counts": "All SGD and FCY spend earning TREATS Points, except SGD Selected Categories; principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Airline MCCs 3000-3350 and 4511 only; hotels, cruises, packages and car rental stay at 1.2 mpd. FCY air tickets fall under the uncapped FCY rule.",
+    "excludes": "Hotels, OTAs, cruises, travel packages, car rental."
+   },
+   {
+    "label": "3.2 mpd on 8 Asian currencies with S$800 monthly spend (promo)",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 3.2,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 800,
+     "period": "calendar_month",
+     "counts": "All SGD and FCY spend earning TREATS Points, except SGD Selected Categories; principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2027-01-31",
+    "conditions": "Promo 1 Nov 2026 to 31 Jan 2027, in person or online, uncapped. Only RMB, HKD, IDR, JPY, MYR, TWD, KRW and THB; other FCY stays at 2.8 mpd.",
+    "excludes": "Other currencies; air tickets (per Mainly Miles)."
+   },
+   {
+    "label": "Reduced 0.16 mpd on SGD education, insurance, medical, rentals, professional services",
+    "categories": [
+     "bills"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 0.16,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 3000,
+     "period": "calendar_month",
+     "bucket": "maybank-horizon-selected"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Below the 0.4 mpd base: included so these bills aren't overstated. MileLion's MCC list (extrapolated) also puts pharmacies (5912) under medical. Doesn't count towards the S$800 min spend.",
+    "excludes": "Utilities, government and charity (earn nothing); FCY versions earn the FCY rate."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Betting, brokerage, charity, government services, prepaid top-ups (GrabPay, YouTrip), utilities.",
+  "after_cap": "SGD air tickets above S$10,000 a month earn 1.2 mpd. What SGD Selected Categories earn above S$3,000 a month isn't stated.",
+  "points": {
+   "pooling": true,
+   "expiry": "12-15 months (none with Rewards Infinite: S$24,000 a year, or holding a World MC or Visa Infinite)",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "25,000 points = 10,000 KrisFlyer miles; 12,500 points = 5,000 Asia Miles or Enrich",
+   "transfer_partners": 4
+  },
+  "sources": [
+   {
+    "url": "https://milelion.com/2026/08/24/review-maybank-horizon-visa-signature-card/",
+    "type": "review",
+    "date": "2026-09-27",
+    "what": "Full review: rate table by spend, air-ticket cap, selected categories, min spend"
+   },
+   {
+    "url": "https://milelion.com/2026/10/31/maybank-horizon-visa-signature-offering-3-2-mpd-on-selected-fcy-spend-2/",
+    "type": "news",
+    "date": "2026-10-31",
+    "what": "3.2 mpd promo on 8 Asian currencies, 1 Nov 2026 to 31 Jan 2027"
+   },
+   {
+    "url": "https://mainlymiles.com/review/maybank-hvs",
+    "type": "review",
+    "date": "2026-11-10",
+    "what": "Cross-check of caps; promo excludes air tickets"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": "New promo: 3.2 mpd on RMB, HKD, IDR, JPY, MYR, TWD, KRW, THB from 1 Nov 2026 to 31 Jan 2027 (min S$800). Maybank cards also added Google Pay on 6 Oct 2026.",
+  "open_questions": "maybank2u.com.sg blocked automated fetching (HTTP 403), so nothing is bank-verified. Which MCCs count as 'Transport' at 1.2 mpd is unpublished (Mainly Miles says SimplyGo taps earn no TREATS Points). The 0.16 mpd row sits below base by design."
+ },
+ {
+  "id": "sc-smart",
+  "name": "StanChart Smart",
+  "status": "closed",
+  "eligibility": "Closed to new applicants since about 20 Oct 2026.",
+  "points_currency": "SC 360° Rewards Points",
+  "earn_block": "S$1, rounded to the nearest point per transaction",
+  "base": {
+   "local_mpd": 0.46,
+   "fcy_mpd": 0.46
+  },
+  "fcy_fee_pct": 3.5,
+  "rules": [
+   {
+    "label": "7.42 mpd at fast food, streaming and SimplyGo with S$800 spend",
+    "categories": [
+     "transport"
+    ],
+    "excludes_categories": [],
+    "merchants": [
+     "Burger King",
+     "Domino's Pizza",
+     "KFC",
+     "McDonald's",
+     "Pizza Hut",
+     "Starbucks",
+     "Subway",
+     "The Coffee Bean & Tea Leaf",
+     "Toast Box",
+     "Ya Kun Kaya Toast",
+     "Amazon Prime Video",
+     "Disney+",
+     "HBO GO",
+     "iQIYI",
+     "Netflix",
+     "Spotify",
+     "Viu",
+     "YouTube",
+     "SimplyGo (bus/MRT)"
+    ],
+    "mpd": 7.42,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 800,
+     "period": "statement_month",
+     "counts": "All eligible retail spend on the card in the statement month, principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "25.6 points per S$1, uncapped. Merchant-limited: only the named chains and services earn (not other fast food, cinemas or streaming); SimplyGo covers all bus/MRT taps.",
+    "excludes": "Merchants not named; FCY transactions (per review)."
+   },
+   {
+    "label": "9.28 mpd at fast food, streaming and SimplyGo with S$1,500 spend",
+    "categories": [
+     "transport"
+    ],
+    "excludes_categories": [],
+    "merchants": [
+     "Burger King",
+     "Domino's Pizza",
+     "KFC",
+     "McDonald's",
+     "Pizza Hut",
+     "Starbucks",
+     "Subway",
+     "The Coffee Bean & Tea Leaf",
+     "Toast Box",
+     "Ya Kun Kaya Toast",
+     "Amazon Prime Video",
+     "Disney+",
+     "HBO GO",
+     "iQIYI",
+     "Netflix",
+     "Spotify",
+     "Viu",
+     "YouTube",
+     "SimplyGo (bus/MRT)"
+    ],
+    "mpd": 9.28,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 1500,
+     "period": "statement_month",
+     "counts": "All eligible retail spend on the card in the statement month, principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "32 points per S$1, uncapped. Replaces the 7.42 mpd tier at S$1,500. Merchant-limited as above.",
+    "excludes": "Merchants not named; FCY transactions (per review)."
+   },
+   {
+    "label": "7.42 mpd on EV charging with S$800 spend",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "EV charging merchants under MCC 5552"
+    ],
+    "mpd": 7.42,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 800,
+     "period": "statement_month",
+     "counts": "All eligible retail spend on the card in the statement month, principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "EV charging only, by MCC 5552 (some providers such as Shell Recharge use other MCCs). Not petrol stations, so not tagged petrol. Bonus credited within 4 months.",
+    "excludes": "Petrol; EV chargers coded outside MCC 5552."
+   },
+   {
+    "label": "9.28 mpd on EV charging with S$1,500 spend",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "EV charging merchants under MCC 5552"
+    ],
+    "mpd": 9.28,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 1500,
+     "period": "statement_month",
+     "counts": "All eligible retail spend on the card in the statement month, principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "As the 7.42 mpd EV rule, at the S$1,500 tier.",
+    "excludes": "Petrol; EV chargers coded outside MCC 5552."
+   },
+   {
+    "label": "0.93 mpd on all other spend with S$1,500 spend",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 0.93,
+    "currency": "any",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 1500,
+     "period": "statement_month",
+     "counts": "All eligible retail spend on the card in the statement month, principal and supplementary pooled."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "3.2 points per S$1 on non-bonus spend at the top tier, uncapped.",
+    "excludes": "Excluded transactions (see no_earn)."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Charity, education, government services, GrabPay and YouTrip top-ups, hospitals, insurance premiums, utilities (SC retail transaction exclusions list).",
+  "after_cap": "No caps. Below S$800 a statement month, everything earns 0.46 mpd, bonus merchants included.",
+  "points": {
+   "pooling": false,
+   "expiry": "Up to 3 years (fixed 3-year windows from account opening)",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "34,500 points = 10,000 KrisFlyer or Asia Miles (pools only with other SC Tier 2 cards)",
+   "transfer_partners": 2
+  },
+  "sources": [
+   {
+    "url": "https://www.sc.com/content/dam/sc/sg/en/documents/Standard-Chartered-Smart-Credit-Card-Terms-and-Conditions_6Dec2024.pdf",
+    "type": "bank",
+    "date": "2025-11-13",
+    "what": "Smart Card T&Cs: tiers, points per S$1, no cap, statement month, EV charging to 31 Dec 2026"
+   },
+   {
+    "url": "https://www.sc.com/sg/credit-cards/smart-credit-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: no new applications; tier table"
+   },
+   {
+    "url": "https://milelion.com/2026/02/06/review-standard-chartered-smart-card/",
+    "type": "review",
+    "date": "2026-10-20",
+    "what": "Full review: merchants, SGD-only bonus, points and conversions"
+   },
+   {
+    "url": "https://milelion.com/2026/10/20/standard-chartered-smart-card-suspends-applications/",
+    "type": "news",
+    "date": "2026-10-20",
+    "what": "Applications suspended; existing cards unaffected for now"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "Applications suspended (SC page; MileLion 20 Oct 2026). Earn rates, tiers and no-cap unchanged.",
+  "open_questions": "T&Cs don't say the bonus is SGD-only; the review does. The SC page footnote still says EV ends 31 Dec 2025; the T&Cs say 31 Dec 2026 (used). Fate of existing cards unknown."
+ },
+ {
+  "id": "krisflyer-uob",
+  "name": "KrisFlyer UOB",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "KrisFlyer miles (credited directly)",
+  "earn_block": "S$5 per transaction, rounded down",
+  "base": {
+   "local_mpd": 1.2,
+   "fcy_mpd": 1.2
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "3 mpd on Singapore Airlines, Scoot, KrisShop, Kris+ and Pelago",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Singapore Airlines",
+     "Scoot",
+     "KrisShop",
+     "Kris+",
+     "Pelago"
+    ],
+    "mpd": 3.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Uncapped, no min spend, SGD or FCY, online or offline. Includes taxes on award tickets and Scoot add-ons.",
+    "excludes": "Other airlines."
+   },
+   {
+    "label": "2.4 mpd on dining and food delivery (needs S$1,000 SIA Group spend a year)",
+    "categories": [
+     "dining",
+     "food_delivery"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.4,
+    "currency": "any",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 1000,
+     "period": "membership_year",
+     "counts": "Only Singapore Airlines, Scoot and KrisShop spend on the card (supplementary included); Kris+ and Pelago don't count. Once met, 2.4 mpd applies to the whole membership year."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "MCC 5812-5814 plus foodpanda, Deliveroo and GrabFood. Uncapped. The extra 1.2 mpd is paid 2 months after the membership year ends and is lost if the card is cancelled first.",
+    "excludes": "Caterers (5811), bakeries (5462), misc food stores (5499); hotel restaurants coded as hotels."
+   },
+   {
+    "label": "2.4 mpd on online shopping (needs S$1,000 SIA Group spend a year)",
+    "categories": [
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.4,
+    "currency": "any",
+    "channel": "online",
+    "cap": null,
+    "min_spend": {
+     "amount": 1000,
+     "period": "membership_year",
+     "counts": "Only Singapore Airlines, Scoot and KrisShop spend on the card (supplementary included); Kris+ and Pelago don't count. Once met, 2.4 mpd applies to the whole membership year."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Online only, by MCC whitelist: marketplaces, department and discount stores, fashion, electronics, pharmacies (5912), books, gifts (5947), 5999, and 7278 for Shopee/Lazada/Qoo10. Uncapped; extra 1.2 mpd paid after the membership year.",
+    "excludes": "In-store purchases; software stores (5734), direct marketing (5964-5969), craft shops (5970), florists (5992)."
+   },
+   {
+    "label": "2.4 mpd on online travel sites (needs S$1,000 SIA Group spend a year)",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Agoda",
+     "Airbnb",
+     "Booking.com",
+     "Expedia",
+     "Hotels.com",
+     "Kaligo",
+     "Traveloka",
+     "Trip.com"
+    ],
+    "mpd": 2.4,
+    "currency": "any",
+    "channel": "online",
+    "cap": null,
+    "min_spend": {
+     "amount": 1000,
+     "period": "membership_year",
+     "counts": "Only Singapore Airlines, Scoot and KrisShop spend on the card (supplementary included); Kris+ and Pelago don't count. Once met, 2.4 mpd applies to the whole membership year."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Named merchants only, booked on their own websites or apps. Uncapped; extra 1.2 mpd paid after the membership year.",
+    "excludes": "Hotels and airlines booked direct (other than SIA Group)."
+   },
+   {
+    "label": "2.4 mpd on SimplyGo, taxis and ride-hailing (needs S$1,000 SIA Group spend a year)",
+    "categories": [
+     "transport",
+     "ride_hailing"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.4,
+    "currency": "any",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 1000,
+     "period": "membership_year",
+     "counts": "Only Singapore Airlines, Scoot and KrisShop spend on the card (supplementary included); Kris+ and Pelago don't count. Once met, 2.4 mpd applies to the whole membership year."
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Bus/MRT taps via SimplyGo and MCC 4121 (Grab, Gojek, taxis). Uncapped; extra 1.2 mpd paid after the membership year.",
+    "excludes": "EZ-Link top-ups and ticket machine payments (earn nothing)."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Utilities, insurance, education, hospitals and doctors, government and tax, charity, rentals, parking, gambling, brokerage, top-ups (EZ-Link, YouTrip, GrabPay), AXS, Amaze, NETS, SPC stations, UOB$ merchants.",
+  "after_cap": "No caps. Without the S$1,000 SIA Group spend, the 2.4 mpd categories earn 1.2 mpd.",
+  "points": {
+   "pooling": null,
+   "expiry": "3 years (KrisFlyer miles, credited monthly)",
+   "conversion_fee": "None",
+   "min_conversion": "N/A: miles go straight to KrisFlyer",
+   "transfer_partners": 1
+  },
+  "sources": [
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/kf_credit_card_full_tnc.pdf",
+    "type": "bank",
+    "date": "2026-07-01",
+    "what": "Card T&Cs v1.4: 3 mpd and 2.4 mpd rules, S$1,000 SIA Group condition, MCC and merchant lists, exclusions"
+   },
+   {
+    "url": "https://milelion.com/2026/04/12/review-krisflyer-uob-credit-card/",
+    "type": "review",
+    "date": "2026-08-23",
+    "what": "Full review: categories, crediting, rounding"
+   },
+   {
+    "url": "https://milelion.com/tag/uob/",
+    "type": "news",
+    "date": "2026-12-06",
+    "what": "No KrisFlyer UOB earn changes posted since the review"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "The UOB card page URL returned 404; rules checked against the T&Cs PDF only. T&Cs list MCC 4121 under both food delivery and transport (same 2.4 mpd either way)."
+ },
+ {
+  "id": "trust-freedom",
+  "name": "Trust Freedom",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "Trust Miles",
+  "earn_block": "S$5 per transaction, rounded down (6.5 Trust Miles per S$5)",
+  "base": {
+   "local_mpd": 1.3,
+   "fcy_mpd": 1.3
+  },
+  "fcy_fee_pct": 0,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Utilities, rentals, cleaning, insurance, education, charity, political and religious bodies, government and tax, gambling, money transfers, top-ups, AXS, SAM, and MCC 7299/7399/8999 (incl. CardUp). Hospitals do earn.",
+  "after_cap": "No cap or min spend: all eligible spend earns 1.3 mpd in Miles mode. Mode is picked in the app and can be switched each membership quarter.",
+  "points": {
+   "pooling": null,
+   "expiry": "End of the third year after the year earned (3-4 years)",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "1 Trust Mile (1:1 to KrisFlyer or HeyMax Max Miles)",
+   "transfer_partners": 2
+  },
+  "sources": [
+   {
+    "url": "https://trustbank.sg/credit-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.3 mpd local and foreign, no FX fee or markup"
+   },
+   {
+    "url": "https://trustbank.sg/legal/trust-freedom-credit-card-product-terms/",
+    "type": "bank",
+    "date": "2026-09-21",
+    "what": "Product terms v2: reward exclusions and MCC list"
+   },
+   {
+    "url": "https://milelion.com/2026/09/24/review-trust-freedom-card/",
+    "type": "review",
+    "date": "2026-10-18",
+    "what": "Full review: S$5 blocks, expiry, transfer partners and fee"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "The key facts sheet (v4, 17 Nov 2026) shows Miles mode as an image, so the S$5 round-down block, expiry and S$27.25 conversion fee come from the review only. No bonus or cap found on bank pages or in news."
+ },
+ {
+  "id": "boc-elite",
+  "name": "BOC Elite Miles",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "BOC Points",
+  "earn_block": "S$1 per transaction (BOC's exact rounding is unpublished; roughly round down to S$1, x7 local / x14 FCY)",
+  "base": {
+   "local_mpd": 1.4,
+   "fcy_mpd": 2.8
+  },
+  "fcy_fee_pct": 3.0,
+  "rules": [
+   {
+    "label": "Year-end promo, S$5,000 tier: 5.0 mpd average on local spend",
+    "categories": [
+     "dining",
+     "food_delivery",
+     "groceries",
+     "transport",
+     "ride_hailing",
+     "travel",
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 5.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 5000,
+     "period": "calendar_month",
+     "bucket": "boc-elite-yearend-2026-5k"
+    },
+    "min_spend": {
+     "amount": 5000,
+     "period": "calendar_month",
+     "counts": "qualifying campaign-MCC spend, SGD and FCY combined, incl. supplementary cards"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Year-End Card Spend Campaign, 15 Oct-31 Dec 2026: base plus 6,000 KrisFlyer miles per full S$1,000 of qualifying spend above S$2,000 in a calendar month (max 3 blocks). mpd is the average on that tier; use the highest tier reached. Listed MCCs only, SGD or FCY, online or offline, by posting date; claim by SMS reply by 30 Jan 2027; BOC can end it early.",
+    "excludes": "Electronics, misc. retail (e.g. MCC 5999) and other MCCs not on the campaign list; no bonus below S$3,000 a month."
+   },
+   {
+    "label": "Year-end promo, S$5,000 tier: 6.4 mpd average on FCY spend",
+    "categories": [
+     "dining",
+     "food_delivery",
+     "groceries",
+     "transport",
+     "ride_hailing",
+     "travel",
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 6.4,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": {
+     "spend": 5000,
+     "period": "calendar_month",
+     "bucket": "boc-elite-yearend-2026-5k"
+    },
+    "min_spend": {
+     "amount": 5000,
+     "period": "calendar_month",
+     "counts": "qualifying campaign-MCC spend, SGD and FCY combined, incl. supplementary cards"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Year-End Card Spend Campaign, 15 Oct-31 Dec 2026: base plus 6,000 KrisFlyer miles per full S$1,000 of qualifying spend above S$2,000 in a calendar month (max 3 blocks). mpd is the average on that tier; use the highest tier reached. Listed MCCs only, SGD or FCY, online or offline, by posting date; claim by SMS reply by 30 Jan 2027; BOC can end it early.",
+    "excludes": "Electronics, misc. retail (e.g. MCC 5999) and other MCCs not on the campaign list; no bonus below S$3,000 a month."
+   },
+   {
+    "label": "Year-end promo, S$4,000 tier: 4.4 mpd average on local spend",
+    "categories": [
+     "dining",
+     "food_delivery",
+     "groceries",
+     "transport",
+     "ride_hailing",
+     "travel",
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.4,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 4000,
+     "period": "calendar_month",
+     "bucket": "boc-elite-yearend-2026-4k"
+    },
+    "min_spend": {
+     "amount": 4000,
+     "period": "calendar_month",
+     "counts": "qualifying campaign-MCC spend, SGD and FCY combined, incl. supplementary cards"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Year-End Card Spend Campaign, 15 Oct-31 Dec 2026: base plus 6,000 KrisFlyer miles per full S$1,000 of qualifying spend above S$2,000 in a calendar month (max 3 blocks). mpd is the average on that tier; use the highest tier reached. Listed MCCs only, SGD or FCY, online or offline, by posting date; claim by SMS reply by 30 Jan 2027; BOC can end it early.",
+    "excludes": "Electronics, misc. retail (e.g. MCC 5999) and other MCCs not on the campaign list; no bonus below S$3,000 a month."
+   },
+   {
+    "label": "Year-end promo, S$4,000 tier: 5.8 mpd average on FCY spend",
+    "categories": [
+     "dining",
+     "food_delivery",
+     "groceries",
+     "transport",
+     "ride_hailing",
+     "travel",
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 5.8,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": {
+     "spend": 4000,
+     "period": "calendar_month",
+     "bucket": "boc-elite-yearend-2026-4k"
+    },
+    "min_spend": {
+     "amount": 4000,
+     "period": "calendar_month",
+     "counts": "qualifying campaign-MCC spend, SGD and FCY combined, incl. supplementary cards"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Year-End Card Spend Campaign, 15 Oct-31 Dec 2026: base plus 6,000 KrisFlyer miles per full S$1,000 of qualifying spend above S$2,000 in a calendar month (max 3 blocks). mpd is the average on that tier; use the highest tier reached. Listed MCCs only, SGD or FCY, online or offline, by posting date; claim by SMS reply by 30 Jan 2027; BOC can end it early.",
+    "excludes": "Electronics, misc. retail (e.g. MCC 5999) and other MCCs not on the campaign list; no bonus below S$3,000 a month."
+   },
+   {
+    "label": "Year-end promo, S$3,000 tier: 3.4 mpd average on local spend",
+    "categories": [
+     "dining",
+     "food_delivery",
+     "groceries",
+     "transport",
+     "ride_hailing",
+     "travel",
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 3.4,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 3000,
+     "period": "calendar_month",
+     "bucket": "boc-elite-yearend-2026-3k"
+    },
+    "min_spend": {
+     "amount": 3000,
+     "period": "calendar_month",
+     "counts": "qualifying campaign-MCC spend, SGD and FCY combined, incl. supplementary cards"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Year-End Card Spend Campaign, 15 Oct-31 Dec 2026: base plus 6,000 KrisFlyer miles per full S$1,000 of qualifying spend above S$2,000 in a calendar month (max 3 blocks). mpd is the average on that tier; use the highest tier reached. Listed MCCs only, SGD or FCY, online or offline, by posting date; claim by SMS reply by 30 Jan 2027; BOC can end it early.",
+    "excludes": "Electronics, misc. retail (e.g. MCC 5999) and other MCCs not on the campaign list; no bonus below S$3,000 a month."
+   },
+   {
+    "label": "Year-end promo, S$3,000 tier: 4.8 mpd average on FCY spend",
+    "categories": [
+     "dining",
+     "food_delivery",
+     "groceries",
+     "transport",
+     "ride_hailing",
+     "travel",
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.8,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": {
+     "spend": 3000,
+     "period": "calendar_month",
+     "bucket": "boc-elite-yearend-2026-3k"
+    },
+    "min_spend": {
+     "amount": 3000,
+     "period": "calendar_month",
+     "counts": "qualifying campaign-MCC spend, SGD and FCY combined, incl. supplementary cards"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Year-End Card Spend Campaign, 15 Oct-31 Dec 2026: base plus 6,000 KrisFlyer miles per full S$1,000 of qualifying spend above S$2,000 in a calendar month (max 3 blocks). mpd is the average on that tier; use the highest tier reached. Listed MCCs only, SGD or FCY, online or offline, by posting date; claim by SMS reply by 30 Jan 2027; BOC can end it early.",
+    "excludes": "Electronics, misc. retail (e.g. MCC 5999) and other MCCs not on the campaign list; no bonus below S$3,000 a month."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Charity, education, government, hospitals, insurance, real estate agents, utilities, CardUp, ipaymy, AXS/SAM, and wallet top-ups (GrabPay, ShopeePay, YouTrip, EZ-Link).",
+  "after_cap": "Base 1.4 mpd local / 2.8 mpd FCY, uncapped. The FCY rate needs a merchant payment gateway outside Singapore.",
+  "points": {
+   "pooling": false,
+   "expiry": "12-24 months (all points expire on 30 June)",
+   "conversion_fee": "S$30.56 per transfer",
+   "min_conversion": "50,000 BOC Points = 10,000 KrisFlyer miles; max 100,000 miles per transfer",
+   "transfer_partners": 1
+  },
+  "sources": [
+   {
+    "url": "https://www.bankofchina.com/sg/bcservice/bc1/201909/t20190903_16537165.html",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.4 mpd local (7 pts), 2.8 mpd overseas (14 pts)"
+   },
+   {
+    "url": "https://milelion.com/2026/07/14/review-boc-elite-miles-world-mastercard/",
+    "type": "review",
+    "date": "2026-08-27",
+    "what": "Earn rates, FCY fee, exclusions, points"
+   },
+   {
+    "url": "https://milelion.com/2026/10/17/boc-elite-miles-card-offering-54000-bonus-miles-for-dining-groceries-travel-and-shopping-spend/",
+    "type": "news",
+    "date": "2026-10-17",
+    "what": "Year-end campaign: MCC list, blocks, caps, claim"
+   },
+   {
+    "url": "https://mainlymiles.com/2026/10/16/boc-elite-miles-card-offering-up-to-54000-bonus-miles/",
+    "type": "news",
+    "date": "2026-10-16",
+    "what": "Year-end campaign terms, cross-check"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": "BOC launched a Year-End Card Spend Campaign (15 Oct-31 Dec 2026): up to 18,000 bonus miles a month on S$3,000-5,000 of selected spend. Base rates unchanged per BOC's card page.",
+  "open_questions": "Base 1.4/2.8 mpd confirmed on BOC's page, but BOC's own campaign T&Cs weren't found; promo terms are from MileLion and MainlyMiles. BOC's points rounding formula is unpublished."
+ },
+ {
+  "id": "hsbc-travelone",
+  "name": "HSBC TravelOne",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "HSBC Reward points",
+  "earn_block": "S$1 per transaction, points rounded to nearest (min S$0.25 local, S$0.10 FCY)",
+  "base": {
+   "local_mpd": 1.2,
+   "fcy_mpd": 2.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Charity, education, government, hospitals, insurance, utilities, real estate agents, professional services (e.g. Google/Facebook ads, AWS), GrabPay top-ups, CardUp, ipaymy, RentHero.",
+  "after_cap": "No caps: all eligible spend earns 1.2 mpd local / 2.4 mpd FCY.",
+  "points": {
+   "pooling": true,
+   "expiry": "37 months",
+   "conversion_fee": "Free until further notice",
+   "min_conversion": "25,000 points (10,000 miles), then blocks of 2 miles",
+   "transfer_partners": 20
+  },
+  "sources": [
+   {
+    "url": "https://www.hsbc.com.sg/credit-cards/products/travelone/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 3x points (1.2 mpd) local, 6x (2.4 mpd) FCY, no cap"
+   },
+   {
+    "url": "https://milelion.com/2026/03/20/review-hsbc-travelone-card/",
+    "type": "review",
+    "date": "2026-04-21",
+    "what": "Rates, rounding, exclusions, partners and ratios"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Miles rates assume a 25,000:10,000 partner; KrisFlyer is 30,000:10,000, so 1.0/2.0 mpd in KrisFlyer miles. HSBC's page doesn't state the FCY fee; 3.25% is from the review."
+ },
+ {
+  "id": "sc-journey",
+  "name": "StanChart Journey",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "SC 360° Rewards Points",
+  "earn_block": "S$1 per transaction, points rounded to nearest (min S$0.17)",
+  "base": {
+   "local_mpd": 1.2,
+   "fcy_mpd": 2.0
+  },
+  "fcy_fee_pct": 3.5,
+  "rules": [
+   {
+    "label": "3 mpd on online SGD groceries, food delivery and transport",
+    "categories": [
+     "groceries",
+     "food_delivery",
+     "dining",
+     "ride_hailing"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 3.0,
+    "currency": "sgd",
+    "channel": "online",
+    "cap": {
+     "spend": 1000,
+     "period": "statement_month",
+     "bucket": "sc-journey-bonus"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "MCC whitelist: 5411, 5462, 5499, 5921, 5811/5812/5814, 4111/4121/4789 and cruises 4411; card-not-present SGD payments only. Cap S$1,000 per statement cycle by posting date; bonus 4.5 pts/S$1 credited next cycle.",
+    "excludes": "Apple Pay/Google Pay and in-person payments, FCY spend, and SimplyGo bus/MRT taps (not online)."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Charity, education, government, hospitals, insurance, utilities, and GrabPay/YouTrip top-ups.",
+  "after_cap": "Base 1.2 mpd SGD / 2 mpd FCY, uncapped.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry",
+   "conversion_fee": "S$27.25 per transfer",
+   "min_conversion": "25,000 points (10,000 miles)",
+   "transfer_partners": 2
+  },
+  "sources": [
+   {
+    "url": "https://www.sc.com/sg/credit-cards/journey-credit-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page + FAQ: 3 mpd MCCs, online/SGD only, S$1,000 cap per statement cycle, 1.2/2 mpd base"
+   },
+   {
+    "url": "https://milelion.com/2026/08/30/review-standard-chartered-journey-card/",
+    "type": "review",
+    "date": "2026-09-01",
+    "what": "Rates, rounding, FCY fee, exclusions, points"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "SC's page doesn't list the FCY fee; 3.5% is from the review. Points pool only with Tier 1 SC cards (Beyond, Visa Infinite). 'dining' is included because online-paid dine-in orders coded 5811-5814 also earn 3 mpd (review)."
+ },
+ {
+  "id": "uob-prvi",
+  "name": "UOB PRVI Miles",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "UNI$",
+  "earn_block": "S$5 per transaction, rounded down (min S$5); UNI$ rounded down",
+  "base": {
+   "local_mpd": 1.4,
+   "fcy_mpd": 2.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "3 mpd on FCY spend in IDR, MYR, THB or VND",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 3.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Only IDR, MYR, THB or VND charged by a merchant whose payment gateway is in Indonesia, Malaysia, Thailand or Vietnam (UNI$7.5 per S$5).",
+    "excludes": "SGD charges abroad, and regional-currency spend through a Singapore gateway (earn 1.4 mpd)."
+   },
+   {
+    "label": "Agoda hotels: 7 mpd on SGD bookings",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Agoda"
+    ],
+    "mpd": 7.0,
+    "currency": "sgd",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2027-08-15",
+    "conditions": "Prepaid hotels booked via agoda.com/prvimiles by 15 Aug 2027, stay by 15 Nov 2027; enter your UOB-registered mobile no. Bonus credited within 3 months of check-out. UNI$17.5 per S$5.",
+    "excludes": "Japan stays, pay-at-hotel bookings, room extras, other Agoda landing pages."
+   },
+   {
+    "label": "Agoda hotels: 8 mpd on FCY bookings",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Agoda"
+    ],
+    "mpd": 8.0,
+    "currency": "fcy",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2027-08-15",
+    "conditions": "Prepaid hotels booked via agoda.com/prvimiles by 15 Aug 2027, stay by 15 Nov 2027; enter your UOB-registered mobile no. Bonus credited within 3 months of check-out. UNI$20 per S$5 (rate for non-regional FCY).",
+    "excludes": "Japan stays, pay-at-hotel bookings, room extras, other Agoda landing pages."
+   },
+   {
+    "label": "Expedia hotels and activities: 8 mpd",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Expedia"
+    ],
+    "mpd": 8.0,
+    "currency": "sgd",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2027-03-31",
+    "conditions": "Book via expedia.com.sg/prvimiles by 31 Mar 2027 and pay Expedia in full upfront; credited when the charge posts.",
+    "excludes": "Pay-at-hotel bookings, vouchers, discounted and fixed-price items."
+   },
+   {
+    "label": "Expedia flights on participating airlines: 3 mpd",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Expedia"
+    ],
+    "mpd": 3.0,
+    "currency": "sgd",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2027-03-31",
+    "conditions": "Book via expedia.com.sg/prvimiles by 31 Mar 2027; participating airlines only (e.g. Qatar, Turkish, THAI, EVA, Korean, Finnair).",
+    "excludes": "Singapore Airlines, Cathay Pacific and other non-participating airlines."
+   },
+   {
+    "label": "Promo: 5 mpd on in-person overseas dining and shopping (IDR, MYR, THB, VND)",
+    "categories": [
+     "dining",
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 5.0,
+    "currency": "fcy",
+    "channel": "in_person",
+    "cap": {
+     "spend": 4000,
+     "period": "promo",
+     "bucket": "uob-prvi-fx-promo-2026-sea"
+    },
+    "min_spend": {
+     "amount": 1500,
+     "period": "promo",
+     "counts": "eligible in-person overseas dining and shopping spend (regional and other FCY combined)"
+    },
+    "requires": "Register for the promo first",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Regional currencies only (3 base + 2 bonus mpd). Register first. 18 Nov-31 Dec 2026, by posting date; once per customer. Bonus capped at 8,000 miles for the whole promo, shared by both promo rules (S$4,000 regional / S$3,080 other FCY); credited by 28 Feb 2027. Pharmacy, cosmetics and other misc. retail MCCs also count. The 8,000 bonus-mile cap is shared by both currency groups; the S$ cap shown assumes all promo spend is in this group.",
+    "excludes": "Online, QR-pay, Alipay/WeChat Pay, Kris+, ride-hailing and food-delivery apps; F&B at hotels, clubs or supermarkets."
+   },
+   {
+    "label": "Promo: 5 mpd on in-person overseas dining and shopping (other FCY)",
+    "categories": [
+     "dining",
+     "shopping"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 5.0,
+    "currency": "fcy",
+    "channel": "in_person",
+    "cap": {
+     "spend": 3080,
+     "period": "promo",
+     "bucket": "uob-prvi-fx-promo-2026-other"
+    },
+    "min_spend": {
+     "amount": 1500,
+     "period": "promo",
+     "counts": "eligible in-person overseas dining and shopping spend (regional and other FCY combined)"
+    },
+    "requires": "Register for the promo first",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Non-regional FCY (2.4 base + 2.6 bonus mpd). Register first. 18 Nov-31 Dec 2026, by posting date; once per customer. Bonus capped at 8,000 miles for the whole promo, shared by both promo rules (S$4,000 regional / S$3,080 other FCY); credited by 28 Feb 2027. Pharmacy, cosmetics and other misc. retail MCCs also count. The 8,000 bonus-mile cap is shared by both currency groups; the S$ cap shown assumes all promo spend is in this group.",
+    "excludes": "Online, QR-pay, Alipay/WeChat Pay, Kris+, ride-hailing and food-delivery apps; F&B at hotels, clubs or supermarkets."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Charity, education, government, hospitals, insurance, utilities, real estate agents, wallet top-ups (GrabPay, YouTrip), Amaze, ipaymy, NETS.",
+  "after_cap": "Base 1.4 mpd SGD / 2.4 mpd FCY (3 mpd regional FCY), uncapped; FCY rates need an overseas payment gateway.",
+  "points": {
+   "pooling": true,
+   "expiry": "2 years from the end of the quarter earned",
+   "conversion_fee": "S$27 per transfer",
+   "min_conversion": "5,000 UNI$ (10,000 miles)",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/terms-and-conditions-governing-uob-prvi-miles-card.pdf",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card T&Cs: base and regional rates, Agoda/Expedia perks and dates, AMEX bonuses, FCY fee"
+   },
+   {
+    "url": "https://www.uob.com.sg/prvi",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: rates, Agoda/Expedia, 18 Nov-31 Dec 2026 overseas promo (S$1,500 min, UNI$4,000 cap)"
+   },
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/personal/cards/rewardsplus_tnc.pdf",
+    "type": "bank",
+    "date": "2026-11-25",
+    "what": "UOB Rewards T&Cs: PRVI earn clause, UNI$ expiry, S$27 conversion fee"
+   },
+   {
+    "url": "https://milelion.com/2026/07/08/review-uob-prvi-miles-card/",
+    "type": "review",
+    "date": "2026-08-27",
+    "what": "Rates, rounding, exclusions, points"
+   },
+   {
+    "url": "https://milelion.com/2026/11/18/uob-prvi-miles-cards-offering-5-mpd-on-overseas-shopping-and-dining/",
+    "type": "news",
+    "date": "2026-11-18",
+    "what": "Promo MCC list, in-person rule, cap in S$, crediting date"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "T&Cs differ from the review on Agoda: 7 mpd on SGD / 8 mpd on FCY bookings, booking till 15 Aug 2027 and stays till 15 Nov 2027, Japan excluded (review: flat 8 mpd by 31 Aug 2027). AMEX loyalty bonus now needs S$80,000 a membership year (was S$50,000). New 5 mpd overseas promo, 18 Nov-31 Dec 2026.",
+  "open_questions": "Agoda rate on IDR/MYR/THB/VND bookings isn't stated. Expedia rates are stated on SGD billing only. Not modelled (AMEX version only): 20,000 miles for S$80,000 spend a membership year (cards approved before 1 Aug 2026: from the membership year starting on/after 1 Oct 2026), and 5,000 miles per quarter for S$8,000 in-person FCY."
+ },
+ {
+  "id": "citi-pm",
+  "name": "Citi PremierMiles",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "Citi Miles",
+  "earn_block": "S$1 per transaction, spend rounded down, then miles rounded to nearest (min S$1)",
+  "base": {
+   "local_mpd": 1.2,
+   "fcy_mpd": 2.2
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "Kaligo hotels: 10 mpd",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Kaligo"
+    ],
+    "mpd": 10.0,
+    "currency": "any",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Book via kaligo.com/bonus-miles by 31 Dec 2026, any stay date. Base miles on posting, the rest within 2 months of check-out.",
+    "excludes": "Bookings not made through the dedicated link."
+   },
+   {
+    "label": "Agoda hotels: 6.2 mpd on SGD bookings",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Agoda"
+    ],
+    "mpd": 6.2,
+    "currency": "sgd",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Book via agoda.com/bonusmiles by 31 Dec 2026 for stays till 30 Apr 2027. Base 1.2 + bonus 5 mpd, bonus within 2 months of check-out.",
+    "excludes": "Bookings not made through the dedicated link."
+   },
+   {
+    "label": "Agoda hotels: 7.2 mpd on FCY bookings",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Agoda"
+    ],
+    "mpd": 7.2,
+    "currency": "fcy",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "Book via agoda.com/bonusmiles by 31 Dec 2026 for stays till 30 Apr 2027. Base 2.2 + bonus 5 mpd, bonus within 2 months of check-out.",
+    "excludes": "Bookings not made through the dedicated link."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Education, government, hospitals, insurance, utilities, real estate agents, professional services and membership organisations, wallet top-ups (GrabPay, YouTrip).",
+  "after_cap": "No caps: 1.2 mpd SGD / 2.2 mpd FCY on all eligible spend (Amaze-paired spend earns the SGD rate).",
+  "points": {
+   "pooling": false,
+   "expiry": "No expiry",
+   "conversion_fee": "S$27.25 per transfer",
+   "min_conversion": "10,000 Citi Miles (10,000 miles)",
+   "transfer_partners": 11
+  },
+  "sources": [
+   {
+    "url": "https://citibank.com.sg/credit-cards/travel/premiermiles-card",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.2/2.2 mpd uncapped; Kaligo 10 mpd till 31 Dec 2026; Agoda up to 7.2 mpd, book by 31 Dec 2026, stay by 30 Apr 2027"
+   },
+   {
+    "url": "https://www.citibank.com.sg/pdf/citi-thankyou-rewards-tncs.pdf",
+    "type": "bank",
+    "date": "2026-11-25",
+    "what": "Citi ThankYou Rewards T&Cs: S$27.25 transfer fee"
+   },
+   {
+    "url": "https://milelion.com/2026/05/16/review-citi-premiermiles-card/",
+    "type": "review",
+    "date": "2026-05-16",
+    "what": "Rates, Agoda SGD/FCY split, rounding, exclusions, points"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Kaligo and Agoda bookings close 31 Dec 2026; past years were renewed but no 2027 extension found yet. Citi's page says 'up to 7.2 mpd'; the 6.2 mpd SGD Agoda rate is from the review."
+ },
+ {
+  "id": "dbs-altitude",
+  "name": "DBS Altitude",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "DBS Points",
+  "earn_block": "S$5 per transaction, pro-rated (spend not rounded to S$5); points rounded down",
+  "base": {
+   "local_mpd": 1.3,
+   "fcy_mpd": 2.2
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Utilities, insurance, hospitals, education, charities, government, tax and fines, parking (MCC 7523), tolls, rental agents, money transfers, betting, AXS/SAM, Amaze, and wallet top-ups (GrabPay, ShopeePay, YouTrip, EZ-Link).",
+  "after_cap": "No caps: 1.3 mpd SGD / 2.2 mpd FCY on all eligible spend.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry",
+   "conversion_fee": "S$27.25 per transfer, or S$43.60 a year for KrisFlyer auto-conversion",
+   "min_conversion": "5,000 DBS Points (10,000 miles)",
+   "transfer_partners": 4
+  },
+  "sources": [
+   {
+    "url": "https://www.dbs.com.sg/personal/cards/credit-cards/dbs-altitude-cards",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.3 mpd local, 2.2 mpd FCY, per-S$5 DBS Points"
+   },
+   {
+    "url": "https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf",
+    "type": "bank",
+    "date": "2026-11-25",
+    "what": "DBS Rewards T&Cs (last updated Sep 2026,: 3.25/5.5 pts per S$5, no expiry, exclusions, S$27.25 fee"
+   },
+   {
+    "url": "https://milelion.com/2026/05/24/review-dbs-altitude-card/",
+    "type": "review",
+    "date": "2026-07-25",
+    "what": "Rates, rounding, exclusions, points"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "No bonus categories or current overseas promo (DBS ran 5 mpd promos in past June/Dec seasons; none found for Dec 2026). DBS T&Cs also exclude parking (MCC 7523) and tolls, which the review doesn't list."
+ },
+ {
+  "id": "ocbc-90n",
+  "name": "OCBC 90°N",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "90°N Miles",
+  "earn_block": "S$5 per transaction, rounded down; miles rounded to nearest (min S$5)",
+  "base": {
+   "local_mpd": 1.3,
+   "fcy_mpd": 2.1
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "Agoda hotels: 6 mpd on SGD bookings",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Agoda"
+    ],
+    "mpd": 6.0,
+    "currency": "sgd",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": false,
+    "valid_until": "2026-10-10",
+    "conditions": "Expired: bookings via agoda.com/90n closed 10 Oct 2026 (stays by 31 Dec 2026); OCBC's page shows no renewal as of 6 Dec 2026. Prepaid bookings only.",
+    "excludes": "Pay-at-hotel bookings; stacking with ShopBack or other promos."
+   },
+   {
+    "label": "Agoda hotels: 7 mpd on FCY bookings",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Agoda"
+    ],
+    "mpd": 7.0,
+    "currency": "fcy",
+    "channel": "online",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": false,
+    "valid_until": "2026-10-10",
+    "conditions": "Expired: bookings via agoda.com/90n closed 10 Oct 2026 (stays by 31 Dec 2026); OCBC's page shows no renewal as of 6 Dec 2026. Prepaid bookings only.",
+    "excludes": "Pay-at-hotel bookings; stacking with ShopBack or other promos."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Charity, education, government, hospitals, insurance, utilities, real estate agents, wallet top-ups, and public transport incl. SimplyGo bus/MRT (Grab, Gojek and licensed taxis still earn).",
+  "after_cap": "No caps: 1.3 mpd SGD / 2.1 mpd FCY on all eligible spend.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry",
+   "conversion_fee": "S$25 (waived for all partners except KrisFlyer)",
+   "min_conversion": "1,000 90°N Miles (KrisFlyer in 1,000 blocks; others then 100)",
+   "transfer_partners": 9
+  },
+  "sources": [
+   {
+    "url": "https://www.ocbc.com/personal-banking/cards/90-degrees-travel-credit-card",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.3/2.1 mpd uncapped; Agoda 6/7 mpd, book by 10 Oct 2026, stay by 31 Dec 2026"
+   },
+   {
+    "url": "https://milelion.com/2026/09/13/review-ocbc-90n-card/",
+    "type": "review",
+    "date": "2026-09-22",
+    "what": "Rates, rounding, transport exclusion, points"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "No rate changes. The Agoda bonus closed to new bookings on 10 Oct 2026 and hasn't been renewed on OCBC's page.",
+  "open_questions": "Whether OCBC renews the Agoda offer. Non-KrisFlyer partners mostly convert at worse ratios (e.g. Asia Miles 1,000:750)."
+ },
+ {
+  "id": "chocolate",
+  "name": "Chocolate Visa",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "Max Miles (HeyMax)",
+  "earn_block": "Per transaction, miles rounded up to 0.1 (min S$0.50)",
+  "base": {
+   "local_mpd": 0.4,
+   "fcy_mpd": 0.4
+  },
+  "fcy_fee_pct": 0.0,
+  "rules": [
+   {
+    "label": "1 mpd on the first S$2,000 a month, local and FCY",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 1.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 2000,
+     "period": "calendar_month",
+     "bucket": "chocolate-1mpd"
+    },
+    "min_spend": null,
+    "requires": "S$5,000 average daily balance in Chocolate the month before; card linked to HeyMax",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Only if last month's SGD average daily balance in Chocolate was at least S$5,000 (from 1 Oct 2026); card must be linked to HeyMax first. Debit card, tracked by transaction date; S$1,000 per transaction limit.",
+    "excludes": "Bill-payment MCCs stop earning after 300 Max Miles a month (next rule)."
+   },
+   {
+    "label": "Bill payments: hard cap of 300 Max Miles a month",
+    "categories": [
+     "bills"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 1.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": {
+     "spend": 300,
+     "period": "calendar_month",
+     "bucket": "chocolate-bills"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Utilities (4900-4999), insurance (6300-6399), property (6513, 6531), business services (7311-7399, incl. CardUp, Points.com), medical (8011-8099) and government (9311-9399) share 300 Max Miles a month, then earn nothing. S$300 at 1 mpd (S$750 if the S$2,000 tier is used up).",
+    "excludes": "Education, local charitable donations and telco aren't bill payments: they earn like other spend."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Everything, in a month after SGD ADB fell below S$5,000. Always: money transfers, cash and quasi-cash, wallet top-ups (GrabPay, YouTrip, EZ-Link, SimplyGo wallet), AXS; overseas donations are blocked.",
+  "after_cap": "0.4 mpd on spend above S$2,000 a month, local or FCY (no FCY fee). Bill-payment MCCs earn nothing after 300 Max Miles.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry",
+   "conversion_fee": "None",
+   "min_conversion": "1,000 Max Miles",
+   "transfer_partners": 23
+  },
+  "sources": [
+   {
+    "url": "https://milelion.com/2026/09/23/review-chocolate-visa-card/",
+    "type": "review",
+    "date": "2026-09-23",
+    "what": "Rates, S$2,000 tier, ADB rule, bill cap MCCs, exclusions, FCY fee, Max Miles"
+   },
+   {
+    "url": "https://milelion.com/tag/chocolate",
+    "type": "news",
+    "date": "2026-12-06",
+    "what": "Checked posts after the review (10 Oct, 1 Nov 2026): no earn changes"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": null,
+  "open_questions": "Chocolate's own T&Cs couldn't be found online; all figures are from the review. Unclear whether bill-payment spend also uses up the S$2,000 1 mpd tier. Schema can't express a cap after which earning drops to zero: treat the bill rule as a hard stop. Curated fcy_mpd 'Lounge Access?' is a parse error; FCY earns the same 1/0.4 mpd."
+ },
+ {
+  "id": "amex-kf",
+  "name": "AMEX KrisFlyer",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "KrisFlyer miles (credited direct)",
+  "earn_block": "Per transaction: spend x 1.3, rounded to nearest mile (no rounding down of spend)",
+  "base": {
+   "local_mpd": 1.3,
+   "fcy_mpd": 1.3
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2 mpd on Singapore Airlines, Scoot, KrisShop and Pelago",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Singapore Airlines",
+     "Scoot",
+     "KrisShop",
+     "Pelago"
+    ],
+    "mpd": 2.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "SIA/Scoot tickets (incl. award taxes) bought on their own website, app or phone, from Singapore, in SGD; KrisShop onboard or krisshop.com; Pelago website or app.",
+    "excludes": "Purchases through Kris+; Pelago paid with Apple Pay or Google Pay; SIA/Scoot tickets from overseas or in FCY."
+   },
+   {
+    "label": "2 mpd on Grab Singapore, first S$200 a month",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Grab"
+    ],
+    "mpd": 2.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 200,
+     "period": "calendar_month",
+     "bucket": "amex-kf-grab"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Grab Singapore rides, GrabFood, GrabMart and Grab Express.",
+    "excludes": "GrabPay wallet top-ups."
+   }
+  ],
+  "choose": null,
+  "no_earn": "SimplyGo/public transit, SPC petrol, utilities, insurance (except via AMEX), SingPost/SAM bill payments, public hospitals, education, charity, and wallet top-ups (GrabPay, ShopeePay).",
+  "after_cap": "1.3 mpd on Grab spend above S$200 a month and on all other eligible spend, local or FCY.",
+  "points": {
+   "pooling": true,
+   "expiry": "3 years (miles go straight to KrisFlyer)",
+   "conversion_fee": "None",
+   "min_conversion": "None: miles credited to KrisFlyer monthly",
+   "transfer_partners": 1
+  },
+  "sources": [
+   {
+    "url": "https://milelion.com/2026/11/28/review-amex-krisflyer-credit-card/",
+    "type": "review",
+    "date": "2026-11-28",
+    "what": "Rates (1.3 mpd from 1 Nov 2026), SIA Group and Grab bonuses, exclusions"
+   },
+   {
+    "url": "https://milelion.com/2026/11/03/amex-krisflyer-credit-card-increases-earn-rates-to-1-3-mpd/",
+    "type": "news",
+    "date": "2026-11-03",
+    "what": "Earn rate raised to 1.3 mpd from 1 Nov 2026"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": null,
+  "open_questions": "AMEX's site blocks automated fetching (header overflow / 404), so rates weren't checked on the issuer page. Review says donations still earn in practice despite the exclusion. Currency of KrisShop/Pelago bonus not stated (set to SGD)."
+ },
+ {
+  "id": "amex-kf-ascend",
+  "name": "AMEX KrisFlyer Ascend",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "KrisFlyer miles (credited direct)",
+  "earn_block": "Per transaction: spend x 1.5, rounded to nearest mile (no rounding down of spend)",
+  "base": {
+   "local_mpd": 1.5,
+   "fcy_mpd": 1.5
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2 mpd on Singapore Airlines, Scoot, KrisShop and Pelago",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Singapore Airlines",
+     "Scoot",
+     "KrisShop",
+     "Pelago"
+    ],
+    "mpd": 2.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "SIA/Scoot tickets (incl. award taxes) bought on their own website, app or phone, from Singapore, in SGD; KrisShop onboard or krisshop.com; Pelago website or app.",
+    "excludes": "Purchases through Kris+; Pelago paid with Apple Pay or Google Pay; SIA/Scoot tickets from overseas or in FCY."
+   },
+   {
+    "label": "2 mpd on Grab Singapore, first S$200 a month",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Grab"
+    ],
+    "mpd": 2.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 200,
+     "period": "calendar_month",
+     "bucket": "amex-kf-ascend-grab"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Grab Singapore rides, GrabFood, GrabMart and Grab Express.",
+    "excludes": "GrabPay wallet top-ups."
+   }
+  ],
+  "choose": null,
+  "no_earn": "SimplyGo/public transit, SPC petrol, utilities, insurance (except via AMEX), SingPost/SAM bill payments, public hospitals, education, charity, and wallet top-ups (GrabPay, ShopeePay).",
+  "after_cap": "1.5 mpd on Grab spend above S$200 a month and on all other eligible spend, local or FCY.",
+  "points": {
+   "pooling": true,
+   "expiry": "3 years (miles go straight to KrisFlyer)",
+   "conversion_fee": "None",
+   "min_conversion": "None: miles credited to KrisFlyer monthly",
+   "transfer_partners": 1
+  },
+  "sources": [
+   {
+    "url": "https://milelion.com/2026/11/24/review-amex-krisflyer-ascend/",
+    "type": "review",
+    "date": "2026-11-24",
+    "what": "Rates (1.5 mpd from 1 Nov 2026), SIA Group and Grab bonuses, exclusions"
+   },
+   {
+    "url": "https://milelion.com/2026/11/02/nerfed-amex-krisflyer-ascend-boosts-earn-rate-to-1-5-mpd-but-removes-hilton-free-night-voucher/",
+    "type": "news",
+    "date": "2026-11-02",
+    "what": "Earn rate raised to 1.5 mpd from 1 Nov 2026"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": null,
+  "open_questions": "AMEX's site blocks automated fetching (header overflow / 404), so rates weren't checked on the issuer page. Not modelled: Foreign Spend MRV, an 18,000-mile redemption voucher (not miles) for S$10,000 FCY spend from 1 Nov 2026 to 31 Oct 2027."
+ },
+ {
+  "id": "amex-highflyer",
+  "name": "AMEX HighFlyer",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "HighFlyer points (1:1 KrisFlyer miles)",
+  "earn_block": "Per transaction: spend x 1.2, rounded to nearest point (min S$0.42)",
+  "base": {
+   "local_mpd": 1.2,
+   "fcy_mpd": 1.2
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2 mpd on SIA Group: Singapore Airlines, Scoot, KrisShop",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Singapore Airlines",
+     "Scoot",
+     "KrisShop"
+    ],
+    "mpd": 2.0,
+    "currency": "any",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Card earn only. Eligible SIA/Scoot commercial tickets also earn 5-6 pts/S$ (+1 for cardholders) in the HighFlyer account, up to 8 in total; Economy Lite and award tickets get none, Economy Value 50%.",
+    "excludes": "Kris+ and Pelago."
+   }
+  ],
+  "choose": null,
+  "no_earn": "SingPost/SAM bill payments, insurance (except via AMEX), SPC petrol, SimplyGo/public transit, EZ-Link and wallet top-ups, utilities, public hospitals, education, charity. Card doesn't work on CardUp.",
+  "after_cap": "No caps: 1.2 mpd on all other eligible spend, local or FCY.",
+  "points": {
+   "pooling": true,
+   "expiry": "3 years as HighFlyer points; 3 more years once moved to KrisFlyer",
+   "conversion_fee": "None",
+   "min_conversion": "None; max 150,000 KrisFlyer miles per nominee a year",
+   "transfer_partners": 1
+  },
+  "sources": [
+   {
+    "url": "https://milelion.com/2026/02/17/review-amex-highflyer-card/",
+    "type": "review",
+    "date": "2026-02-17",
+    "what": "Rates, SIA Group bonus, HighFlyer account accrual, exclusions, points"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": null,
+  "open_questions": "AMEX's site blocks automated fetching, so nothing was checked on the issuer page. AMEX raised KrisFlyer/PPS card rates from 1 Nov 2026; no report says the HighFlyer business card changed. Business card: points pool in the company's HighFlyer account."
+ },
+ {
+  "id": "dbs-chromo",
+  "name": "DBS Chromo",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "DBS Points",
+  "earn_block": "Per transaction: SGD amount / 5 x 3.25 DBS Points, rounded down (no S$5 rounding)",
+  "base": {
+   "local_mpd": 1.3,
+   "fcy_mpd": 0
+  },
+  "fcy_fee_pct": 0,
+  "rules": [],
+  "choose": null,
+  "no_earn": "All FCY spend (no FX fee, but no miles). Also donations, education, government, hospitals, insurance, real estate agents, utilities, parking, tolls, betting, AXS/SAM, wallet top-ups (GrabPay, YouTrip, EZ-Link, ShopeePay).",
+  "after_cap": "No caps or minimum spend in miles mode; all eligible SGD spend earns 1.3 mpd.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "5,000 DBS Points (10,000 miles)",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.dbs.com.sg/personal/cards/credit-cards/dbs-chromo-card",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.3 miles per S$1 on eligible local spend, no cap or minimum; no FCY rate given"
+   },
+   {
+    "url": "https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf",
+    "type": "bank",
+    "date": "2026-09-30",
+    "what": "Clause 2.3(g): Chromo earns 3.25 DBS Points per S$5 local spend only; 2.8 exclusions"
+   },
+   {
+    "url": "https://milelion.com/2026/10/13/review-dbs-chromo-card/",
+    "type": "review",
+    "date": "2026-10-13",
+    "what": "Review: 1.3 mpd SGD, no FCY earn, rounding, miles/cashback toggle"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Earns miles only in miles mode (cashback is the default); the setting on the 10th of a month decides how the previous month's spend is rewarded. Earn rule unchanged after age 30."
+ },
+ {
+  "id": "amex-plat-credit",
+  "name": "AMEX Platinum Credit",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "Membership Rewards points",
+  "earn_block": "S$1.60 per transaction, rounded down",
+  "base": {
+   "local_mpd": 0.57,
+   "fcy_mpd": 0.57
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2.84 mpd at 10Xcelerator partners in Singapore",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Maison 21G",
+     "ba&sh",
+     "Brunello Cucinelli",
+     "Emporio Armani",
+     "Emporio Armani Junior",
+     "Fred Perry",
+     "Giorgio Armani",
+     "KEVIN SEAH",
+     "Manolo Blahnik",
+     "Stone Island",
+     "Flutes Restaurant & Bar",
+     "Grand Cru",
+     "Malt & Wine Asia",
+     "PARKROYAL COLLECTION Marina Bay",
+     "PARKROYAL COLLECTION Pickering",
+     "Venchi",
+     "1918 Heritage Bar",
+     "1-Alfaro",
+     "1-Atico",
+     "Botanico",
+     "Camille",
+     "il Giardino",
+     "Kaarla",
+     "Monti",
+     "Oumi",
+     "Sol & Luna",
+     "The Summerhouse",
+     "UNA",
+     "Wildseed Bar",
+     "Wildseed Bar & Grill",
+     "Wildseed Cafe",
+     "Wildseed Cafe at Imbiah",
+     "B1 Florist",
+     "Blissfulthots",
+     "Frette",
+     "LOY Contemporary Art Gallery",
+     "Masterpiece Insurance by Chubb",
+     "Miele",
+     "My Gadget Insurance by Chubb",
+     "Royal Albatross",
+     "Samsonite",
+     "Steinway Gallery",
+     "Silky Miracle",
+     "Baume & Mercier",
+     "Breitling",
+     "IWC",
+     "Montblanc",
+     "Panerai",
+     "Piaget",
+     "Roger Dubuis",
+     "Tag Heuer"
+    ],
+    "mpd": 2.84,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "10 MR points per full S$1.60 (2 base + 8 bonus), no enrolment, no cap. Bonus points credit about 12 weeks later, to the principal only. Partner list changes from time to time.",
+    "excludes": "Payments through Kris+, PayPal or other third parties; partners outside Singapore."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Insurance, utilities, SimplyGo/BUS/MRT, SPC petrol stations, public hospitals and polyclinics, education, charity, SingPost/SAM bill payments, wallet top-ups (GrabPay, ShopeePay), instalment plans.",
+  "after_cap": "No caps; all eligible spend earns the base rate.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry",
+   "conversion_fee": "None",
+   "min_conversion": "550 MR points (250 miles)",
+   "transfer_partners": 10
+  },
+  "sources": [
+   {
+    "url": "https://www.americanexpress.com/sg/credit-cards/platinum-credit-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 2 MR per S$1.60; 10 MR per S$1.60 at 10Xcelerator partners; no earn limit"
+   },
+   {
+    "url": "https://www.americanexpress.com/sg/benefits/promotions/shopping/10Xcelerator/10Xcelerator.html",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "10Xcelerator T&Cs and partner list: 2 base + 8 bonus MR, no enrolment for Platinum Credit"
+   },
+   {
+    "url": "https://milelion.com/2026/02/24/review-american-express-platinum-credit-card/",
+    "type": "review",
+    "date": "2026-03-07",
+    "what": "Review: rates, rounding, exclusions, 550:250 transfer ratio"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "AMEX's 10Xcelerator list (Dec 2026) adds 1-Alfaro and no longer shows Sabon.",
+  "open_questions": "mpd uses 550 MR : 250 miles (most airlines after the 23 Feb 2026 devaluation; Emirates 650:250). Holding a Platinum Charge too gives 500:250."
+ },
+ {
+  "id": "hsbc-premier",
+  "name": "HSBC Premier MC",
+  "status": "open",
+  "eligibility": "HSBC Premier clients only.",
+  "points_currency": "HSBC Reward points",
+  "earn_block": "Per transaction: amount x 1 plus amount x 3.2 (SGD) or x 5.9 (FCY), each rounded to the nearest whole point",
+  "base": {
+   "local_mpd": 1.68,
+   "fcy_mpd": 2.76
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2.76 mpd on overseas education fees paid in FCY",
+    "categories": [
+     "bills"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.76,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Education MCCs 8211, 8220, 8241, 8244, 8249, 8299 only, charged in FCY: 6.9 points per S$1 (2.3 mpd to KrisFlyer). Backdated to 23 Jul 2026. Card is for HSBC Premier clients only.",
+    "excludes": "Other bills (utilities, insurance, government); SGD or DCC education; universities billed as government (MCC 9399); HSBC Premier USD Mastercard."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Donations, SGD education, government, hospitals, insurance, professional services (e.g. Google/Facebook ads, AWS), real estate agents, utilities, GrabPay top-ups; CardUp, ipaymy, RentHero.",
+  "after_cap": "No caps; all eligible spend earns the base rate.",
+  "points": {
+   "pooling": true,
+   "expiry": "37 months",
+   "conversion_fee": "Waived until further notice",
+   "min_conversion": "10,000 miles, then blocks of 2 miles",
+   "transfer_partners": 20
+  },
+  "sources": [
+   {
+    "url": "https://www.hsbc.com.sg/credit-cards/products/premier-mastercard/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.4 KrisFlyer mpd local (4.2x points), 2.3 mpd overseas and overseas education; Premier only"
+   },
+   {
+    "url": "https://milelion.com/2026/07/22/review-hsbc-premier-mastercard/",
+    "type": "review",
+    "date": "2026-07-29",
+    "what": "Review: 4.2x/6.9x points, partner ratios, rounding, exclusions"
+   },
+   {
+    "url": "https://milelion.com/2026/09/18/hsbc-premier-mastercard-now-earns-miles-on-overseas-education/",
+    "type": "news",
+    "date": "2026-09-18",
+    "what": "Overseas education in FCY earns 6.9x, MCCs, backdated to 23 Jul 2026"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "Overseas education paid in FCY now earns the FCY rate (announced Sep 2026, backdated to 23 Jul 2026).",
+  "open_questions": "Base assumes partners at 25,000 points : 10,000 miles; KrisFlyer is 30,000:10,000 (1.4/2.3 mpd), worst partner 0.84/1.38. Eligibility: HSBC Premier relationship (TRB S$200,000 waives the fee); the schema has no card-level conditions field."
+ },
+ {
+  "id": "ocbc-premier-vi",
+  "name": "OCBC Premier VI",
+  "status": "open",
+  "eligibility": "OCBC Premier Banking customers only.",
+  "points_currency": "OCBC$",
+  "earn_block": "S$5 per transaction, rounded down",
+  "base": {
+   "local_mpd": 1.28,
+   "fcy_mpd": 2.24
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Donations, education, government, insurance, real estate, utilities, parking, tolls, AXS/SAM, wallet top-ups (GrabPay, ShopeePay, EZ-Link), public hospitals and polyclinics; SimplyGo and taxis or ride-hailing other than Comfort, CityCab, Grab, Gojek, Trans-Cab, SMRT/Premier/Prime Taxi. Private hospitals (Mount Elizabeth, Gleneagles etc.) do earn.",
+  "after_cap": "No caps; all eligible spend earns the base rate.",
+  "points": {
+   "pooling": true,
+   "expiry": "24 months (to end of 24th calendar month)",
+   "conversion_fee": "S$25",
+   "min_conversion": "25,000 OCBC$ (10,000 KrisFlyer miles); 10,000 OCBC$ for other partners",
+   "transfer_partners": 9
+  },
+  "sources": [
+   {
+    "url": "https://www.ocbc.com/premier-banking/our-solutions/cards/premier-visa-infinite",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 16 OCBC$ per S$5 SGD, 28 OCBC$ per S$5 FCY; Premier Banking only; no fee"
+   },
+   {
+    "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf",
+    "type": "bank",
+    "date": "2026-11-04",
+    "what": "OCBC rewards exclusion list (updated 4 Nov 2026), incl. transport MCC 4111/4121/4131 clause"
+   },
+   {
+    "url": "https://milelion.com/2026/07/26/review-ocbc-premier-visa-infinite/",
+    "type": "review",
+    "date": "2026-07-26",
+    "what": "Review: 1.28/2.24 mpd, S$5 blocks, transfer ratios and fee"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "OCBC's exclusion list (updated 4 Nov 2026) names this card in the transport clause: SimplyGo and non-whitelisted taxis earn nothing. The review didn't mention it; start date unknown.",
+  "open_questions": "Eligibility: OCBC Premier Banking customers only (AUM S$350,000 per the review); the schema has no card-level conditions field. mpd uses the KrisFlyer ratio (25,000 OCBC$ : 10,000 miles)."
+ },
+ {
+  "id": "amex-pps",
+  "name": "AMEX PPS",
+  "status": "open",
+  "eligibility": "Singapore Airlines PPS Club members only.",
+  "points_currency": "KrisFlyer miles (credited directly)",
+  "earn_block": "S$10 blocks of cumulative eligible spend, calculated at the end of each calendar month (AMEX page)",
+  "base": {
+   "local_mpd": 1.5,
+   "fcy_mpd": 1.5
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2 mpd on FCY spend above S$3,800 a calendar month",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 3800,
+     "period": "calendar_month",
+     "counts": "Eligible FCY spend only; SGD spend does not count"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Marginal: only FCY spend above S$3,800 in the month earns 2 mpd; the first S$3,800 earns 1.5 mpd. Card is for PPS Club members only.",
+    "excludes": "SGD spend (flat 1.5 mpd, no tier); the usual AMEX exclusions."
+   },
+   {
+    "label": "2 mpd on Singapore Airlines, Scoot, KrisShop and Pelago",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Singapore Airlines",
+     "Scoot",
+     "KrisShop",
+     "Pelago"
+    ],
+    "mpd": 2.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Uncapped. Buy direct: singaporeair.com/app/phone, flyscoot.com/app, KrisShop onboard or krisshop.com, pelago.com/app. Tickets must start in Singapore and be paid in SGD.",
+    "excludes": "KrisShop or Pelago bought via Kris+; SIA/Scoot tickets not bought direct."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Insurance, utilities, SimplyGo/BUS/MRT, SPC petrol stations, public hospitals and polyclinics, education, charity, SingPost/SAM bill payments, wallet top-ups (GrabPay, ShopeePay), instalment plans.",
+  "after_cap": "No caps. FCY spend fills the S$3,800 monthly threshold at 1.5 mpd before the higher FCY rate starts.",
+  "points": {
+   "pooling": null,
+   "expiry": "3 years (KrisFlyer miles, to end of month)",
+   "conversion_fee": "None (credited to KrisFlyer monthly)",
+   "min_conversion": "N/A",
+   "transfer_partners": 1
+  },
+  "sources": [
+   {
+    "url": "https://www.americanexpress.com/sg/credit-cards/singapore-airlines-pps-club/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.5 mpd SGD; FCY 1.5 mpd to S$3,800 a month, 2 mpd above; 2 mpd SIA Group; S$10 blocks"
+   },
+   {
+    "url": "https://milelion.com/2026/11/09/amex-solitaire-pps-and-pps-cards-increase-earn-rates-to-1-5-mpd/",
+    "type": "news",
+    "date": "2026-11-09",
+    "what": "Rates raised to 1.5 mpd from 1 Nov 2026; marginal FCY tier"
+   },
+   {
+    "url": "https://suitesmile.com/blog/2026/11/02/amex-krisflyer-ascend-earn-rate-hilton-changes-2026/",
+    "type": "news",
+    "date": "2026-11-02",
+    "what": "Old vs new rates, effective 1 Nov 2026"
+   },
+   {
+    "url": "https://milelion.com/2026/07/19/review-amex-pps-credit-card/",
+    "type": "review",
+    "date": "2026-10-30",
+    "what": "Review: pre-change rates, SIA Group terms, exclusion list"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "From 1 Nov 2026: SGD spend is a flat 1.5 mpd (was 1.3, or 1.4 above S$3,800); FCY 1.5 mpd up to S$3,800 a month (was 1.3), 2 mpd above unchanged. SGD no longer has a tier.",
+  "open_questions": "Rounding: AMEX page says S$10 blocks of cumulative monthly spend; the pre-change review described per-transaction rounding. Card T&Cs PDF not checked. SIA Group spend must be SGD, so it can't count toward the FCY threshold."
+ },
+ {
+  "id": "amex-sol-pps",
+  "name": "AMEX Solitaire PPS",
+  "status": "open",
+  "eligibility": "Principal Solitaire PPS members only.",
+  "points_currency": "KrisFlyer miles (credited directly)",
+  "earn_block": "S$10 blocks of cumulative eligible spend, calculated at the end of each calendar month (AMEX page)",
+  "base": {
+   "local_mpd": 1.5,
+   "fcy_mpd": 1.5
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2.4 mpd on FCY spend above S$3,800 a calendar month",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.4,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 3800,
+     "period": "calendar_month",
+     "counts": "Eligible FCY spend only; SGD spend does not count"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Marginal: only FCY spend above S$3,800 in the month earns 2.4 mpd; the first S$3,800 earns 1.5 mpd. Card is for principal Solitaire PPS members only.",
+    "excludes": "SGD spend (flat 1.5 mpd, no tier); the usual AMEX exclusions."
+   },
+   {
+    "label": "2 mpd on Singapore Airlines, Scoot, KrisShop and Pelago",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Singapore Airlines",
+     "Scoot",
+     "KrisShop",
+     "Pelago"
+    ],
+    "mpd": 2.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Uncapped. Buy direct: singaporeair.com/app/phone, flyscoot.com/app, KrisShop onboard or krisshop.com, pelago.com/app. Tickets must start in Singapore and be paid in SGD.",
+    "excludes": "KrisShop or Pelago bought via Kris+; SIA/Scoot tickets not bought direct."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Insurance, utilities, SimplyGo/BUS/MRT, SPC petrol stations, public hospitals and polyclinics, education, charity, SingPost/SAM bill payments, wallet top-ups (GrabPay, ShopeePay), instalment plans.",
+  "after_cap": "No caps. FCY spend fills the S$3,800 monthly threshold at 1.5 mpd before the higher FCY rate starts.",
+  "points": {
+   "pooling": null,
+   "expiry": "3 years (KrisFlyer miles, to end of month)",
+   "conversion_fee": "None (credited to KrisFlyer monthly)",
+   "min_conversion": "N/A",
+   "transfer_partners": 1
+  },
+  "sources": [
+   {
+    "url": "https://www.americanexpress.com/sg/credit-cards/singapore-airlines-solitaire-pps-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.5 mpd SGD; FCY 1.5 mpd to S$3,800 a month, 2.4 mpd above; 2 mpd SIA Group; S$10 blocks"
+   },
+   {
+    "url": "https://milelion.com/2026/11/09/amex-solitaire-pps-and-pps-cards-increase-earn-rates-to-1-5-mpd/",
+    "type": "news",
+    "date": "2026-11-09",
+    "what": "Rates raised to 1.5 mpd from 1 Nov 2026; marginal FCY tier"
+   },
+   {
+    "url": "https://suitesmile.com/blog/2026/11/02/amex-krisflyer-ascend-earn-rate-hilton-changes-2026/",
+    "type": "news",
+    "date": "2026-11-02",
+    "what": "Old vs new rates, effective 1 Nov 2026"
+   },
+   {
+    "url": "https://milelion.com/2026/06/28/review-amex-solitaire-pps-credit-card/",
+    "type": "review",
+    "date": "2026-10-30",
+    "what": "Review: pre-change rates, SIA Group terms, exclusion list"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "From 1 Nov 2026: SGD spend is a flat 1.5 mpd (was 1.3, or 1.5 above S$3,800); FCY 1.5 mpd up to S$3,800 a month (was 1.3), 2.4 mpd above unchanged. SGD no longer has a tier.",
+  "open_questions": "Rounding: AMEX page says S$10 blocks of cumulative monthly spend; the pre-change review described per-transaction rounding. Card T&Cs PDF not checked. SIA Group spend must be SGD, so it can't count toward the FCY threshold."
+ },
+ {
+  "id": "dbs-vantage",
+  "name": "DBS Vantage",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "DBS Points",
+  "earn_block": "Per transaction: amount / 5 x 3.5 (SGD) or x 5.5 (FCY) DBS Points, rounded down",
+  "base": {
+   "local_mpd": 1.4,
+   "fcy_mpd": 2.2
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Donations, education, government, hospitals, insurance, real estate agents, utilities, parking, tolls, betting, AXS/SAM, wallet top-ups (GrabPay, YouTrip, EZ-Link, ShopeePay).",
+  "after_cap": "No caps; all eligible spend earns the base rate.",
+  "points": {
+   "pooling": true,
+   "expiry": "3 years, to quarter end (36-39 months)",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "5,000 DBS Points (10,000 miles)",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.dbs.com.sg/i-bank/cards/credit-cards/dbs-vantage-visa-infinite-card",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.4 miles per S$1 local, 2.2 miles per S$1 FCY"
+   },
+   {
+    "url": "https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf",
+    "type": "bank",
+    "date": "2026-09-30",
+    "what": "Clause 2.8 exclusions; 2.3(d) still shows the old 3.75 points per S$5 local"
+   },
+   {
+    "url": "https://milelion.com/2026/11/21/review-dbs-vantage-card/",
+    "type": "review",
+    "date": "2026-11-30",
+    "what": "Review: 1.4/2.2 mpd after the 2 Nov 2026 cut, rounding, points"
+   },
+   {
+    "url": "https://milelion.com/2026/09/29/dbs-vantage-card-cuts-local-earn-rates-to-1-4-mpd-adds-free-limo-rides-and-annual-fee-waiver/",
+    "type": "news",
+    "date": "2026-09-29",
+    "what": "Local rate cut from 1.5 to 1.4 mpd from 2 Nov 2026"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "DBS Rewards T&Cs (last updated Sep 2026) still list 3.75 points per S$5 local (1.5 mpd); the card page confirms 1.4 mpd. Switching to cashback (1.4%/2.2%) converts all existing points."
+ },
+ {
+  "id": "citi-prestige",
+  "name": "Citi Prestige",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "Citi ThankYou points",
+  "earn_block": "S$1 per transaction, rounded down; points rounded to the nearest whole",
+  "base": {
+   "local_mpd": 1.3,
+   "fcy_mpd": 2.0
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Donations, education, government, hospitals, insurance, professional services and membership organisations, quasi-cash, real estate agents, utilities, wallet top-ups (YouTrip, GrabPay).",
+  "after_cap": "No caps; all eligible spend earns the base rate.",
+  "points": {
+   "pooling": false,
+   "expiry": "No expiry (while the card is open)",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "25,000 ThankYou points (10,000 miles)",
+   "transfer_partners": 11
+  },
+  "sources": [
+   {
+    "url": "https://www.citibank.com.sg/credit-cards/rewards/prestige-credit-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 3.25 TY points per S$1 local, 5 per S$1 FCY, no limit; Relationship Bonus tiers"
+   },
+   {
+    "url": "https://www.citibank.com.sg/pdf/citi-thankyou-rewards-tncs.pdf",
+    "type": "bank",
+    "date": "2026-03-01",
+    "what": "Points transfer: S$27.25 fee, 10,000-mile blocks"
+   },
+   {
+    "url": "https://milelion.com/2026/08/22/review-citi-prestige-card/",
+    "type": "review",
+    "date": "2026-10-17",
+    "what": "Review: 1.3/2 mpd, rounding, exclusions, Relationship Bonus maths"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Not modelled: Relationship Bonus of 5-15% (15-30% for Citigold) by tenure, paid on annual spend at each card anniversary; adds about 0.02-0.12 mpd."
+ },
+ {
+  "id": "ocbc-voyage",
+  "name": "OCBC VOYAGE",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "VOYAGE Miles",
+  "earn_block": "S$5 per transaction, rounded down; miles rounded to the nearest whole",
+  "base": {
+   "local_mpd": 1.3,
+   "fcy_mpd": 2.2
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Donations, education, government, insurance, real estate, utilities, parking, tolls, AXS/SAM, wallet top-ups (GrabPay, ShopeePay, EZ-Link), public hospitals and polyclinics; SimplyGo and taxis or ride-hailing other than Comfort, CityCab, Grab, Gojek, Trans-Cab, SMRT/Premier/Prime Taxi. Private hospitals (Mount Elizabeth, Gleneagles etc.) do earn.",
+  "after_cap": "No caps; all eligible spend earns the base rate.",
+  "points": {
+   "pooling": false,
+   "expiry": "No expiry",
+   "conversion_fee": "S$25 (waived for non-KrisFlyer partners until further notice)",
+   "min_conversion": "1 VOYAGE Mile to KrisFlyer; 1,000 to other partners",
+   "transfer_partners": 9
+  },
+  "sources": [
+   {
+    "url": "https://www.ocbc.com/personal-banking/cards/voyage-credit-card",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.3 VOYAGE Miles per S$1 local, 2.2 per S$1 FCY, no minimum spend"
+   },
+   {
+    "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/personal/pdf/cards/ocbc-cards-rewards-transaction-exclusion-list.pdf",
+    "type": "bank",
+    "date": "2026-11-04",
+    "what": "OCBC rewards exclusion list (updated 4 Nov 2026), incl. transport and private-hospital clauses"
+   },
+   {
+    "url": "https://milelion.com/2026/12/03/review-ocbc-voyage-card/",
+    "type": "review",
+    "date": "2026-12-03",
+    "what": "Review: 1.3/2.2 mpd, S$5 blocks, exclusions, transfer partners"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "OCBC's card page says the S$498 fee is not waivable; the review calls the S$60,000-spend waiver unofficial."
+ },
+ {
+  "id": "sc-vi",
+  "name": "StanChart Visa Infinite",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "SC Rewards Points (360 Rewards)",
+  "earn_block": "S$1 (points rounded to the nearest whole number per transaction)",
+  "base": {
+   "local_mpd": 1.0,
+   "fcy_mpd": 1.0
+  },
+  "fcy_fee_pct": 3.5,
+  "rules": [
+   {
+    "label": "1.4 mpd on SGD spend with S$2,000 spend per statement cycle",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 1.4,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 2000,
+     "period": "statement_month",
+     "counts": "all eligible SGD and FCY spend on the card, incl. SC EasyBill and the tax payment facility"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Once S$2,000 posts in the statement cycle, 1.4 mpd applies from the first dollar. Bonus points credited within 5 days after the cycle ends; blocked cards get no bonus.",
+    "excludes": "Spend that earns no points (see no_earn)."
+   },
+   {
+    "label": "3 mpd on FCY spend with S$2,000 spend per statement cycle",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 3.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 2000,
+     "period": "statement_month",
+     "counts": "all eligible SGD and FCY spend on the card, incl. SC EasyBill and the tax payment facility"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Same S$2,000 statement-cycle threshold as the SGD step-up; 3 mpd applies from the first dollar. 3.5% FCY fee.",
+    "excludes": "Spend that earns no points (see no_earn)."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Charitable donations, education, government services, hospitals, insurance premiums, utilities, GrabPay and YouTrip top-ups.",
+  "after_cap": "No caps. Below S$2,000 per statement cycle all spend earns 1 mpd.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry while the card is active",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "25,000 points (10,000 miles)",
+   "transfer_partners": 2
+  },
+  "sources": [
+   {
+    "url": "https://www.sc.com/sg/credit-cards/visa-infinite-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page (says correct as of Sep 2026): 1.4/3 mpd with S$2,000 per statement cycle, else 1 mpd"
+   },
+   {
+    "url": "https://milelion.com/2026/07/20/review-standard-chartered-visa-infinite-card/",
+    "type": "review",
+    "date": "2026-08-25",
+    "what": "Review: rounding, exclusions, points, what counts toward S$2,000"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Pooling is within StanChart Tier 1 cards only (Beyond, Journey, Visa Infinite, Priority Banking VI)."
+ },
+ {
+  "id": "sc-beyond",
+  "name": "StanChart Beyond",
+  "status": "open",
+  "eligibility": "Higher tiers need StanChart Priority Banking or Priority Private (see rules).",
+  "points_currency": "SC Rewards Points (360 Rewards)",
+  "earn_block": "S$1 (points rounded to the nearest whole number per transaction)",
+  "base": {
+   "local_mpd": 1.5,
+   "fcy_mpd": 3.0
+  },
+  "fcy_fee_pct": 3.5,
+  "rules": [
+   {
+    "label": "2 mpd on SGD spend for Priority Banking or Priority Private clients",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.0,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": "StanChart Priority Banking or Priority Private client",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Requires StanChart Priority Banking (AUM at least S$200,000) or Priority Private (AUM at least S$1.5M) at month-end. Extra miles credited next statement cycle. No minimum spend.",
+    "excludes": "Regular (non-Priority) cardholders earn the 1.5 mpd base."
+   },
+   {
+    "label": "3.5 mpd on FCY spend for Priority Banking clients",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 3.5,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": "StanChart Priority Banking client",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Requires StanChart Priority Banking (AUM at least S$200,000) at month-end; extra miles credited next statement cycle. No minimum spend or cap.",
+    "excludes": "Regular cardholders earn the 3 mpd base."
+   },
+   {
+    "label": "4 mpd on FCY spend for Priority Private clients",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": "StanChart Priority Private client",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Requires StanChart Priority Private (AUM at least S$1.5M) at month-end; extra miles credited next statement cycle. No minimum spend or cap.",
+    "excludes": "Priority Banking earns 3.5 mpd; Regular earns 3 mpd."
+   },
+   {
+    "label": "8 mpd on overseas (FCY) dining for Priority Private clients",
+    "categories": [
+     "dining"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 8.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": "StanChart Priority Private client",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Requires StanChart Priority Private (AUM at least S$1.5M) at month-end. Dining is MCC 5811-5814 (per The MileLion; the bank page doesn't define it). Uncapped.",
+    "excludes": "SGD dining; Priority Banking and Regular cardholders."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Charitable donations, education, government services, hospitals, insurance premiums, utilities, GrabPay and YouTrip top-ups.",
+  "after_cap": "No caps. If the AUM is not held at month-end, PB/PP cardholders earn the Regular rates (1.5/3 mpd).",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry while the card is active",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "25,000 points (10,000 miles)",
+   "transfer_partners": 2
+  },
+  "sources": [
+   {
+    "url": "https://www.sc.com/sg/credit-cards/beyond-credit-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: Regular 1.5/3, PB 2/3.5, PP 2/4 and 8 mpd overseas dining; no earning cap; PB S$200K, PP S$1.5M"
+   },
+   {
+    "url": "https://milelion.com/2026/02/08/review-standard-chartered-beyond-card/",
+    "type": "review",
+    "date": "2026-09-30",
+    "what": "Review: dining MCCs, crediting, exclusions, annual investment/deposit rule"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "From the 2nd card year, PB/PP clients must make one eligible investment or deposit a year to keep the higher rates (T&C clause 7, per review). A tier change takes effect from the next statement cycle."
+ },
+ {
+  "id": "uob-vi-metal",
+  "name": "UOB Visa Infinite Metal",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "UNI$",
+  "earn_block": "S$5 per transaction, rounded down (then UNI$ rounded down)",
+  "base": {
+   "local_mpd": 1.4,
+   "fcy_mpd": 2.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Utilities, hospitals, insurance, donations, government and tax, bill payments, Shell and SPC petrol stations, parking, wallet and EZ-Link top-ups, rentals via agents. Education does earn.",
+  "after_cap": "No caps.",
+  "points": {
+   "pooling": true,
+   "expiry": "2 years from the end of the quarter earned",
+   "conversion_fee": "Waived",
+   "min_conversion": "5,000 UNI$ (10,000 miles)",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.uob.com.sg/personal/cards/credit/visa-infinite/pdf/VI-Metal-Pdt-TnC.pdf",
+    "type": "bank",
+    "date": "2026-05-31",
+    "what": "Card T&Cs (version May 2026): UNI$3.5/UNI$6 per S$5, overseas definition, exclusions"
+   },
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/personal/cards/rewardsplus_tnc.pdf",
+    "type": "bank",
+    "date": "2026-06-14",
+    "what": "Clause 8.2 UNI$3.5/UNI$6 per S$5; 2-year expiry; conversion fee waived"
+   },
+   {
+    "url": "https://milelion.com/2026/06/09/review-uob-visa-infinite-metal-card/",
+    "type": "review",
+    "date": "2026-11-17",
+    "what": "Review: rounding, education earning, points"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Caveat: FCY earns 2.4 mpd only if processed outside Singapore; FCY or SGD charged through a Singapore payment gateway earns 1.4 mpd."
+ },
+ {
+  "id": "maybank-vi",
+  "name": "Maybank Visa Infinite",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "TREATS Points",
+  "earn_block": "S$5 per transaction, rounded down",
+  "base": {
+   "local_mpd": 1.2,
+   "fcy_mpd": 2.0
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "3.2 mpd on FCY spend with S$4,000 spend per calendar month",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 3.2,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 4000,
+     "period": "calendar_month",
+     "counts": "all TREATS-earning SGD and FCY spend, principal and supplementary combined, by posting date"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Once S$4,000 is spent in the calendar month, 3.2 mpd applies to all FCY spend from the first dollar. Bonus credited the following month. Uncapped.",
+    "excludes": "SGD spend stays at 1.2 mpd."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Donations, government services, betting, brokerage, wallet top-ups (GrabPay, YouTrip), utilities (from 1 Dec 2025). Insurance earns base rate on up to S$3,000/month; hospitals and education earn base.",
+  "after_cap": "No caps. Below S$4,000 per calendar month FCY earns 2 mpd.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry (Rewards Infinite)",
+   "conversion_fee": "S$27.25",
+   "min_conversion": "25,000 points (10,000 KrisFlyer miles); 12,500 for Asia Miles or Enrich",
+   "transfer_partners": 4
+  },
+  "sources": [
+   {
+    "url": "https://milelion.com/2026/11/15/review-maybank-visa-infinite-card/",
+    "type": "review",
+    "date": "2026-11-16",
+    "what": "Review: 1.2 mpd local, 2/3.2 mpd FCY tiers, S$5 blocks, exclusions, insurance"
+   },
+   {
+    "url": "https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-visa-infinite-card.page",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page and FCY T&C PDF: blocked automated fetching (403/503); not checked"
+   }
+  ],
+  "verified": "review_only",
+  "changes_since_review": null,
+  "open_questions": "Maybank's site blocked fetching, so tiers are from the review only. Unclear whether insurance premiums count toward the S$4,000. Maybank caps total holdings at 5M TREATS points."
+ },
+ {
+  "id": "amex-plat-charge",
+  "name": "AMEX Platinum Charge",
+  "status": "open",
+  "eligibility": null,
+  "points_currency": "Membership Rewards points",
+  "earn_block": "S$1.60 per transaction, rounded down",
+  "base": {
+   "local_mpd": 0.625,
+   "fcy_mpd": 0.625
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "6.25 mpd at 10Xcelerator partners (enrolled)",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Maison 21G",
+     "ba&sh",
+     "Brunello Cucinelli",
+     "Emporio Armani",
+     "Emporio Armani Junior",
+     "Fred Perry",
+     "Giorgio Armani",
+     "KEVIN SEAH",
+     "Manolo Blahnik",
+     "Stone Island",
+     "Flutes Restaurant & Bar",
+     "Grand Cru",
+     "Malt & Wine Asia",
+     "PARKROYAL COLLECTION Marina Bay",
+     "PARKROYAL COLLECTION Pickering",
+     "Venchi",
+     "1918 Heritage Bar",
+     "1-Alfaro",
+     "1-Atico",
+     "Botanico",
+     "Camille",
+     "il Giardino",
+     "Kaarla",
+     "Monti",
+     "Oumi",
+     "Sol & Luna",
+     "The Summerhouse",
+     "UNA",
+     "Wildseed Bar",
+     "Wildseed Bar & Grill",
+     "Wildseed Cafe",
+     "Wildseed Cafe at Imbiah",
+     "B1 Florist",
+     "Blissfulthots",
+     "Frette",
+     "LOY Contemporary Art Gallery",
+     "Masterpiece Insurance by Chubb",
+     "Miele",
+     "My Gadget Insurance by Chubb",
+     "Royal Albatross",
+     "Samsonite",
+     "Steinway Gallery",
+     "Silky Miracle",
+     "Baume & Mercier",
+     "Breitling",
+     "IWC",
+     "Montblanc",
+     "Panerai",
+     "Piaget",
+     "Roger Dubuis",
+     "Tag Heuer"
+    ],
+    "mpd": 6.25,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": {
+     "spend": 16000,
+     "period": "calendar_year",
+     "bucket": "amex-plat-charge-10x"
+    },
+    "min_spend": null,
+    "requires": "Enrol in 10Xcelerator each year",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2026-12-31",
+    "conditions": "20 MR per S$1.60 at 10Xcelerator partners in Singapore. Annual enrolment required; cap shared with supplementary cards. Bank T&Cs say the bonus expires after 31 Dec 2026 unless extended.",
+    "excludes": "Payments via Kris+, PayPal or other third-party processors."
+   },
+   {
+    "label": "3.125 mpd at 10Xcelerator partners (no enrolment, uncapped)",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Maison 21G",
+     "ba&sh",
+     "Brunello Cucinelli",
+     "Emporio Armani",
+     "Emporio Armani Junior",
+     "Fred Perry",
+     "Giorgio Armani",
+     "KEVIN SEAH",
+     "Manolo Blahnik",
+     "Stone Island",
+     "Flutes Restaurant & Bar",
+     "Grand Cru",
+     "Malt & Wine Asia",
+     "PARKROYAL COLLECTION Marina Bay",
+     "PARKROYAL COLLECTION Pickering",
+     "Venchi",
+     "1918 Heritage Bar",
+     "1-Alfaro",
+     "1-Atico",
+     "Botanico",
+     "Camille",
+     "il Giardino",
+     "Kaarla",
+     "Monti",
+     "Oumi",
+     "Sol & Luna",
+     "The Summerhouse",
+     "UNA",
+     "Wildseed Bar",
+     "Wildseed Bar & Grill",
+     "Wildseed Cafe",
+     "Wildseed Cafe at Imbiah",
+     "B1 Florist",
+     "Blissfulthots",
+     "Frette",
+     "LOY Contemporary Art Gallery",
+     "Masterpiece Insurance by Chubb",
+     "Miele",
+     "My Gadget Insurance by Chubb",
+     "Royal Albatross",
+     "Samsonite",
+     "Steinway Gallery",
+     "Silky Miracle",
+     "Baume & Mercier",
+     "Breitling",
+     "IWC",
+     "Montblanc",
+     "Panerai",
+     "Piaget",
+     "Roger Dubuis",
+     "Tag Heuer"
+    ],
+    "mpd": 3.125,
+    "currency": "sgd",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "10 MR per S$1.60 at 10Xcelerator partners in Singapore; no enrolment needed, no cap. This is what spend above S$16,000 a year earns.",
+    "excludes": "Payments via third-party processors."
+   },
+   {
+    "label": "1.56 mpd on Singapore Airlines and Scoot flights",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "Singapore Airlines",
+     "Scoot"
+    ],
+    "mpd": 1.5625,
+    "currency": "any",
+    "channel": "any",
+    "cap": null,
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "5 MR per S$1.60 on SIA and Scoot tickets bought direct (website or app). Uncapped.",
+    "excludes": "Tickets bought through travel agents or OTAs."
+   },
+   {
+    "label": "2.19 mpd on FCY spend (enrolled promo, first S$15,000)",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 2.1875,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": {
+     "spend": 15000,
+     "period": "promo",
+     "bucket": "amex-plat-charge-fcy-promo"
+    },
+    "min_spend": null,
+    "requires": "Enrol in the FCY promo",
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": "2027-02-22",
+    "conditions": "Enrolment required. 7 MR per S$1.60 on the first S$15,000 of FCY spend, 23 Feb 2026 to 22 Feb 2027 (advertised as 2.2 mpd).",
+    "excludes": "SGD spend."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Insurance (unless bought via AMEX), SPC petrol, Singapore bus/MRT, wallet top-ups, utilities, public hospitals, SingPost/AXS bill payments. Education and donations earn.",
+  "after_cap": "10Xcelerator spend above S$16,000 a year earns 3.125 mpd; FCY spend above S$15,000 (or after 22 Feb 2027) earns 0.625 mpd.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry while the card is active",
+   "conversion_fee": "None",
+   "min_conversion": "500 MR points (250 miles)",
+   "transfer_partners": 10
+  },
+  "sources": [
+   {
+    "url": "https://www.americanexpress.com/sg/credit-cards/platinum-card/",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 2 MR/S$1.60 base, 7 MR/S$1.60 FCY on first S$15K for 12 months from Feb 2026, 5 MR on SIA/Scoot"
+   },
+   {
+    "url": "https://www.americanexpress.com/sg/benefits/promotions/shopping/10Xcelerator/10Xcelerator.html",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "10Xcelerator T&Cs: 20 MR/S$1.60 enrolled up to S$16K per calendar year, 10 MR otherwise; bonus expires 31 Dec 2026; partner list"
+   },
+   {
+    "url": "https://milelion.com/2026/03/07/review-american-express-platinum-charge/",
+    "type": "review",
+    "date": "2026-03-07",
+    "what": "Review: mpd conversion (2 MR = 1 mile), exclusions, points"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": "10Xcelerator partner list changed: Sabon gone, 1-Alfaro added. The 10Xcelerator bonus rate ends 31 Dec 2026 unless AMEX extends it; 2027 needs fresh enrolment.",
+  "open_questions": "mpd assumes the review's 2 MR = 1 mile. AMEX's own 10Xcelerator page equates 62,500 MR to 28,250 miles (about 2.21 MR per mile), which would lower every rate."
+ },
+ {
+  "id": "dcs-imperium",
+  "name": "DCS Imperium",
+  "status": "open",
+  "eligibility": "By invitation only.",
+  "points_currency": "Imperium Points",
+  "earn_block": "S$1 (rounding not published)",
+  "base": {
+   "local_mpd": 1.6,
+   "fcy_mpd": 2.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "4 mpd on FCY spend with S$4,000 FCY spend per calendar month",
+    "categories": [
+     "all"
+    ],
+    "excludes_categories": [],
+    "merchants": [],
+    "mpd": 4.0,
+    "currency": "fcy",
+    "channel": "any",
+    "cap": null,
+    "min_spend": {
+     "amount": 4000,
+     "period": "calendar_month",
+     "counts": "FCY (non-SGD) retail spend only"
+    },
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Card is by invitation only. With S$4,000 FCY in a calendar month, 4 mpd (10X points) applies from the first dollar; uncapped.",
+    "excludes": "SGD spend (1.6 mpd); SGD spend does not count toward the S$4,000."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Amaze, charitable donations, education, government services, hospitals, insurance premiums, wallet top-ups (GrabPay, YouTrip), utilities.",
+  "after_cap": "No caps. Below S$4,000 FCY per calendar month FCY earns 2.4 mpd.",
+  "points": {
+   "pooling": false,
+   "expiry": "No expiry while the card is valid",
+   "conversion_fee": null,
+   "min_conversion": "25,000 points (10,000 miles)",
+   "transfer_partners": 1
+  },
+  "sources": [
+   {
+    "url": "https://cards.dcscc.com/imperium",
+    "type": "bank",
+    "date": "2026-12-06",
+    "what": "Card page: 1.6 mpd local, 6X (2.4 mpd) FCY, +4X with S$4,000 FCY per calendar month; invitation only"
+   },
+   {
+    "url": "https://milelion.com/2026/07/30/review-dcs-imperium-card/",
+    "type": "review",
+    "date": "2026-07-30",
+    "what": "Review: exclusions, points, KrisFlyer only"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Rounding, conversion fee and transfer time not published. Members can hold at most 2M Imperium Points (800,000 miles)."
+ },
+ {
+  "id": "citi-ultima",
+  "name": "Citi ULTIMA",
+  "status": "open",
+  "eligibility": "By invitation only.",
+  "points_currency": "Citi ThankYou Points",
+  "earn_block": "S$1",
+  "base": {
+   "local_mpd": 1.6,
+   "fcy_mpd": 2.0
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Education, government (incl. parking), insurance, non-profits, bill payments, financial institutions, gambling, wallet top-ups, transit (incl. SimplyGo), utilities, real estate agents. Hospitals earn.",
+  "after_cap": "No caps.",
+  "points": {
+   "pooling": false,
+   "expiry": "No expiry",
+   "conversion_fee": "Waived",
+   "min_conversion": "25,000 points (10,000 miles), in 10,000-mile blocks",
+   "transfer_partners": 11
+  },
+  "sources": [
+   {
+    "url": "https://www.citibank.com.sg/pdf/new-citibank-ultima-visa-cardmembers-agreement.pdf",
+    "type": "bank",
+    "date": "2025-05-01",
+    "what": "Cardmember agreement (effective 1 May 2025): 4 points per S$1, +1 for FCY; exclusions; no expiry"
+   },
+   {
+    "url": "https://www.citibank.com.sg/pdf/citi-thankyou-rewards-tncs.pdf",
+    "type": "bank",
+    "date": "2026-03-01",
+    "what": "Points transfer: S$27.25 fee waived for ULTIMA; 10,000-mile blocks"
+   },
+   {
+    "url": "https://milelion.com/2026/11/10/review-citi-ultima-credit-card/",
+    "type": "review",
+    "date": "2026-11-10",
+    "what": "Review: 1.6/2 mpd, partners, hospitals earn"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Invite-only card; status kept 'open'. Rounding conflicts: agreement says points are rounded to the nearest point; review says spend is rounded down to S$1. No card page found newer than the May 2025 agreement."
+ },
+ {
+  "id": "dbs-insignia",
+  "name": "DBS Insignia",
+  "status": "open",
+  "eligibility": "By invitation only.",
+  "points_currency": "DBS Points",
+  "earn_block": "S$5 (points = spend / 5 x rate, rounded down; spend itself not rounded)",
+  "base": {
+   "local_mpd": 1.6,
+   "fcy_mpd": 2.0
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [],
+  "choose": null,
+  "no_earn": "Charitable donations, education, government services, hospitals, insurance, wallet top-ups (GrabPay, YouTrip), utilities, AXS and SAM bill payments, tolls.",
+  "after_cap": "No caps.",
+  "points": {
+   "pooling": true,
+   "expiry": "No expiry",
+   "conversion_fee": "Waived",
+   "min_conversion": "5,000 DBS Points (10,000 miles)",
+   "transfer_partners": 4
+  },
+  "sources": [
+   {
+    "url": "https://www.dbs.com.sg/iwov-resources/pdf/cards/rewards_programme_tnc.pdf",
+    "type": "bank",
+    "date": "2026-09-30",
+    "what": "Clause 2.3(b): 4 DBS Points per S$5 local, 5 per S$5 overseas; 2.12 no expiry; 2.8 exclusions"
+   },
+   {
+    "url": "https://milelion.com/2026/04/25/review-dbs-insignia-credit-card/",
+    "type": "review",
+    "date": "2026-05-20",
+    "what": "Review: rounding, exclusions, conversion fee waiver"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "DBS Insignia card page returned 404; rates checked in the DBS Rewards T&Cs instead. Points pool for redemption but not on cancellation."
+ },
+ {
+  "id": "uob-reserve",
+  "name": "UOB Reserve",
+  "status": "open",
+  "eligibility": "By invitation only.",
+  "points_currency": "UNI$",
+  "earn_block": "S$5 per transaction, rounded down (then UNI$ rounded down)",
+  "base": {
+   "local_mpd": 1.6,
+   "fcy_mpd": 2.4
+  },
+  "fcy_fee_pct": 3.25,
+  "rules": [
+   {
+    "label": "2 mpd on local luxury spend (first S$20,000 a month)",
+    "categories": [],
+    "excludes_categories": [],
+    "merchants": [
+     "A. Lange & Söhne",
+     "Aimer",
+     "Alexander McQueen",
+     "Audemars Piguet",
+     "Balenciaga",
+     "Bally",
+     "Bao Bao",
+     "Berluti",
+     "Blancpain",
+     "Bottega Veneta",
+     "Breguet",
+     "Breitling",
+     "Burberry",
+     "Bulgari",
+     "Cartier",
+     "Celine",
+     "Chanel",
+     "Chaumet",
+     "Chopard",
+     "Christian Dior",
+     "Christian Louboutin",
+     "Chloé",
+     "Club 21",
+     "Coach",
+     "Cortina Watch",
+     "Damiani",
+     "Davidoff",
+     "Dior Baby",
+     "Dior Homme",
+     "Dolce & Gabbana",
+     "Dover Street",
+     "Emperor Watch",
+     "Emporio Armani",
+     "Ermenegildo Zegna",
+     "Etro",
+     "Fendi",
+     "Flower Diamond Boutique",
+     "Franck Muller",
+     "Giorgio Armani",
+     "Givenchy",
+     "Goyard",
+     "Graff Diamond",
+     "Gucci",
+     "Harry Winston",
+     "Hermès",
+     "Hublot",
+     "Hugo Boss",
+     "IWC Schaffhausen",
+     "Jaeger-LeCoultre",
+     "Jimmy Choo",
+     "Kee Hing Hung",
+     "Kids 21",
+     "Kwanpen",
+     "L'Atelier by The Hour Glass",
+     "Larry Jewelry",
+     "Loewe",
+     "Longchamp",
+     "Longines",
+     "Louis Vuitton",
+     "LVMH Watch & Jewellery",
+     "Max Mara",
+     "Miu Miu",
+     "Montblanc",
+     "Moschino",
+     "Moynat",
+     "Mulberry",
+     "Off-White",
+     "Omega",
+     "On Pedder",
+     "Panerai",
+     "Patek Philippe",
+     "Philip Stein",
+     "Philipp Plein",
+     "Piaget",
+     "Prada",
+     "Richard Mille",
+     "Rimowa",
+     "Roger Vivier",
+     "Rolex",
+     "Saint Laurent",
+     "Salvatore Ferragamo",
+     "Sincere Fine Watches",
+     "Swiss Watch Gallery",
+     "TAG Heuer",
+     "The Canary Diamond",
+     "The Hour Glass",
+     "Tiffany & Co.",
+     "Tissot",
+     "Tod's",
+     "Valentino",
+     "Van Cleef & Arpels",
+     "Versace",
+     "Watch Palace",
+     "Watches of Switzerland",
+     "Yuli Inc. Fine Jewellery",
+     "Zenith"
+    ],
+    "mpd": 2.0,
+    "currency": "sgd",
+    "channel": "in_person",
+    "cap": {
+     "spend": 20000,
+     "period": "calendar_month",
+     "bucket": "uob-reserve-luxury"
+    },
+    "min_spend": null,
+    "requires": null,
+    "variant": null,
+    "choice": null,
+    "active": true,
+    "valid_until": null,
+    "conditions": "Extra UNI$1 per S$5 at the brands' free-standing boutiques in Singapore, in SGD. Capped at UNI$4,000 bonus a month = S$20,000, by posting date; bonus credited within 7 working days of next month.",
+    "excludes": "Department-store counters and multi-brand retailers; FCY spend."
+   }
+  ],
+  "choose": null,
+  "no_earn": "Utilities, hospitals, insurance, donations, government and tax, bill payments, Shell and SPC petrol stations, parking, wallet and EZ-Link top-ups, rentals via agents. Education does earn.",
+  "after_cap": "Luxury spend above S$20,000 a month earns the 1.6 mpd base.",
+  "points": {
+   "pooling": true,
+   "expiry": "2 years from the end of the quarter earned (no expiry on Reserve Diamond)",
+   "conversion_fee": "Waived",
+   "min_conversion": "5,000 UNI$ (10,000 miles)",
+   "transfer_partners": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/uob-reserve-cvps-tcs.pdf",
+    "type": "bank",
+    "date": "2026-08-31",
+    "what": "Reserve T&Cs (version Aug 2026): UNI$4/UNI$6 per S$5, +UNI$1 luxury on first S$20K a month, brand list, exclusions"
+   },
+   {
+    "url": "https://www.uob.com.sg/assets/pdfs/personal/cards/rewardsplus_tnc.pdf",
+    "type": "bank",
+    "date": "2026-06-14",
+    "what": "Clause 8.2 UNI$4/UNI$6 per S$5; 2-year expiry; conversion fee waived"
+   },
+   {
+    "url": "https://milelion.com/2026/06/14/review-uob-reserve-visa-infinite/",
+    "type": "review",
+    "date": "2026-06-14",
+    "what": "Review: rounding, education earning, points"
+   }
+  ],
+  "verified": "bank",
+  "changes_since_review": null,
+  "open_questions": "Invite-only card; status kept 'open'. FCY earns 2.4 mpd only if processed outside Singapore. Unclear whether online purchases from the brands' Singapore sites count as boutique spend."
+ }
+]
